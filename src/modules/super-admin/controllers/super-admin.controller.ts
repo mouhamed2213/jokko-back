@@ -4,6 +4,7 @@ import { AuthRequest } from "../../../middlewares/auth.middleware.js";
 import { NextFunction, Request, Response } from "express";
 import { SuperAdminShopService } from "../services/shop.service.js";
 import { ShopArchiveService } from "../services/shop-archive.service.js";
+import { ShopDeletionService } from "../../shops/shop-deletion.service.js";
 import { SuperAdminOwnerService } from "../services/owner.service.js";
 import { SuperAdminDashboardService } from "../services/dashboard-stats.service.js";
 import { getAuditActor } from "../../../helpers/audit-logger.js";
@@ -105,6 +106,56 @@ export const SuperAdminShopController = {
       }
       const shop = await ShopArchiveService.restore(shopId, getAuditActor(req));
       return res.status(200).json({ message: "Boutique restaurée", shop });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Annuler une demande de suppression (délai de grâce 30 jours)
+  cancelShopDeletion: async (
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const shopId = Number(req.params.id);
+      if (!Number.isInteger(shopId) || shopId <= 0) {
+        throw new BadRequestError("Identifiant de boutique invalide");
+      }
+      const shop = await ShopDeletionService.cancelDeletion(
+        shopId,
+        getAuditActor(req),
+      );
+      return res.status(200).json({
+        message: "Demande de suppression annulée, boutique réactivée",
+        shop,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+
+  // Purger définitivement une boutique en attente de suppression (préserve les paiements OHADA)
+  purgeShopPermanently: async (
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const shopId = Number(req.params.id);
+      if (!Number.isInteger(shopId) || shopId <= 0) {
+        throw new BadRequestError("Identifiant de boutique invalide");
+      }
+      const result = await ShopDeletionService.purgePermanently(
+        shopId,
+        getAuditActor(req),
+        { requirePendingStatus: true },
+      );
+      return res.status(200).json({
+        message:
+          "Boutique purgée définitivement (paiements d'abonnement conservés en comptabilité)",
+        ...result,
+      });
     } catch (error) {
       next(error);
     }

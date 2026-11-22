@@ -8,6 +8,15 @@ export const CURRENT_TERMS_VERSION = "2026-11-22";
 
 export const DELETE_ACCOUNT_CONFIRMATION_WORD = "SUPPRIMER";
 
+/** Délai de rétractation (jours) avant purge définitive d'une boutique. */
+export const DELETION_GRACE_PERIOD_DAYS = 30;
+
+export function computeDeletionScheduledDate(from: Date = new Date()): Date {
+  return new Date(
+    from.getTime() + DELETION_GRACE_PERIOD_DAYS * 24 * 60 * 60 * 1000,
+  );
+}
+
 export function assertTermsAccepted(acceptedTerms: unknown): void {
   if (acceptedTerms !== true) {
     throw new BadRequestError(

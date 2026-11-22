@@ -119,6 +119,9 @@ export const ShopScalarFieldEnum = {
   logoUrl: 'logoUrl',
   primaryShopId: 'primaryShopId',
   status: 'status',
+  deletionRequestedAt: 'deletionRequestedAt',
+  deletionScheduledAt: 'deletionScheduledAt',
+  deletionReason: 'deletionReason',
   currentShop: 'currentShop',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -166,7 +166,8 @@ export const deleteShopAccount = async (
       req.body ?? {},
     );
     return res.status(200).json({
-      message: "Votre boutique et toutes vos données ont été supprimées.",
+      message:
+        "Votre demande de suppression est enregistrée. L'accès est suspendu et la purge définitive aura lieu dans 30 jours.",
       ...result,
     });
   } catch (error) {

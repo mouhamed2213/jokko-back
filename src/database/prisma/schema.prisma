@@ -38,8 +38,11 @@ model Shop {
   primaryShopId  Int?
   primaryShop    Shop?           @relation("ShopHierarchy", fields: [primaryShopId], references: [id])
   secondaryShops Shop[]          @relation("ShopHierarchy")
-  status         String          @default("ACTIVE")
-  currentShop    CurrentShopType @default(PRIMARY)
+  status              String          @default("ACTIVE")
+  deletionRequestedAt DateTime?
+  deletionScheduledAt DateTime?
+  deletionReason      String?
+  currentShop         CurrentShopType @default(PRIMARY)
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
   users          User[]
@@ -404,11 +407,11 @@ model CashTransaction {
 model Payment {
   id Int @id @default(autoincrement())
 
-  shopOwnerId Int
-  shopOwner   ShopOwner @relation(fields: [shopOwnerId], references: [id])
+  shopOwnerId Int?
+  shopOwner   ShopOwner? @relation(fields: [shopOwnerId], references: [id], onDelete: SetNull)
 
-  subscriptionId Int
-  subscription   Subscription @relation(fields: [subscriptionId], references: [id])
+  subscriptionId Int?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
 
   planId Int
   plan   Plan @relation(fields: [planId], references: [id])

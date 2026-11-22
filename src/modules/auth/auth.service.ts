@@ -87,6 +87,15 @@ export const AuthService = {
       isBlockedStatus(user.shop.status) ||
       isBlockedStatus(user.shop.primaryShop?.status)
     ) {
+      const isPendingDeletion =
+        user.shop.status === "PENDING_DELETION" ||
+        user.shop.primaryShop?.status === "PENDING_DELETION";
+      if (isPendingDeletion) {
+        throw new ForbiddenError(
+          "Cette boutique est en attente de suppression définitive. Contactez le support pour annuler la demande avant la date limite.",
+          "SHOP_PENDING_DELETION",
+        );
+      }
       throw new ForbiddenError(
         "Cette boutique est archivée. Contactez le support pour la réactiver.",
         "SHOP_ARCHIVED",

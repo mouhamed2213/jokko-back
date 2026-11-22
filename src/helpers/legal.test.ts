@@ -3,8 +3,10 @@ import { describe, it } from "node:test";
 import {
   assertDeletionConfirmation,
   assertTermsAccepted,
+  computeDeletionScheduledDate,
   CURRENT_TERMS_VERSION,
   DELETE_ACCOUNT_CONFIRMATION_WORD,
+  DELETION_GRACE_PERIOD_DAYS,
 } from "./legal.js";
 import { BadRequestError } from "../utils/errors.js";
 
@@ -37,5 +39,14 @@ describe("legal compliance helpers", () => {
         BadRequestError,
       );
     }
+  });
+
+  it("schedules permanent deletion exactly 30 days ahead", () => {
+    const base = new Date("2026-11-22T12:00:00.000Z");
+    const scheduled = computeDeletionScheduledDate(base);
+    const diffDays =
+      (scheduled.getTime() - base.getTime()) / (24 * 60 * 60 * 1000);
+    assert.equal(diffDays, DELETION_GRACE_PERIOD_DAYS);
+    assert.equal(DELETION_GRACE_PERIOD_DAYS, 30);
   });
 });

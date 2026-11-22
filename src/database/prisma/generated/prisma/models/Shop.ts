@@ -46,6 +46,9 @@ export type ShopMinAggregateOutputType = {
   logoUrl: string | null
   primaryShopId: number | null
   status: string | null
+  deletionRequestedAt: Date | null
+  deletionScheduledAt: Date | null
+  deletionReason: string | null
   currentShop: $Enums.CurrentShopType | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +64,9 @@ export type ShopMaxAggregateOutputType = {
   logoUrl: string | null
   primaryShopId: number | null
   status: string | null
+  deletionRequestedAt: Date | null
+  deletionScheduledAt: Date | null
+  deletionReason: string | null
   currentShop: $Enums.CurrentShopType | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -76,6 +82,9 @@ export type ShopCountAggregateOutputType = {
   logoUrl: number
   primaryShopId: number
   status: number
+  deletionRequestedAt: number
+  deletionScheduledAt: number
+  deletionReason: number
   currentShop: number
   createdAt: number
   updatedAt: number
@@ -103,6 +112,9 @@ export type ShopMinAggregateInputType = {
   logoUrl?: true
   primaryShopId?: true
   status?: true
+  deletionRequestedAt?: true
+  deletionScheduledAt?: true
+  deletionReason?: true
   currentShop?: true
   createdAt?: true
   updatedAt?: true
@@ -118,6 +130,9 @@ export type ShopMaxAggregateInputType = {
   logoUrl?: true
   primaryShopId?: true
   status?: true
+  deletionRequestedAt?: true
+  deletionScheduledAt?: true
+  deletionReason?: true
   currentShop?: true
   createdAt?: true
   updatedAt?: true
@@ -133,6 +148,9 @@ export type ShopCountAggregateInputType = {
   logoUrl?: true
   primaryShopId?: true
   status?: true
+  deletionRequestedAt?: true
+  deletionScheduledAt?: true
+  deletionReason?: true
   currentShop?: true
   createdAt?: true
   updatedAt?: true
@@ -235,6 +253,9 @@ export type ShopGroupByOutputType = {
   logoUrl: string | null
   primaryShopId: number | null
   status: string
+  deletionRequestedAt: Date | null
+  deletionScheduledAt: Date | null
+  deletionReason: string | null
   currentShop: $Enums.CurrentShopType
   createdAt: Date
   updatedAt: Date
@@ -273,6 +294,9 @@ export type ShopWhereInput = {
   logoUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionReason?: Prisma.StringNullableFilter<"Shop"> | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFilter<"Shop"> | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -301,6 +325,9 @@ export type ShopOrderByWithRelationInput = {
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryShopId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   currentShop?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -332,6 +359,9 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   logoUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionReason?: Prisma.StringNullableFilter<"Shop"> | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFilter<"Shop"> | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -360,6 +390,9 @@ export type ShopOrderByWithAggregationInput = {
   logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   primaryShopId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   currentShop?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -383,6 +416,9 @@ export type ShopScalarWhereWithAggregatesInput = {
   logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
   primaryShopId?: Prisma.IntNullableWithAggregatesFilter<"Shop"> | number | null
   status?: Prisma.StringWithAggregatesFilter<"Shop"> | string
+  deletionRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Shop"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Shop"> | Date | string | null
+  deletionReason?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
   currentShop?: Prisma.EnumCurrentShopTypeWithAggregatesFilter<"Shop"> | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Shop"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Shop"> | Date | string
@@ -396,6 +432,9 @@ export type ShopCreateInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -424,6 +463,9 @@ export type ShopUncheckedCreateInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -449,6 +491,9 @@ export type ShopUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -477,6 +522,9 @@ export type ShopUncheckedUpdateInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -504,6 +552,9 @@ export type ShopCreateManyInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -517,6 +568,9 @@ export type ShopUpdateManyMutationInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -532,6 +586,9 @@ export type ShopUncheckedUpdateManyInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -562,6 +619,9 @@ export type ShopCountOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
+  deletionReason?: Prisma.SortOrder
   currentShop?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -582,6 +642,9 @@ export type ShopMaxOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
+  deletionReason?: Prisma.SortOrder
   currentShop?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -597,6 +660,9 @@ export type ShopMinOrderByAggregateInput = {
   logoUrl?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
+  deletionScheduledAt?: Prisma.SortOrder
+  deletionReason?: Prisma.SortOrder
   currentShop?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -848,6 +914,9 @@ export type ShopCreateWithoutSecondaryShopsInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -875,6 +944,9 @@ export type ShopUncheckedCreateWithoutSecondaryShopsInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -904,6 +976,9 @@ export type ShopCreateWithoutPrimaryShopInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -930,6 +1005,9 @@ export type ShopUncheckedCreateWithoutPrimaryShopInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -976,6 +1054,9 @@ export type ShopUpdateWithoutSecondaryShopsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1003,6 +1084,9 @@ export type ShopUncheckedUpdateWithoutSecondaryShopsInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1048,6 +1132,9 @@ export type ShopScalarWhereInput = {
   logoUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionScheduledAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
+  deletionReason?: Prisma.StringNullableFilter<"Shop"> | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFilter<"Shop"> | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Shop"> | Date | string
@@ -1061,6 +1148,9 @@ export type ShopCreateWithoutOwnersInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1088,6 +1178,9 @@ export type ShopUncheckedCreateWithoutOwnersInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1128,6 +1221,9 @@ export type ShopUpdateWithoutOwnersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1155,6 +1251,9 @@ export type ShopUncheckedUpdateWithoutOwnersInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1179,6 +1278,9 @@ export type ShopCreateWithoutSubscriptionsInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1206,6 +1308,9 @@ export type ShopUncheckedCreateWithoutSubscriptionsInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1246,6 +1351,9 @@ export type ShopUpdateWithoutSubscriptionsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1273,6 +1381,9 @@ export type ShopUncheckedUpdateWithoutSubscriptionsInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1297,6 +1408,9 @@ export type ShopCreateWithoutUsageCounterInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1324,6 +1438,9 @@ export type ShopUncheckedCreateWithoutUsageCounterInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1364,6 +1481,9 @@ export type ShopUpdateWithoutUsageCounterInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1391,6 +1511,9 @@ export type ShopUncheckedUpdateWithoutUsageCounterInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1415,6 +1538,9 @@ export type ShopCreateWithoutUsersInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1442,6 +1568,9 @@ export type ShopUncheckedCreateWithoutUsersInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1482,6 +1611,9 @@ export type ShopUpdateWithoutUsersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1509,6 +1641,9 @@ export type ShopUncheckedUpdateWithoutUsersInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1533,6 +1668,9 @@ export type ShopCreateWithoutCategoriesInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1560,6 +1698,9 @@ export type ShopUncheckedCreateWithoutCategoriesInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1600,6 +1741,9 @@ export type ShopUpdateWithoutCategoriesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1627,6 +1771,9 @@ export type ShopUncheckedUpdateWithoutCategoriesInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1651,6 +1798,9 @@ export type ShopCreateWithoutProductsInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1678,6 +1828,9 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1718,6 +1871,9 @@ export type ShopUpdateWithoutProductsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1745,6 +1901,9 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1769,6 +1928,9 @@ export type ShopCreateWithoutClientsInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1796,6 +1958,9 @@ export type ShopUncheckedCreateWithoutClientsInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1836,6 +2001,9 @@ export type ShopUpdateWithoutClientsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1863,6 +2031,9 @@ export type ShopUncheckedUpdateWithoutClientsInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1887,6 +2058,9 @@ export type ShopCreateWithoutSuppliersInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1914,6 +2088,9 @@ export type ShopUncheckedCreateWithoutSuppliersInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1954,6 +2131,9 @@ export type ShopUpdateWithoutSuppliersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1981,6 +2161,9 @@ export type ShopUncheckedUpdateWithoutSuppliersInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2005,6 +2188,9 @@ export type ShopCreateWithoutStockMovementsInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2032,6 +2218,9 @@ export type ShopUncheckedCreateWithoutStockMovementsInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2072,6 +2261,9 @@ export type ShopUpdateWithoutStockMovementsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2099,6 +2291,9 @@ export type ShopUncheckedUpdateWithoutStockMovementsInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2123,6 +2318,9 @@ export type ShopCreateWithoutSalesInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2150,6 +2348,9 @@ export type ShopUncheckedCreateWithoutSalesInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2190,6 +2391,9 @@ export type ShopUpdateWithoutSalesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2217,6 +2421,9 @@ export type ShopUncheckedUpdateWithoutSalesInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2241,6 +2448,9 @@ export type ShopCreateWithoutCashRegistersInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2268,6 +2478,9 @@ export type ShopUncheckedCreateWithoutCashRegistersInput = {
   logoUrl?: string | null
   primaryShopId?: number | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2308,6 +2521,9 @@ export type ShopUpdateWithoutCashRegistersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2335,6 +2551,9 @@ export type ShopUncheckedUpdateWithoutCashRegistersInput = {
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2360,6 +2579,9 @@ export type ShopCreateManyPrimaryShopInput = {
   address?: string | null
   logoUrl?: string | null
   status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
   currentShop?: $Enums.CurrentShopType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2373,6 +2595,9 @@ export type ShopUpdateWithoutPrimaryShopInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2399,6 +2624,9 @@ export type ShopUncheckedUpdateWithoutPrimaryShopInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2425,6 +2653,9 @@ export type ShopUncheckedUpdateManyWithoutPrimaryShopInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2570,6 +2801,9 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   logoUrl?: boolean
   primaryShopId?: boolean
   status?: boolean
+  deletionRequestedAt?: boolean
+  deletionScheduledAt?: boolean
+  deletionReason?: boolean
   currentShop?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2599,6 +2833,9 @@ export type ShopSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   logoUrl?: boolean
   primaryShopId?: boolean
   status?: boolean
+  deletionRequestedAt?: boolean
+  deletionScheduledAt?: boolean
+  deletionReason?: boolean
   currentShop?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2615,6 +2852,9 @@ export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   logoUrl?: boolean
   primaryShopId?: boolean
   status?: boolean
+  deletionRequestedAt?: boolean
+  deletionScheduledAt?: boolean
+  deletionReason?: boolean
   currentShop?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -2631,12 +2871,15 @@ export type ShopSelectScalar = {
   logoUrl?: boolean
   primaryShopId?: boolean
   status?: boolean
+  deletionRequestedAt?: boolean
+  deletionScheduledAt?: boolean
+  deletionReason?: boolean
   currentShop?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "logoUrl" | "primaryShopId" | "status" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
+export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "logoUrl" | "primaryShopId" | "status" | "deletionRequestedAt" | "deletionScheduledAt" | "deletionReason" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
 export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryShop?: boolean | Prisma.Shop$primaryShopArgs<ExtArgs>
   secondaryShops?: boolean | Prisma.Shop$secondaryShopsArgs<ExtArgs>
@@ -2687,6 +2930,9 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     logoUrl: string | null
     primaryShopId: number | null
     status: string
+    deletionRequestedAt: Date | null
+    deletionScheduledAt: Date | null
+    deletionReason: string | null
     currentShop: $Enums.CurrentShopType
     createdAt: Date
     updatedAt: Date
@@ -3135,6 +3381,9 @@ export interface ShopFieldRefs {
   readonly logoUrl: Prisma.FieldRef<"Shop", 'String'>
   readonly primaryShopId: Prisma.FieldRef<"Shop", 'Int'>
   readonly status: Prisma.FieldRef<"Shop", 'String'>
+  readonly deletionRequestedAt: Prisma.FieldRef<"Shop", 'DateTime'>
+  readonly deletionScheduledAt: Prisma.FieldRef<"Shop", 'DateTime'>
+  readonly deletionReason: Prisma.FieldRef<"Shop", 'String'>
   readonly currentShop: Prisma.FieldRef<"Shop", 'CurrentShopType'>
   readonly createdAt: Prisma.FieldRef<"Shop", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Shop", 'DateTime'>
