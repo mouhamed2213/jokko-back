@@ -140,3 +140,36 @@ export const deleteShopLogo = async (
     return next(error);
   }
 };
+
+export const exportShopData = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const data = await ShopService.exportShopData(req.user!.shopId);
+    return res.status(200).json(data);
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const deleteShopAccount = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const result = await ShopService.deleteShopAccount(
+      req.user!.shopId,
+      req.user!.userId,
+      req.body ?? {},
+    );
+    return res.status(200).json({
+      message: "Votre boutique et toutes vos données ont été supprimées.",
+      ...result,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};

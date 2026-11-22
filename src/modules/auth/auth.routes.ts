@@ -14,7 +14,7 @@ import {
 } from "../../middlewares/rate-limit.middleware.js";
 import { AccountAuthController } from "../email/account-auth.controller.js";
 import { acceptSuperAdminInvitation } from "../email/super-admin-invitation.controller.js";
-import { login, loginSuperAdmin, me } from "./auth.controller.js";
+import { acceptTerms, login, loginSuperAdmin, me } from "./auth.controller.js";
 
 const router = Router();
 
@@ -92,5 +92,11 @@ router.post(
 );
 
 router.get("/me", protect, authorizeRoles("ADMIN", "EMPLOYEE"), me);
+router.post(
+  "/accept-terms",
+  protect,
+  authorizeRoles("ADMIN", "EMPLOYEE"),
+  acceptTerms,
+);
 
 export default router;

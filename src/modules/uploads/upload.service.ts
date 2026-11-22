@@ -46,4 +46,25 @@ export const UploadService = {
 
     return data;
   },
+
+  //   Delete multiple files (best-effort, used on shop account deletion)
+  deleteFiles: async (bucket: string, paths: string[]) => {
+    const validPaths = paths
+      .map((p) => p.trim())
+      .filter((p) => p.length > 0);
+    if (validPaths.length === 0) return [];
+
+    const { data, error } = await supabase.storage
+      .from(bucket)
+      .remove(validPaths);
+    if (error) {
+      logger.warn(
+        `Supabase Storage Bulk Delete Error (bucket=${bucket}, count=${validPaths.length}):`,
+        error,
+      );
+      return [];
+    }
+
+    return data ?? [];
+  },
 };
