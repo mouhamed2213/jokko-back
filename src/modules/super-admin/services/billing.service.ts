@@ -79,8 +79,8 @@ export const BillingService = {
     
     // ok ? update Subscription
     const updateSubscription = await SubscriptionService.renewal(
-      payment.subscriptionId,
-      payment.shopOwnerId,
+      payment.subscriptionId ?? paymentData.subscriptionId,
+      payment.shopOwnerId ?? paymentData.shopOwnerId,
       payment.planId,
       // transaction_id
     );

@@ -2,6 +2,7 @@ import { app } from "./app.js";
 import { env } from "./config/env-config.js";
 import { logger } from "./config/logger.js";
 import { SubscriptionLifecycleService } from "./modules/subscriptions/subscription-lifecycle.service.js";
+import { ShopDeletionService } from "./modules/shops/shop-deletion.service.js";
 
 const runSubscriptionExpirationJob = () => {
   SubscriptionLifecycleService.processExpiredSubscriptions()
@@ -15,13 +16,28 @@ const runSubscriptionExpirationJob = () => {
     .catch((error) => logger.error("Subscription expiration job failed", error));
 };
 
-// Protection cluster : n'exécute la tâche planifiée que sur l'instance principale (instance 0 sous PM2)
+const runShopDeletionPurgeJob = () => {
+  ShopDeletionService.processScheduledDeletions()
+    .then(({ checked, purged }) => {
+      if (purged > 0) {
+        logger.info(
+          `Shop deletion purge job: ${purged}/${checked} boutique(s) purgée(s) définitivement.`,
+        );
+      }
+    })
+    .catch((error) => logger.error("Shop deletion purge job failed", error));
+};
+
+// Protection cluster : n'exécute les tâches planifiées que sur l'instance principale (instance 0 sous PM2)
 const isPrimaryWorker =
   !process.env.NODE_APP_INSTANCE || process.env.NODE_APP_INSTANCE === "0";
 
 if (isPrimaryWorker) {
   runSubscriptionExpirationJob();
   setInterval(runSubscriptionExpirationJob, 15 * 60 * 1000);
+
+  runShopDeletionPurgeJob();
+  setInterval(runShopDeletionPurgeJob, 6 * 60 * 60 * 1000);
 }
 
 app.listen(env.port, () => {

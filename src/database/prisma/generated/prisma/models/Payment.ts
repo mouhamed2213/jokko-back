@@ -263,8 +263,8 @@ export type PaymentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type PaymentGroupByOutputType = {
   id: number
-  shopOwnerId: number
-  subscriptionId: number
+  shopOwnerId: number | null
+  subscriptionId: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode: string | null
@@ -305,8 +305,8 @@ export type PaymentWhereInput = {
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   id?: Prisma.IntFilter<"Payment"> | number
-  shopOwnerId?: Prisma.IntFilter<"Payment"> | number
-  subscriptionId?: Prisma.IntFilter<"Payment"> | number
+  shopOwnerId?: Prisma.IntNullableFilter<"Payment"> | number | null
+  subscriptionId?: Prisma.IntNullableFilter<"Payment"> | number | null
   planId?: Prisma.IntFilter<"Payment"> | number
   provider?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
   planCode?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -320,15 +320,15 @@ export type PaymentWhereInput = {
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
-  shopOwner?: Prisma.XOR<Prisma.ShopOwnerScalarRelationFilter, Prisma.ShopOwnerWhereInput>
-  subscription?: Prisma.XOR<Prisma.SubscriptionScalarRelationFilter, Prisma.SubscriptionWhereInput>
+  shopOwner?: Prisma.XOR<Prisma.ShopOwnerNullableScalarRelationFilter, Prisma.ShopOwnerWhereInput> | null
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   plan?: Prisma.XOR<Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput>
 }
 
 export type PaymentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  shopOwnerId?: Prisma.SortOrder
-  subscriptionId?: Prisma.SortOrder
+  shopOwnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   planCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -352,8 +352,8 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
   OR?: Prisma.PaymentWhereInput[]
   NOT?: Prisma.PaymentWhereInput | Prisma.PaymentWhereInput[]
-  shopOwnerId?: Prisma.IntFilter<"Payment"> | number
-  subscriptionId?: Prisma.IntFilter<"Payment"> | number
+  shopOwnerId?: Prisma.IntNullableFilter<"Payment"> | number | null
+  subscriptionId?: Prisma.IntNullableFilter<"Payment"> | number | null
   planId?: Prisma.IntFilter<"Payment"> | number
   provider?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
   planCode?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -367,15 +367,15 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   paidAt?: Prisma.DateTimeNullableFilter<"Payment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Payment"> | Date | string
-  shopOwner?: Prisma.XOR<Prisma.ShopOwnerScalarRelationFilter, Prisma.ShopOwnerWhereInput>
-  subscription?: Prisma.XOR<Prisma.SubscriptionScalarRelationFilter, Prisma.SubscriptionWhereInput>
+  shopOwner?: Prisma.XOR<Prisma.ShopOwnerNullableScalarRelationFilter, Prisma.ShopOwnerWhereInput> | null
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   plan?: Prisma.XOR<Prisma.PlanScalarRelationFilter, Prisma.PlanWhereInput>
 }, "id">
 
 export type PaymentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  shopOwnerId?: Prisma.SortOrder
-  subscriptionId?: Prisma.SortOrder
+  shopOwnerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   planId?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   planCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -401,8 +401,8 @@ export type PaymentScalarWhereWithAggregatesInput = {
   OR?: Prisma.PaymentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PaymentScalarWhereWithAggregatesInput | Prisma.PaymentScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Payment"> | number
-  shopOwnerId?: Prisma.IntWithAggregatesFilter<"Payment"> | number
-  subscriptionId?: Prisma.IntWithAggregatesFilter<"Payment"> | number
+  shopOwnerId?: Prisma.IntNullableWithAggregatesFilter<"Payment"> | number | null
+  subscriptionId?: Prisma.IntNullableWithAggregatesFilter<"Payment"> | number | null
   planId?: Prisma.IntWithAggregatesFilter<"Payment"> | number
   provider?: Prisma.EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
   planCode?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
@@ -431,15 +431,15 @@ export type PaymentCreateInput = {
   paidAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  shopOwner: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
-  subscription: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
+  shopOwner?: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
   plan: Prisma.PlanCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateInput = {
   id?: number
-  shopOwnerId: number
-  subscriptionId: number
+  shopOwnerId?: number | null
+  subscriptionId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -468,15 +468,15 @@ export type PaymentUpdateInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  shopOwner?: Prisma.ShopOwnerUpdateOneRequiredWithoutPaymentNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneRequiredWithoutSubsctiptionNestedInput
+  shopOwner?: Prisma.ShopOwnerUpdateOneWithoutPaymentNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutSubsctiptionNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -494,8 +494,8 @@ export type PaymentUncheckedUpdateInput = {
 
 export type PaymentCreateManyInput = {
   id?: number
-  shopOwnerId: number
-  subscriptionId: number
+  shopOwnerId?: number | null
+  subscriptionId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -528,8 +528,8 @@ export type PaymentUpdateManyMutationInput = {
 
 export type PaymentUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -783,13 +783,13 @@ export type PaymentCreateWithoutShopOwnerInput = {
   paidAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  subscription: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
   plan: Prisma.PlanCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutShopOwnerInput = {
   id?: number
-  subscriptionId: number
+  subscriptionId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -836,8 +836,8 @@ export type PaymentScalarWhereInput = {
   OR?: Prisma.PaymentScalarWhereInput[]
   NOT?: Prisma.PaymentScalarWhereInput | Prisma.PaymentScalarWhereInput[]
   id?: Prisma.IntFilter<"Payment"> | number
-  shopOwnerId?: Prisma.IntFilter<"Payment"> | number
-  subscriptionId?: Prisma.IntFilter<"Payment"> | number
+  shopOwnerId?: Prisma.IntNullableFilter<"Payment"> | number | null
+  subscriptionId?: Prisma.IntNullableFilter<"Payment"> | number | null
   planId?: Prisma.IntFilter<"Payment"> | number
   provider?: Prisma.EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
   planCode?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -866,13 +866,13 @@ export type PaymentCreateWithoutSubscriptionInput = {
   paidAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  shopOwner: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
+  shopOwner?: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
   plan: Prisma.PlanCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutSubscriptionInput = {
   id?: number
-  shopOwnerId: number
+  shopOwnerId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -927,14 +927,14 @@ export type PaymentCreateWithoutPlanInput = {
   paidAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  shopOwner: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
-  subscription: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
+  shopOwner?: Prisma.ShopOwnerCreateNestedOneWithoutPaymentInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutSubsctiptionInput
 }
 
 export type PaymentUncheckedCreateWithoutPlanInput = {
   id?: number
-  shopOwnerId: number
-  subscriptionId: number
+  shopOwnerId?: number | null
+  subscriptionId?: number | null
   provider: $Enums.PaymentMethod
   planCode?: string | null
   planName?: string | null
@@ -977,7 +977,7 @@ export type PaymentUpdateManyWithWhereWithoutPlanInput = {
 
 export type PaymentCreateManyShopOwnerInput = {
   id?: number
-  subscriptionId: number
+  subscriptionId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -1006,13 +1006,13 @@ export type PaymentUpdateWithoutShopOwnerInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  subscription?: Prisma.SubscriptionUpdateOneRequiredWithoutSubsctiptionNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutSubsctiptionNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutShopOwnerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1030,7 +1030,7 @@ export type PaymentUncheckedUpdateWithoutShopOwnerInput = {
 
 export type PaymentUncheckedUpdateManyWithoutShopOwnerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1048,7 +1048,7 @@ export type PaymentUncheckedUpdateManyWithoutShopOwnerInput = {
 
 export type PaymentCreateManySubscriptionInput = {
   id?: number
-  shopOwnerId: number
+  shopOwnerId?: number | null
   planId: number
   provider: $Enums.PaymentMethod
   planCode?: string | null
@@ -1077,13 +1077,13 @@ export type PaymentUpdateWithoutSubscriptionInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  shopOwner?: Prisma.ShopOwnerUpdateOneRequiredWithoutPaymentNestedInput
+  shopOwner?: Prisma.ShopOwnerUpdateOneWithoutPaymentNestedInput
   plan?: Prisma.PlanUpdateOneRequiredWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutSubscriptionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1101,7 +1101,7 @@ export type PaymentUncheckedUpdateWithoutSubscriptionInput = {
 
 export type PaymentUncheckedUpdateManyWithoutSubscriptionInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1119,8 +1119,8 @@ export type PaymentUncheckedUpdateManyWithoutSubscriptionInput = {
 
 export type PaymentCreateManyPlanInput = {
   id?: number
-  shopOwnerId: number
-  subscriptionId: number
+  shopOwnerId?: number | null
+  subscriptionId?: number | null
   provider: $Enums.PaymentMethod
   planCode?: string | null
   planName?: string | null
@@ -1148,14 +1148,14 @@ export type PaymentUpdateWithoutPlanInput = {
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  shopOwner?: Prisma.ShopOwnerUpdateOneRequiredWithoutPaymentNestedInput
-  subscription?: Prisma.SubscriptionUpdateOneRequiredWithoutSubsctiptionNestedInput
+  shopOwner?: Prisma.ShopOwnerUpdateOneWithoutPaymentNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutSubsctiptionNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutPlanInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1172,8 +1172,8 @@ export type PaymentUncheckedUpdateWithoutPlanInput = {
 
 export type PaymentUncheckedUpdateManyWithoutPlanInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
-  shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
-  subscriptionId?: Prisma.IntFieldUpdateOperationsInput | number
+  shopOwnerId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  subscriptionId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   provider?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
   planCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1207,8 +1207,8 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   paidAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
@@ -1229,8 +1229,8 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paidAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
@@ -1251,8 +1251,8 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   paidAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
@@ -1277,32 +1277,32 @@ export type PaymentSelectScalar = {
 
 export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopOwnerId" | "subscriptionId" | "planId" | "provider" | "planCode" | "planName" | "status" | "paymentType" | "amount" | "currency" | "transactionReference" | "providerReference" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 export type PaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
-  subscription?: boolean | Prisma.SubscriptionDefaultArgs<ExtArgs>
+  shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
+  subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
   plan?: boolean | Prisma.PlanDefaultArgs<ExtArgs>
 }
 
 export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Payment"
   objects: {
-    shopOwner: Prisma.$ShopOwnerPayload<ExtArgs>
-    subscription: Prisma.$SubscriptionPayload<ExtArgs>
+    shopOwner: Prisma.$ShopOwnerPayload<ExtArgs> | null
+    subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
     plan: Prisma.$PlanPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
-    shopOwnerId: number
-    subscriptionId: number
+    shopOwnerId: number | null
+    subscriptionId: number | null
     planId: number
     provider: $Enums.PaymentMethod
     planCode: string | null
@@ -1710,8 +1710,8 @@ readonly fields: PaymentFieldRefs;
  */
 export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  shopOwner<T extends Prisma.ShopOwnerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ShopOwnerDefaultArgs<ExtArgs>>): Prisma.Prisma__ShopOwnerClient<runtime.Types.Result.GetResult<Prisma.$ShopOwnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  subscription<T extends Prisma.SubscriptionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubscriptionDefaultArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  shopOwner<T extends Prisma.Payment$shopOwnerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$shopOwnerArgs<ExtArgs>>): Prisma.Prisma__ShopOwnerClient<runtime.Types.Result.GetResult<Prisma.$ShopOwnerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  subscription<T extends Prisma.Payment$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   plan<T extends Prisma.PlanDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlanDefaultArgs<ExtArgs>>): Prisma.Prisma__PlanClient<runtime.Types.Result.GetResult<Prisma.$PlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2156,6 +2156,44 @@ export type PaymentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Payments to delete.
    */
   limit?: number
+}
+
+/**
+ * Payment.shopOwner
+ */
+export type Payment$shopOwnerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ShopOwner
+   */
+  select?: Prisma.ShopOwnerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ShopOwner
+   */
+  omit?: Prisma.ShopOwnerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ShopOwnerInclude<ExtArgs> | null
+  where?: Prisma.ShopOwnerWhereInput
+}
+
+/**
+ * Payment.subscription
+ */
+export type Payment$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subscription
+   */
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subscription
+   */
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
 }
 
 /**

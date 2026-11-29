@@ -475,9 +475,9 @@ export type SubscriptionSumOrderByAggregateInput = {
   planId?: Prisma.SortOrder
 }
 
-export type SubscriptionScalarRelationFilter = {
-  is?: Prisma.SubscriptionWhereInput
-  isNot?: Prisma.SubscriptionWhereInput
+export type SubscriptionNullableScalarRelationFilter = {
+  is?: Prisma.SubscriptionWhereInput | null
+  isNot?: Prisma.SubscriptionWhereInput | null
 }
 
 export type SubscriptionCreateNestedManyWithoutShopInput = {
@@ -616,10 +616,12 @@ export type SubscriptionCreateNestedOneWithoutSubsctiptionInput = {
   connect?: Prisma.SubscriptionWhereUniqueInput
 }
 
-export type SubscriptionUpdateOneRequiredWithoutSubsctiptionNestedInput = {
+export type SubscriptionUpdateOneWithoutSubsctiptionNestedInput = {
   create?: Prisma.XOR<Prisma.SubscriptionCreateWithoutSubsctiptionInput, Prisma.SubscriptionUncheckedCreateWithoutSubsctiptionInput>
   connectOrCreate?: Prisma.SubscriptionCreateOrConnectWithoutSubsctiptionInput
   upsert?: Prisma.SubscriptionUpsertWithoutSubsctiptionInput
+  disconnect?: Prisma.SubscriptionWhereInput | boolean
+  delete?: Prisma.SubscriptionWhereInput | boolean
   connect?: Prisma.SubscriptionWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SubscriptionUpdateToOneWithWhereWithoutSubsctiptionInput, Prisma.SubscriptionUpdateWithoutSubsctiptionInput>, Prisma.SubscriptionUncheckedUpdateWithoutSubsctiptionInput>
 }

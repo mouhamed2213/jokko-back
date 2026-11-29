@@ -160,6 +160,9 @@ export const SubscriptionManagementService = {
       if (payment.paymentType !== "SUBSCRIPTION") {
         throw new BadRequestError("Ce paiement ne concerne pas un abonnement");
       }
+      if (!payment.subscription || !payment.shopOwner || !payment.subscriptionId || !payment.shopOwnerId) {
+        throw new BadRequestError("Ce paiement est détaché d'une boutique supprimée");
+      }
       if (payment.subscription.shopId !== payment.shopOwner.shopId) {
         throw new ForbiddenError("Le paiement ne correspond pas à la boutique de l'abonnement");
       }
@@ -247,7 +250,7 @@ export const SubscriptionManagementService = {
           actorName: actor.actorName,
           action: "CANCEL_SUBSCRIPTION_PAYMENT",
           targetType: "Subscription",
-          targetId: payment.subscription.shopId,
+          targetId: payment.subscription?.shopId ?? 0,
           details: { paymentId: payment.id, planCode: payment.planCode, amount: payment.amount },
         },
       });

@@ -45,3 +45,19 @@ export const me = async (
     return next(error);
   }
 };
+
+export const acceptTerms = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const data = await AuthService.acceptTerms(req.user!.userId);
+    return res.status(200).json({
+      message: "Conditions Générales d'Utilisation acceptées",
+      ...data,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};

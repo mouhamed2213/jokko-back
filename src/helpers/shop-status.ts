@@ -4,6 +4,7 @@ import { prisma } from "../config/prisma.js";
 export const SHOP_STATUS = {
   ACTIVE: "ACTIVE",
   ARCHIVED: "ARCHIVED",
+  PENDING_DELETION: "PENDING_DELETION",
 } as const;
 
 /**
@@ -11,7 +12,10 @@ export const SHOP_STATUS = {
  * Volontairement une liste explicite : tout autre statut (ACTIVE, SUSPENDED
  * saisi à la main, etc.) garde le comportement actuel.
  */
-export const BLOCKED_SHOP_STATUSES: string[] = [SHOP_STATUS.ARCHIVED];
+export const BLOCKED_SHOP_STATUSES: string[] = [
+  SHOP_STATUS.ARCHIVED,
+  SHOP_STATUS.PENDING_DELETION,
+];
 
 export const isBlockedStatus = (status?: string | null) =>
   !!status && BLOCKED_SHOP_STATUSES.includes(status);

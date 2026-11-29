@@ -66,6 +66,11 @@ pids/
 *.pid
 *.seed
 
+# Backups (contiennent des données clients — ne jamais commiter)
+backups/
+*.dump
+*.sql.gz
+
 # Misc
 *.tgz
 package-lock.json

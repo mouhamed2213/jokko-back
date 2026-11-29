@@ -4,7 +4,9 @@ import { authorizeRoles, protect } from "../../middlewares/auth.middleware.js";
 import {
   createSecondShop,
   createShop,
+  deleteShopAccount,
   deleteShopLogo,
+  exportShopData,
   getShops,
   getShopSettings,
   switchShop,
@@ -38,5 +40,12 @@ router.post(
   uploadShopLogo,
 );
 router.delete("/logo", protect, authorizeRoles("ADMIN"), deleteShopLogo);
+router.get("/export", protect, authorizeRoles("ADMIN"), exportShopData);
+router.post(
+  "/delete-account",
+  protect,
+  authorizeRoles("ADMIN"),
+  deleteShopAccount,
+);
 
 export default router;

@@ -397,6 +397,11 @@ export type ShopOwnerScalarRelationFilter = {
   isNot?: Prisma.ShopOwnerWhereInput
 }
 
+export type ShopOwnerNullableScalarRelationFilter = {
+  is?: Prisma.ShopOwnerWhereInput | null
+  isNot?: Prisma.ShopOwnerWhereInput | null
+}
+
 export type ShopOwnerCreateNestedManyWithoutShopInput = {
   create?: Prisma.XOR<Prisma.ShopOwnerCreateWithoutShopInput, Prisma.ShopOwnerUncheckedCreateWithoutShopInput> | Prisma.ShopOwnerCreateWithoutShopInput[] | Prisma.ShopOwnerUncheckedCreateWithoutShopInput[]
   connectOrCreate?: Prisma.ShopOwnerCreateOrConnectWithoutShopInput | Prisma.ShopOwnerCreateOrConnectWithoutShopInput[]
@@ -501,10 +506,12 @@ export type ShopOwnerCreateNestedOneWithoutPaymentInput = {
   connect?: Prisma.ShopOwnerWhereUniqueInput
 }
 
-export type ShopOwnerUpdateOneRequiredWithoutPaymentNestedInput = {
+export type ShopOwnerUpdateOneWithoutPaymentNestedInput = {
   create?: Prisma.XOR<Prisma.ShopOwnerCreateWithoutPaymentInput, Prisma.ShopOwnerUncheckedCreateWithoutPaymentInput>
   connectOrCreate?: Prisma.ShopOwnerCreateOrConnectWithoutPaymentInput
   upsert?: Prisma.ShopOwnerUpsertWithoutPaymentInput
+  disconnect?: Prisma.ShopOwnerWhereInput | boolean
+  delete?: Prisma.ShopOwnerWhereInput | boolean
   connect?: Prisma.ShopOwnerWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShopOwnerUpdateToOneWithWhereWithoutPaymentInput, Prisma.ShopOwnerUpdateWithoutPaymentInput>, Prisma.ShopOwnerUncheckedUpdateWithoutPaymentInput>
 }

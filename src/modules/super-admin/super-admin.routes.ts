@@ -32,6 +32,16 @@ router.get("/owners/:id", SuperAdminShopController.getOwnerDetail);
 router.patch("/shops/:id/archive", SuperAdminShopController.archiveShop);
 router.patch("/shops/:id/restore", SuperAdminShopController.restoreShop);
 
+// Gestion des demandes de suppression (délai de grâce 30j + purge définitive)
+router.patch(
+  "/shops/:id/cancel-deletion",
+  SuperAdminShopController.cancelShopDeletion,
+);
+router.delete(
+  "/shops/:id/purge",
+  SuperAdminShopController.purgeShopPermanently,
+);
+
 // Subscription management
 
 router.post("/subscription", SuperAdminShopController.subscription);

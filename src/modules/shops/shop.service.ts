@@ -1,4 +1,9 @@
 import { isBlockedStatus } from "../../helpers/shop-status.js";
+import {
+  assertTermsAccepted,
+  CURRENT_TERMS_VERSION,
+} from "../../helpers/legal.js";
+import { ShopDeletionService } from "./shop-deletion.service.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { logger } from "../../config/logger.js";
@@ -22,7 +27,7 @@ import {
   getFullStorageUrl,
   validateFile,
 } from "../../utils/file-upload.js";
-import { LOGO_BUCKET } from "../../config/storage.config.js";
+import { LOGO_BUCKET, PRODUCT_BUCKET } from "../../config/storage.config.js";
 import { UploadService } from "../uploads/upload.service.js";
 import { AccountAuthService } from "../email/account-auth.service.js";
 
@@ -83,6 +88,8 @@ export const ShopService = {
             email,
             password: hashedPassword,
             role: "ADMIN",
+            termsAcceptedAt: new Date(),
+            termsVersion: CURRENT_TERMS_VERSION,
           },
         });
 
@@ -390,6 +397,7 @@ export const ShopService = {
     adminPassword?: string;
     currentShop?: string;
     planType?: PlanType;
+    acceptedTerms?: boolean;
   }) => {
     const {
       shopName,
@@ -400,11 +408,14 @@ export const ShopService = {
       adminPassword,
       currentShop,
       planType,
+      acceptedTerms,
     } = payload;
 
     if (!shopName || !ownerName || !email || !adminPassword || !planType) {
       throw new BadRequestError("Champs obligatoires manquants");
     }
+
+    assertTermsAccepted(acceptedTerms);
 
     const existingShop = await ShopService.find(email);
     if (existingShop && currentShop === "PRIMARY") {
@@ -636,5 +647,134 @@ export const ShopService = {
       where: { id: shopId },
       data: { logoUrl: null },
     });
+  },
+
+  /**
+   * Exporte l'intégralité des données d'une boutique (portabilité / droit d'accès).
+   * Disponible sur toutes les formules (y compris Gratuit), mots de passe exclus.
+   */
+  exportShopData: async (shopId: number) => {
+    const shop = await prisma.shop.findUnique({
+      where: { id: shopId },
+      select: {
+        id: true,
+        name: true,
+        ownerName: true,
+        email: true,
+        phone: true,
+        address: true,
+        logoUrl: true,
+        status: true,
+        currentShop: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+    if (!shop) {
+      throw new NotFoundError("Boutique introuvable");
+    }
+
+    const [
+      users,
+      categories,
+      products,
+      clients,
+      suppliers,
+      sales,
+      stockMovements,
+      cashRegisters,
+      subscriptions,
+    ] = await Promise.all([
+      prisma.user.findMany({
+        where: { shopId },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          isActive: true,
+          emailVerifiedAt: true,
+          termsAcceptedAt: true,
+          termsVersion: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+        orderBy: { id: "asc" },
+      }),
+      prisma.category.findMany({ where: { shopId }, orderBy: { id: "asc" } }),
+      prisma.product.findMany({ where: { shopId }, orderBy: { id: "asc" } }),
+      prisma.client.findMany({ where: { shopId }, orderBy: { id: "asc" } }),
+      prisma.supplier.findMany({
+        where: { shopId },
+        include: {
+          supplierDebts: {
+            include: { payments: true },
+            orderBy: { createdAt: "desc" },
+          },
+        },
+        orderBy: { id: "asc" },
+      }),
+      prisma.sale.findMany({
+        where: { shopId },
+        include: {
+          items: true,
+          payments: true,
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.stockMovement.findMany({
+        where: { shopId },
+        orderBy: { createdAt: "desc" },
+      }),
+      prisma.cashRegister.findMany({
+        where: { shopId },
+        include: { transactions: true },
+        orderBy: { openedAt: "desc" },
+      }),
+      prisma.subscription.findMany({
+        where: { shopId },
+        include: {
+          plan: { select: { code: true, name: true, price: true } },
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+    ]);
+
+    return {
+      exportedAt: new Date().toISOString(),
+      formatVersion: "1.0",
+      shop: {
+        ...shop,
+        logoUrl: shop.logoUrl
+          ? getFullStorageUrl(LOGO_BUCKET, shop.logoUrl)
+          : null,
+      },
+      users,
+      categories,
+      products: products.map((p) => ({
+        ...p,
+        imageUrl: p.imageUrl
+          ? getFullStorageUrl(PRODUCT_BUCKET, p.imageUrl)
+          : null,
+      })),
+      clients,
+      suppliers,
+      sales,
+      stockMovements,
+      cashRegisters,
+      subscriptions,
+    };
+  },
+
+  /**
+   * Programme la suppression de la boutique (délai de grâce de 30 jours,
+   * accès immédiatement bloqué, purge automatique à J+30 ou via Super Admin).
+   */
+  deleteShopAccount: async (
+    shopId: number,
+    userId: number,
+    payload: { password?: string; confirmation?: string; reason?: string },
+  ) => {
+    return ShopDeletionService.requestDeletion(shopId, userId, payload);
   },
 };

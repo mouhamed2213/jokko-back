@@ -4,6 +4,7 @@ import { env } from "../../config/env-config.js";
 import { logger } from "../../config/logger.js";
 import { prisma } from "../../config/prisma.js";
 import { isBlockedStatus } from "../../helpers/shop-status.js";
+import { CURRENT_TERMS_VERSION } from "../../helpers/legal.js";
 import {
   BadRequestError,
   ForbiddenError,
@@ -86,6 +87,15 @@ export const AuthService = {
       isBlockedStatus(user.shop.status) ||
       isBlockedStatus(user.shop.primaryShop?.status)
     ) {
+      const isPendingDeletion =
+        user.shop.status === "PENDING_DELETION" ||
+        user.shop.primaryShop?.status === "PENDING_DELETION";
+      if (isPendingDeletion) {
+        throw new ForbiddenError(
+          "Cette boutique est en attente de suppression définitive. Contactez le support pour annuler la demande avant la date limite.",
+          "SHOP_PENDING_DELETION",
+        );
+      }
       throw new ForbiddenError(
         "Cette boutique est archivée. Contactez le support pour la réactiver.",
         "SHOP_ARCHIVED",
@@ -120,7 +130,37 @@ export const AuthService = {
         shopId: user.shopId,
         shopName: user.shop.name,
         emailVerifiedAt: user.emailVerifiedAt,
+        termsAcceptedAt: user.termsAcceptedAt,
+        termsVersion: user.termsVersion,
+        currentTermsVersion: CURRENT_TERMS_VERSION,
       },
+    };
+  },
+
+  acceptTerms: async (userId: number) => {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, isActive: true },
+    });
+    if (!user || !user.isActive) {
+      throw new NotFoundError("Utilisateur introuvable");
+    }
+
+    const updated = await prisma.user.update({
+      where: { id: userId },
+      data: {
+        termsAcceptedAt: new Date(),
+        termsVersion: CURRENT_TERMS_VERSION,
+      },
+      select: {
+        termsAcceptedAt: true,
+        termsVersion: true,
+      },
+    });
+
+    return {
+      ...updated,
+      currentTermsVersion: CURRENT_TERMS_VERSION,
     };
   },
 
