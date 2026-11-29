@@ -82,12 +82,13 @@ enum CurrentShopType {
 }
 
 model Subscription {
-  id           Int                @id @default(autoincrement())
-  shopId       Int
-  shopOwnerId  Int
-  planId       Int
-  status       SubscriptionStatus @default(TRIAL)
-  startDate    DateTime           @default(now())
+  id                Int                @id @default(autoincrement())
+  shopId            Int
+  shopOwnerId       Int
+  planId            Int
+  status            SubscriptionStatus @default(TRIAL)
+  billingCycle      BillingCycle       @default(MONTHLY)
+  startDate         DateTime           @default(now())
   endDate      DateTime?
   gracePeriodEndsAt DateTime?
   createdAt    DateTime           @default(now())
@@ -421,8 +422,9 @@ model Payment {
   planCode String?
   planName String?
 
-  status      PaymentStatus @default(PENDING)
-  paymentType PaymentType   @default(SUBSCRIPTION)
+  status       PaymentStatus @default(PENDING)
+  paymentType  PaymentType   @default(SUBSCRIPTION)
+  billingCycle BillingCycle  @default(MONTHLY)
 
   amount Int
 
@@ -462,6 +464,11 @@ enum PaymentMethod {
   ORANGE_MONEY
   OTHER
   IN_APP
+}
+
+enum BillingCycle {
+  MONTHLY
+  ANNUAL
 }
 
 enum SubscriptionStatus {

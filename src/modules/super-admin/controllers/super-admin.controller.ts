@@ -175,15 +175,16 @@ export const SuperAdminShopController = {
   // extendTrialPeriod
   subscription: async (req: AuthRequest, res: Response, next: NextFunction) => {
     try {
-      const { shop_id, planType, provider, amount, transactionReference } = req.body ?? {};
+      const { shop_id, planType, provider, billingCycle, amount, transactionReference } = req.body ?? {};
       const result = await SubscriptionManagementService.changePlan({
         shopId: Number(shop_id),
         planCode: planType,
         provider,
+        billingCycle,
         amount: amount === undefined ? undefined : Number(amount),
         transactionReference,
       });
-      logger.info("Subscription plan change requested", { shopId: Number(shop_id), planType, paymentId: result.payment?.id });
+      logger.info("Subscription plan change requested", { shopId: Number(shop_id), planType, billingCycle: billingCycle ?? "MONTHLY", paymentId: result.payment?.id });
       return res.status(201).json(result);
     } catch (e) {
       logger.warn(`Error cannot change subscription plan ${e}`);

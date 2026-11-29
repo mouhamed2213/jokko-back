@@ -46,6 +46,7 @@ export type SubscriptionMinAggregateOutputType = {
   shopOwnerId: number | null
   planId: number | null
   status: $Enums.SubscriptionStatus | null
+  billingCycle: $Enums.BillingCycle | null
   startDate: Date | null
   endDate: Date | null
   gracePeriodEndsAt: Date | null
@@ -58,6 +59,7 @@ export type SubscriptionMaxAggregateOutputType = {
   shopOwnerId: number | null
   planId: number | null
   status: $Enums.SubscriptionStatus | null
+  billingCycle: $Enums.BillingCycle | null
   startDate: Date | null
   endDate: Date | null
   gracePeriodEndsAt: Date | null
@@ -70,6 +72,7 @@ export type SubscriptionCountAggregateOutputType = {
   shopOwnerId: number
   planId: number
   status: number
+  billingCycle: number
   startDate: number
   endDate: number
   gracePeriodEndsAt: number
@@ -98,6 +101,7 @@ export type SubscriptionMinAggregateInputType = {
   shopOwnerId?: true
   planId?: true
   status?: true
+  billingCycle?: true
   startDate?: true
   endDate?: true
   gracePeriodEndsAt?: true
@@ -110,6 +114,7 @@ export type SubscriptionMaxAggregateInputType = {
   shopOwnerId?: true
   planId?: true
   status?: true
+  billingCycle?: true
   startDate?: true
   endDate?: true
   gracePeriodEndsAt?: true
@@ -122,6 +127,7 @@ export type SubscriptionCountAggregateInputType = {
   shopOwnerId?: true
   planId?: true
   status?: true
+  billingCycle?: true
   startDate?: true
   endDate?: true
   gracePeriodEndsAt?: true
@@ -221,6 +227,7 @@ export type SubscriptionGroupByOutputType = {
   shopOwnerId: number
   planId: number
   status: $Enums.SubscriptionStatus
+  billingCycle: $Enums.BillingCycle
   startDate: Date
   endDate: Date | null
   gracePeriodEndsAt: Date | null
@@ -256,6 +263,7 @@ export type SubscriptionWhereInput = {
   shopOwnerId?: Prisma.IntFilter<"Subscription"> | number
   planId?: Prisma.IntFilter<"Subscription"> | number
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFilter<"Subscription"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
   gracePeriodEndsAt?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
@@ -272,6 +280,7 @@ export type SubscriptionOrderByWithRelationInput = {
   shopOwnerId?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   gracePeriodEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -291,6 +300,7 @@ export type SubscriptionWhereUniqueInput = Prisma.AtLeast<{
   shopOwnerId?: Prisma.IntFilter<"Subscription"> | number
   planId?: Prisma.IntFilter<"Subscription"> | number
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFilter<"Subscription"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
   gracePeriodEndsAt?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
@@ -307,6 +317,7 @@ export type SubscriptionOrderByWithAggregationInput = {
   shopOwnerId?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   gracePeriodEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -327,6 +338,7 @@ export type SubscriptionScalarWhereWithAggregatesInput = {
   shopOwnerId?: Prisma.IntWithAggregatesFilter<"Subscription"> | number
   planId?: Prisma.IntWithAggregatesFilter<"Subscription"> | number
   status?: Prisma.EnumSubscriptionStatusWithAggregatesFilter<"Subscription"> | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"Subscription"> | $Enums.BillingCycle
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Subscription"> | Date | string
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Subscription"> | Date | string | null
   gracePeriodEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Subscription"> | Date | string | null
@@ -335,6 +347,7 @@ export type SubscriptionScalarWhereWithAggregatesInput = {
 
 export type SubscriptionCreateInput = {
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -351,6 +364,7 @@ export type SubscriptionUncheckedCreateInput = {
   shopOwnerId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -360,6 +374,7 @@ export type SubscriptionUncheckedCreateInput = {
 
 export type SubscriptionUpdateInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -376,6 +391,7 @@ export type SubscriptionUncheckedUpdateInput = {
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -389,6 +405,7 @@ export type SubscriptionCreateManyInput = {
   shopOwnerId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -397,6 +414,7 @@ export type SubscriptionCreateManyInput = {
 
 export type SubscriptionUpdateManyMutationInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -409,6 +427,7 @@ export type SubscriptionUncheckedUpdateManyInput = {
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -431,6 +450,7 @@ export type SubscriptionCountOrderByAggregateInput = {
   shopOwnerId?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   gracePeriodEndsAt?: Prisma.SortOrder
@@ -450,6 +470,7 @@ export type SubscriptionMaxOrderByAggregateInput = {
   shopOwnerId?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   gracePeriodEndsAt?: Prisma.SortOrder
@@ -462,6 +483,7 @@ export type SubscriptionMinOrderByAggregateInput = {
   shopOwnerId?: Prisma.SortOrder
   planId?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   gracePeriodEndsAt?: Prisma.SortOrder
@@ -568,6 +590,10 @@ export type EnumSubscriptionStatusFieldUpdateOperationsInput = {
   set?: $Enums.SubscriptionStatus
 }
 
+export type EnumBillingCycleFieldUpdateOperationsInput = {
+  set?: $Enums.BillingCycle
+}
+
 export type SubscriptionCreateNestedManyWithoutPlanInput = {
   create?: Prisma.XOR<Prisma.SubscriptionCreateWithoutPlanInput, Prisma.SubscriptionUncheckedCreateWithoutPlanInput> | Prisma.SubscriptionCreateWithoutPlanInput[] | Prisma.SubscriptionUncheckedCreateWithoutPlanInput[]
   connectOrCreate?: Prisma.SubscriptionCreateOrConnectWithoutPlanInput | Prisma.SubscriptionCreateOrConnectWithoutPlanInput[]
@@ -628,6 +654,7 @@ export type SubscriptionUpdateOneWithoutSubsctiptionNestedInput = {
 
 export type SubscriptionCreateWithoutShopInput = {
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -642,6 +669,7 @@ export type SubscriptionUncheckedCreateWithoutShopInput = {
   shopOwnerId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -684,6 +712,7 @@ export type SubscriptionScalarWhereInput = {
   shopOwnerId?: Prisma.IntFilter<"Subscription"> | number
   planId?: Prisma.IntFilter<"Subscription"> | number
   status?: Prisma.EnumSubscriptionStatusFilter<"Subscription"> | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Subscription"> | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFilter<"Subscription"> | Date | string
   endDate?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
   gracePeriodEndsAt?: Prisma.DateTimeNullableFilter<"Subscription"> | Date | string | null
@@ -692,6 +721,7 @@ export type SubscriptionScalarWhereInput = {
 
 export type SubscriptionCreateWithoutShopOwnerInput = {
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -706,6 +736,7 @@ export type SubscriptionUncheckedCreateWithoutShopOwnerInput = {
   shopId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -741,6 +772,7 @@ export type SubscriptionUpdateManyWithWhereWithoutShopOwnerInput = {
 
 export type SubscriptionCreateWithoutPlanInput = {
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -755,6 +787,7 @@ export type SubscriptionUncheckedCreateWithoutPlanInput = {
   shopId: number
   shopOwnerId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -790,6 +823,7 @@ export type SubscriptionUpdateManyWithWhereWithoutPlanInput = {
 
 export type SubscriptionCreateWithoutSubsctiptionInput = {
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -805,6 +839,7 @@ export type SubscriptionUncheckedCreateWithoutSubsctiptionInput = {
   shopOwnerId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -829,6 +864,7 @@ export type SubscriptionUpdateToOneWithWhereWithoutSubsctiptionInput = {
 
 export type SubscriptionUpdateWithoutSubsctiptionInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -844,6 +880,7 @@ export type SubscriptionUncheckedUpdateWithoutSubsctiptionInput = {
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -855,6 +892,7 @@ export type SubscriptionCreateManyShopInput = {
   shopOwnerId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -863,6 +901,7 @@ export type SubscriptionCreateManyShopInput = {
 
 export type SubscriptionUpdateWithoutShopInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -877,6 +916,7 @@ export type SubscriptionUncheckedUpdateWithoutShopInput = {
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -889,6 +929,7 @@ export type SubscriptionUncheckedUpdateManyWithoutShopInput = {
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -900,6 +941,7 @@ export type SubscriptionCreateManyShopOwnerInput = {
   shopId: number
   planId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -908,6 +950,7 @@ export type SubscriptionCreateManyShopOwnerInput = {
 
 export type SubscriptionUpdateWithoutShopOwnerInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -922,6 +965,7 @@ export type SubscriptionUncheckedUpdateWithoutShopOwnerInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -934,6 +978,7 @@ export type SubscriptionUncheckedUpdateManyWithoutShopOwnerInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   planId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -945,6 +990,7 @@ export type SubscriptionCreateManyPlanInput = {
   shopId: number
   shopOwnerId: number
   status?: $Enums.SubscriptionStatus
+  billingCycle?: $Enums.BillingCycle
   startDate?: Date | string
   endDate?: Date | string | null
   gracePeriodEndsAt?: Date | string | null
@@ -953,6 +999,7 @@ export type SubscriptionCreateManyPlanInput = {
 
 export type SubscriptionUpdateWithoutPlanInput = {
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -967,6 +1014,7 @@ export type SubscriptionUncheckedUpdateWithoutPlanInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -979,6 +1027,7 @@ export type SubscriptionUncheckedUpdateManyWithoutPlanInput = {
   shopId?: Prisma.IntFieldUpdateOperationsInput | number
   shopOwnerId?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumSubscriptionStatusFieldUpdateOperationsInput | $Enums.SubscriptionStatus
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   gracePeriodEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1022,6 +1071,7 @@ export type SubscriptionSelect<ExtArgs extends runtime.Types.Extensions.Internal
   shopOwnerId?: boolean
   planId?: boolean
   status?: boolean
+  billingCycle?: boolean
   startDate?: boolean
   endDate?: boolean
   gracePeriodEndsAt?: boolean
@@ -1039,6 +1089,7 @@ export type SubscriptionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   shopOwnerId?: boolean
   planId?: boolean
   status?: boolean
+  billingCycle?: boolean
   startDate?: boolean
   endDate?: boolean
   gracePeriodEndsAt?: boolean
@@ -1054,6 +1105,7 @@ export type SubscriptionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   shopOwnerId?: boolean
   planId?: boolean
   status?: boolean
+  billingCycle?: boolean
   startDate?: boolean
   endDate?: boolean
   gracePeriodEndsAt?: boolean
@@ -1069,13 +1121,14 @@ export type SubscriptionSelectScalar = {
   shopOwnerId?: boolean
   planId?: boolean
   status?: boolean
+  billingCycle?: boolean
   startDate?: boolean
   endDate?: boolean
   gracePeriodEndsAt?: boolean
   createdAt?: boolean
 }
 
-export type SubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "shopOwnerId" | "planId" | "status" | "startDate" | "endDate" | "gracePeriodEndsAt" | "createdAt", ExtArgs["result"]["subscription"]>
+export type SubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "shopOwnerId" | "planId" | "status" | "billingCycle" | "startDate" | "endDate" | "gracePeriodEndsAt" | "createdAt", ExtArgs["result"]["subscription"]>
 export type SubscriptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   shopOwner?: boolean | Prisma.ShopOwnerDefaultArgs<ExtArgs>
@@ -1108,6 +1161,7 @@ export type $SubscriptionPayload<ExtArgs extends runtime.Types.Extensions.Intern
     shopOwnerId: number
     planId: number
     status: $Enums.SubscriptionStatus
+    billingCycle: $Enums.BillingCycle
     startDate: Date
     endDate: Date | null
     gracePeriodEndsAt: Date | null
@@ -1544,6 +1598,7 @@ export interface SubscriptionFieldRefs {
   readonly shopOwnerId: Prisma.FieldRef<"Subscription", 'Int'>
   readonly planId: Prisma.FieldRef<"Subscription", 'Int'>
   readonly status: Prisma.FieldRef<"Subscription", 'SubscriptionStatus'>
+  readonly billingCycle: Prisma.FieldRef<"Subscription", 'BillingCycle'>
   readonly startDate: Prisma.FieldRef<"Subscription", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Subscription", 'DateTime'>
   readonly gracePeriodEndsAt: Prisma.FieldRef<"Subscription", 'DateTime'>

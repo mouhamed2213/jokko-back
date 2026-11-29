@@ -108,6 +108,7 @@ export const SuperAdminShopService = {
         subscription: subscription
           ? {
               status: lifecycle?.status ?? subscription.status,
+              billingCycle: subscription.billingCycle,
               endDate: subscription.endDate,
               gracePeriodEndsAt: lifecycle?.gracePeriodEndsAt ?? null,
               gracePeriodDaysRemaining: lifecycle?.gracePeriodDaysRemaining ?? 0,
@@ -241,6 +242,7 @@ export const SuperAdminShopService = {
       ? {
           id: subscription.id,
           status: lifecycle?.status ?? subscription.status,
+          billingCycle: subscription.billingCycle,
           startDate: subscription.startDate,
           endDate: subscription.endDate,
           gracePeriodEndsAt: lifecycle?.gracePeriodEndsAt ?? null,
