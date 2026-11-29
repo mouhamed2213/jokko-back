@@ -34,7 +34,18 @@ model Shop {
   email          String          @unique
   phone          String
   address        String?
+  ninea          String?
+  rccm           String?
   logoUrl        String?
+  invoiceTemplate        String   @default("CLASSIC")
+  invoicePrimaryColor    String   @default("#0b7a5a")
+  invoiceFooterText      String?
+  invoiceShowLogo        Boolean  @default(true)
+  invoiceShowNineaRccm   Boolean  @default(true)
+  invoiceShowCashier     Boolean  @default(true)
+  invoiceShowNotes       Boolean  @default(true)
+  invoiceShowSignatureBox Boolean @default(false)
+  invoiceStampUrl        String?
   primaryShopId  Int?
   primaryShop    Shop?           @relation("ShopHierarchy", fields: [primaryShopId], references: [id])
   secondaryShops Shop[]          @relation("ShopHierarchy")
