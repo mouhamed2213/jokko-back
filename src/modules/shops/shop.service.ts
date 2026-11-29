@@ -9,6 +9,7 @@ import {
   validateInvoiceSettings,
   type InvoiceSettingsInput,
 } from "../../helpers/invoice-branding.js";
+import { validateShopSettings } from "../../helpers/shop-settings.js";
 import { ShopDeletionService } from "./shop-deletion.service.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -598,28 +599,18 @@ export const ShopService = {
       rccm?: string;
     },
   ) => {
-    const { name, ownerName, phone, address, ninea, rccm } = payload;
-    if (!name || !ownerName || !phone) {
-      throw new BadRequestError(
-        "Nom boutique, nom propriétaire et numéro obligatoires",
-      );
-    }
-
-    const cleanNinea =
-      ninea !== undefined ? ninea.trim().slice(0, 80) || null : undefined;
-    const cleanRccm =
-      rccm !== undefined ? rccm.trim().slice(0, 80) || null : undefined;
+    const validated = validateShopSettings(payload);
 
     await prisma.$transaction(async (tx) => {
       const updated = await tx.shop.update({
         where: { id: shopId },
         data: {
-          name: name.trim(),
-          ownerName: ownerName.trim(),
-          phone: phone.trim(),
-          address: address?.trim() || null,
-          ...(cleanNinea !== undefined ? { ninea: cleanNinea } : {}),
-          ...(cleanRccm !== undefined ? { rccm: cleanRccm } : {}),
+          name: validated.name,
+          ownerName: validated.ownerName,
+          phone: validated.phone,
+          address: validated.address,
+          ...(validated.ninea !== undefined ? { ninea: validated.ninea } : {}),
+          ...(validated.rccm !== undefined ? { rccm: validated.rccm } : {}),
         },
       });
 
