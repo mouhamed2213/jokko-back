@@ -41,6 +41,9 @@ describe("invoice branding helpers", () => {
     assert.equal(valid.invoiceShowLogo, true);
     assert.equal(valid.invoiceShowSignatureBox, true);
 
+    const elegant = validateInvoiceSettings({ invoiceTemplate: "elegant" });
+    assert.equal(elegant.invoiceTemplate, "ELEGANT");
+
     assert.throws(
       () => validateInvoiceSettings({ invoiceTemplate: "FANCY" }),
       BadRequestError,

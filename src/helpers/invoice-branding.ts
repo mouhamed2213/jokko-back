@@ -1,6 +1,6 @@
 import { BadRequestError, ForbiddenError } from "../utils/errors.js";
 
-export const INVOICE_TEMPLATES = ["CLASSIC", "MODERN", "COMPACT"] as const;
+export const INVOICE_TEMPLATES = ["CLASSIC", "MODERN", "COMPACT", "ELEGANT"] as const;
 export type InvoiceTemplate = (typeof INVOICE_TEMPLATES)[number];
 
 export const DEFAULT_INVOICE_COLOR = "#0b7a5a";
@@ -66,7 +66,7 @@ export function validateInvoiceSettings(
     const raw = String(input.invoiceTemplate).trim().toUpperCase();
     if (!(INVOICE_TEMPLATES as readonly string[]).includes(raw)) {
       throw new BadRequestError(
-        "Modèle de facture invalide (CLASSIC, MODERN ou COMPACT attendu).",
+        "Modèle de facture invalide (CLASSIC, MODERN, COMPACT ou ELEGANT attendu).",
       );
     }
     out.invoiceTemplate = raw as InvoiceTemplate;
