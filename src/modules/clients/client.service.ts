@@ -10,7 +10,13 @@ import {
 export const ClientService = {
   list: async (
     shopId: number,
-    query: { search?: string; page?: number; limit?: number; paginated: boolean },
+    query: {
+      search?: string;
+      hasDebt?: boolean;
+      page?: number;
+      limit?: number;
+      paginated: boolean;
+    },
   ) => {
     const search = (query.search || "").trim();
     const page = Math.max(1, query.page || 1);
@@ -26,6 +32,17 @@ export const ClientService = {
               { phone: { contains: search, mode: "insensitive" } },
               { email: { contains: search, mode: "insensitive" } },
             ],
+          }
+        : {}),
+      ...(query.hasDebt
+        ? {
+            sales: {
+              some: {
+                shopId,
+                status: { not: "CANCELLED" },
+                remaining: { gt: 0 },
+              },
+            },
           }
         : {}),
     };

@@ -341,7 +341,13 @@ export const ProductService = {
 
   async list(
     shopId: number,
-    query: { search?: string; categoryId?: number; page?: number; limit?: number },
+    query: {
+      search?: string;
+      categoryId?: number;
+      stockStatus?: "in_stock" | "low_stock" | "out_of_stock";
+      page?: number;
+      limit?: number;
+    },
   ) {
     const search = (query.search || "").trim();
     const page = Math.max(1, query.page || 1);
@@ -356,8 +362,54 @@ export const ProductService = {
       ];
     }
     if (query.categoryId) where.categoryId = query.categoryId;
+    if (query.stockStatus === "out_of_stock") {
+      where.quantity = 0;
+    } else if (
+      query.stockStatus === "low_stock" ||
+      query.stockStatus === "in_stock"
+    ) {
+      where.quantity = { gt: 0 };
+    }
 
-    const [total, products] = await Promise.all([
+    const totalActiveProductsPromise = prisma.product.count({
+      where: { shopId, isActive: true },
+    });
+
+    if (
+      query.stockStatus === "low_stock" ||
+      query.stockStatus === "in_stock"
+    ) {
+      const [totalProducts, allCandidates] = await Promise.all([
+        totalActiveProductsPromise,
+        prisma.product.findMany({
+          where,
+          include: { category: true },
+          orderBy: { createdAt: "desc" },
+        }),
+      ]);
+
+      const filtered =
+        query.stockStatus === "low_stock"
+          ? allCandidates.filter((p) => p.quantity <= p.alertThreshold)
+          : allCandidates.filter((p) => p.quantity > p.alertThreshold);
+
+      const total = filtered.length;
+      const sliced = filtered.slice(skip, skip + limit);
+
+      return {
+        data: sliced.map((product) => mapProductToDto(product, "products")),
+        pagination: {
+          total,
+          page,
+          limit,
+          totalPages: Math.ceil(total / limit),
+        },
+        totalProducts,
+      };
+    }
+
+    const [totalProducts, total, products] = await Promise.all([
+      totalActiveProductsPromise,
       prisma.product.count({ where }),
       prisma.product.findMany({
         where,
@@ -371,7 +423,7 @@ export const ProductService = {
     return {
       data: products.map((product) => mapProductToDto(product, "products")),
       pagination: { total, page, limit, totalPages: Math.ceil(total / limit) },
-      totalProducts: total,
+      totalProducts,
     };
   },
 

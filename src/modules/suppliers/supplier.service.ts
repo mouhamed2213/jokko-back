@@ -17,6 +17,7 @@ export const SupplierService = {
       page?: number;
       limit?: number;
       agingBucket?: string;
+      hasDebt?: boolean;
       search?: string;
     },
   ) => {
@@ -61,7 +62,9 @@ export const SupplierService = {
             ],
           }
         : {}),
-      ...(agingRange ? { supplierDebts: { some: debtWhere } } : {}),
+      ...(agingRange || query.hasDebt
+        ? { supplierDebts: { some: debtWhere } }
+        : {}),
     };
 
     const [total, suppliers] = await Promise.all([

@@ -8,11 +8,23 @@ export const getProducts = async (
   next: NextFunction,
 ) => {
   try {
+    const rawStockStatus =
+      typeof req.query.stockStatus === "string"
+        ? req.query.stockStatus
+        : undefined;
+    const stockStatus =
+      rawStockStatus === "in_stock" ||
+      rawStockStatus === "low_stock" ||
+      rawStockStatus === "out_of_stock"
+        ? rawStockStatus
+        : undefined;
+
     const result = await ProductService.list(req.user!.shopId, {
       search: typeof req.query.search === "string" ? req.query.search : "",
       categoryId: req.query.categoryId
         ? Number(req.query.categoryId)
         : undefined,
+      stockStatus,
       page: Number(req.query.page) || 1,
       limit: Number(req.query.limit) || 20,
     });

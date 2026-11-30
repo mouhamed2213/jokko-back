@@ -11,6 +11,7 @@ export const getClients = async (
   try {
     const result = await ClientService.list(req.user!.shopId, {
       search: String(req.query.search || ""),
+      hasDebt: req.query.hasDebt === "true",
       paginated: req.query.page !== undefined || req.query.limit !== undefined,
       page: Number(req.query.page) || 1,
       limit: Number(req.query.limit) || 10,

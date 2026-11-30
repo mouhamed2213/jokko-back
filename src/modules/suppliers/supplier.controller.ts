@@ -15,6 +15,7 @@ export const getSuppliers = async (
         typeof req.query.agingBucket === "string"
           ? req.query.agingBucket
           : undefined,
+      hasDebt: req.query.hasDebt === "true",
       search: typeof req.query.search === "string" ? req.query.search : "",
     });
     return res.status(200).json(result);
