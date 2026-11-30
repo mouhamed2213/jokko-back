@@ -4,6 +4,10 @@ import { env } from "../config/env-config.js";
 import { logger } from "../config/logger.js";
 import { prisma } from "../config/prisma.js";
 import { PlanType } from "../database/prisma/generated/prisma/enums.js";
+import {
+  getShopCookieToken,
+  getSuperAdminCookieToken,
+} from "../helpers/auth-cookies.js";
 import { UnauthorizedError } from "../utils/errors.js";
 import { isShopBlocked } from "../helpers/shop-status.js";
 
@@ -25,19 +29,15 @@ export const protect = async (
   next: NextFunction,
 ) => {
   try {
+    const cookieToken = getShopCookieToken(req);
     const authHeader = req.headers.authorization;
-    // Support du token en query param pour EventSource (SSE)
+    // Support temporaire Bearer + query param (transition douce sans coupure)
+    const bearerToken = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : undefined;
     const queryToken = req.query.token as string | undefined;
 
-    if (!authHeader && !queryToken) {
-      return res
-        .status(401)
-        .json({ message: "Accès non autorisé : token manquant" });
-    }
-
-    const token = authHeader?.startsWith("Bearer ")
-      ? authHeader.split(" ")[1]
-      : queryToken;
+    const token = cookieToken || bearerToken || queryToken;
 
     if (!token) {
       return res
@@ -145,19 +145,16 @@ export const protectSuperAdmin = async (
   next: NextFunction,
 ) => {
   try {
+    const cookieToken = getSuperAdminCookieToken(req);
     const authHeader = req.headers.authorization;
+    const bearerToken = authHeader?.startsWith("Bearer ")
+      ? authHeader.slice(7).trim()
+      : undefined;
 
-    if (!authHeader?.startsWith("Bearer ")) {
-      logger.warn("Tentative d'accès Super Admin sans token");
-      return res.status(401).json({
-        message: "Accès non autorisé : token manquant",
-      });
-    }
-
-    const token = authHeader.slice(7).trim();
+    const token = cookieToken || bearerToken;
 
     if (!token) {
-      logger.warn("Tentative d'accès Super Admin avec un token vide");
+      logger.warn("Tentative d'accès Super Admin sans token");
       return res.status(401).json({
         message: "Accès non autorisé : token manquant",
       });

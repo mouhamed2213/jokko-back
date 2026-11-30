@@ -286,4 +286,65 @@ export const AuthService = {
       billingShopId: shop.primaryShopId ?? shop.id,
     };
   },
+
+  getSessionUser: async (userId: number, shopId: number) => {
+    const [user, shop] = await Promise.all([
+      prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          isActive: true,
+          emailVerifiedAt: true,
+          termsAcceptedAt: true,
+          termsVersion: true,
+        },
+      }),
+      prisma.shop.findUnique({
+        where: { id: shopId },
+        select: {
+          id: true,
+          name: true,
+          subscriptions: {
+            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+            take: 1,
+            select: { plan: { select: { code: true } } },
+          },
+          primaryShop: {
+            select: {
+              subscriptions: {
+                orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+                take: 1,
+                select: { plan: { select: { code: true } } },
+              },
+            },
+          },
+        },
+      }),
+    ]);
+
+    if (!user || !user.isActive || !shop) {
+      throw new UnauthorizedError("Session invalide");
+    }
+
+    const billingSub = shop.primaryShop
+      ? shop.primaryShop.subscriptions[0]
+      : shop.subscriptions[0];
+
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      plan: billingSub?.plan.code ?? "FREE",
+      shopId: shop.id,
+      shopName: shop.name,
+      emailVerifiedAt: user.emailVerifiedAt,
+      termsAcceptedAt: user.termsAcceptedAt,
+      termsVersion: user.termsVersion,
+      currentTermsVersion: CURRENT_TERMS_VERSION,
+    };
+  },
 };

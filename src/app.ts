@@ -24,20 +24,20 @@ export function createApp() {
     "http://localhost:4200",
     "http://localhost:5173",
   ];
-  const allowedOrigins = env.mode === "production" ? origins : "*";
+  const allowedOrigins = env.mode === "production" ? origins : true;
 
   app.use(
     cors({
       origin:
         env.mode === "production"
           ? (origin, callback) => {
-              if (!origin || allowedOrigins.includes(origin)) {
+              if (!origin || origins.includes(origin)) {
                 callback(null, true);
               } else {
                 callback(new Error("Bloqué par CORS"));
               }
             }
-          : "*",
+          : allowedOrigins,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
       credentials: true,

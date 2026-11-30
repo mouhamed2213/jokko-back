@@ -1,4 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
+import {
+  clearShopAuthCookie,
+  setSwitchShopAuthCookie,
+} from "../../helpers/auth-cookies.js";
 import type { AuthRequest } from "../../middlewares/auth.middleware.js";
 import { UnauthorizedError } from "../../utils/errors.js";
 import { ShopService } from "./shop.service.js";
@@ -74,6 +78,7 @@ export const switchShop = async (
       req.user.ownerId,
       req.body,
     );
+    setSwitchShopAuthCookie(res, token);
     return res
       .status(200)
       .json({ message: "Liste des boutiques", token, user });
@@ -216,6 +221,7 @@ export const deleteShopAccount = async (
       req.user!.userId,
       req.body ?? {},
     );
+    clearShopAuthCookie(res);
     return res.status(200).json({
       message:
         "Votre demande de suppression est enregistrée. L'accès est suspendu et la purge définitive aura lieu dans 30 jours.",

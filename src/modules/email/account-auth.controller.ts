@@ -1,5 +1,6 @@
 import type { Response, Request } from "express";
 import { logger } from "../../config/logger.js";
+import { clearAllAuthCookies } from "../../helpers/auth-cookies.js";
 import { AppError } from "../../utils/errors.js";
 import type { AuthRequest } from "../../middlewares/auth.middleware.js";
 import { AccountAuthService } from "./account-auth.service.js";
@@ -93,6 +94,7 @@ export const AccountAuthController = {
     }
     try {
       await AccountAuthService.resetPassword(token, password);
+      clearAllAuthCookies(res);
       return res.status(200).json({ message: "Mot de passe réinitialisé avec succès." });
     } catch (error) {
       return respondWithBadRequest(res, error);
@@ -130,6 +132,7 @@ export const AccountAuthController = {
     }
     try {
       await AccountAuthService.confirmEmailChange(token);
+      clearAllAuthCookies(res);
       return res.status(200).json({ message: "Adresse email modifiée avec succès. Reconnectez-vous avec votre nouvelle adresse." });
     } catch (error) {
       return respondWithBadRequest(res, error);
