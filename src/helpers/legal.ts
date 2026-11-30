@@ -4,7 +4,7 @@ import { BadRequestError } from "../utils/errors.js";
  * Version courante des Conditions Générales d'Utilisation et de la Politique de confidentialité.
  * À incrémenter (format YYYY-MM-DD) lors d'une modification substantielle des textes légaux.
  */
-export const CURRENT_TERMS_VERSION = "2026-11-22";
+export const CURRENT_TERMS_VERSION = "2026-11-30";
 
 export const DELETE_ACCOUNT_CONFIRMATION_WORD = "SUPPRIMER";
 
