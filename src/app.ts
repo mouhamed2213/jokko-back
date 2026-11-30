@@ -1,30 +1,12 @@
 import cors from "cors";
-import express, { Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import morgan from "morgan";
 import { env } from "./config/env-config.js";
 import { logger, morganStream } from "./config/logger.js";
 import { ErrorHandler } from "./middlewares/error-handler.middleware.js";
 import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
-import analyticsRoutes from "./modules/analytics/analytics.routes.js";
-import authRoutes from "./modules/auth/auth.routes.js";
-import cashRoutes from "./modules/cash/cash.routes.js";
-import categoryRoutes from "./modules/categories/category.routes.js";
-import clientRoutes from "./modules/clients/client.routes.js";
-import contactRoutes from "./modules/contact/contact.routes.js";
-import dashboardRoutes from "./modules/dashboard/dashboard.routes.js";
-import invoiceRoutes from "./modules/invoices/invoice.routes.js";
-import { maintenanceMiddleware } from "./modules/maintenance/maintenance.middleware.js";
-import maintenanceRoutes from "./modules/maintenance/maintenance.routes.js";
-import notificationRoutes from "./modules/notifications/notification.routes.js";
-import productRoutes from "./modules/products/product.routes.js";
-import saleRoutes from "./modules/sales/sale.routes.js";
-import shopRoutes from "./modules/shops/shop.routes.js";
-import stockRoutes from "./modules/stock/stock.routes.js";
-import subscriptionRoutes from "./modules/subscriptions/subscription.routes.js";
-import superAdminRoutes from "./modules/super-admin/super-admin.routes.js";
-import supplierRoutes from "./modules/suppliers/supplier.routes.js";
-import userRoutes from "./modules/users/user.routes.js";
+import { createV1Router } from "./routes/v1.routes.js";
 
 export function createApp() {
   const app = express();
@@ -64,6 +46,9 @@ export function createApp() {
         "RateLimit-Remaining",
         "RateLimit-Reset",
         "Retry-After",
+        "X-API-Version",
+        "Deprecation",
+        "Link",
       ],
     }),
   );
@@ -80,29 +65,39 @@ export function createApp() {
   );
 
   app.get("/", (_req: Request, res: Response) => {
-    res.json({ message: "Jokko Business API v1.0", status: "running" });
+    res.json({
+      message: "Jokko Business API v1",
+      version: "v1",
+      basePath: "/api/v1",
+      status: "running",
+    });
   });
 
-  app.use("/api/auth", authRoutes);
-  app.use("/api/super-admin", superAdminRoutes);
-  app.use("/api/maintenance", maintenanceRoutes);
+  const v1Router = createV1Router();
 
-  app.use("/api", maintenanceMiddleware);
-  app.use("/api/contact", contactRoutes);
-  app.use("/api/users", userRoutes);
-  app.use("/api/categories", categoryRoutes);
-  app.use("/api/products", productRoutes);
-  app.use("/api/clients", clientRoutes);
-  app.use("/api/suppliers", supplierRoutes);
-  app.use("/api/stock", stockRoutes);
-  app.use("/api/sales", saleRoutes);
-  app.use("/api/invoices", invoiceRoutes);
-  app.use("/api/cash", cashRoutes);
-  app.use("/api/dashboard", dashboardRoutes);
-  app.use("/api/shop", shopRoutes);
-  app.use("/api/notifications", notificationRoutes);
-  app.use("/api/subscription", subscriptionRoutes);
-  app.use("/api/analytics", analyticsRoutes);
+  // Route principale versionnée : /api/v1/*
+  app.use(
+    "/api/v1",
+    (_req: Request, res: Response, next: NextFunction) => {
+      res.setHeader("X-API-Version", "v1");
+      next();
+    },
+    v1Router,
+  );
+
+  // Alias de compatibilité temporaire : /api/* (évite toute coupure lors du déploiement back/front)
+  app.use(
+    "/api",
+    (req: Request, res: Response, next: NextFunction) => {
+      if (req.path === "/v1" || req.path.startsWith("/v1/")) {
+        return next();
+      }
+      res.setHeader("X-API-Version", "v1");
+      res.setHeader("Deprecation", "true");
+      res.setHeader("Link", '</api/v1>; rel="successor-version"');
+      return v1Router(req, res, next);
+    },
+  );
 
   app.use((req: Request, res: Response) => {
     logger.warn(`404 — Route non trouvée : ${req.method} ${req.originalUrl}`);

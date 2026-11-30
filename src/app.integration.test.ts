@@ -117,22 +117,37 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
     });
   });
 
-  it("GET / returns 200 healthcheck", async () => {
+  it("GET / returns 200 healthcheck with v1 metadata", async () => {
     const res = await fetch(`${baseUrl}/`);
     assert.equal(res.status, 200);
     const body = (await res.json()) as any;
     assert.equal(body.status, "running");
+    assert.equal(body.version, "v1");
+    assert.equal(body.basePath, "/api/v1");
   });
 
-  it("GET /api/unknown-route returns 404 JSON", async () => {
-    const res = await fetch(`${baseUrl}/api/unknown-route`);
+  it("GET /api/v1/unknown-route returns 404 JSON without Deprecation header", async () => {
+    const res = await fetch(`${baseUrl}/api/v1/unknown-route`);
     assert.equal(res.status, 404);
+    assert.equal(res.headers.get("x-api-version"), "v1");
+    assert.equal(res.headers.get("deprecation"), null);
     const body = (await res.json()) as any;
     assert.match(body.message, /Route non trouvée/);
   });
 
-  it("POST /api/sales with malformed JSON returns 400 INVALID_JSON without stack leak", async () => {
+  it("keeps legacy /api/* alias working with Deprecation header", async () => {
     const res = await fetch(`${baseUrl}/api/sales`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: [] }),
+    });
+    assert.equal(res.status, 401);
+    assert.equal(res.headers.get("x-api-version"), "v1");
+    assert.equal(res.headers.get("deprecation"), "true");
+  });
+
+  it("POST /api/v1/sales with malformed JSON returns 400 INVALID_JSON without stack leak", async () => {
+    const res = await fetch(`${baseUrl}/api/v1/sales`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{ invalid json",
@@ -143,45 +158,47 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
     assert.equal(body.stack, undefined);
   });
 
-  it("POST /api/sales without token returns 401", async () => {
-    const res = await fetch(`${baseUrl}/api/sales`, {
+  it("POST /api/v1/sales without token returns 401", async () => {
+    const res = await fetch(`${baseUrl}/api/v1/sales`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ items: [] }),
     });
     assert.equal(res.status, 401);
+    assert.equal(res.headers.get("x-api-version"), "v1");
+    assert.equal(res.headers.get("deprecation"), null);
   });
 
-  it("GET /api/sales returns 503 when maintenance mode is enabled", async () => {
+  it("GET /api/v1/sales returns 503 when maintenance mode is enabled", async () => {
     mock.restoreAll();
     mock.method(MaintenanceService, "getStatus", async () => ({
       enabled: true,
       message: "Maintenance en cours",
     }));
 
-    const res = await fetch(`${baseUrl}/api/sales`);
+    const res = await fetch(`${baseUrl}/api/v1/sales`);
     assert.equal(res.status, 503);
     const body = (await res.json()) as any;
     assert.equal(body.code, "MAINTENANCE_MODE");
   });
 
-  it("blocks EMPLOYEE from GET /api/analytics/profit with 403", async () => {
+  it("blocks EMPLOYEE from GET /api/v1/analytics/profit with 403", async () => {
     const token = makeToken("EMPLOYEE", 2, 1, 10);
-    const res = await fetch(`${baseUrl}/api/analytics/profit`, {
+    const res = await fetch(`${baseUrl}/api/v1/analytics/profit`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     assert.equal(res.status, 403);
   });
 
-  it("blocks EMPLOYEE from GET /api/analytics/overview/multi-store with 403", async () => {
+  it("blocks EMPLOYEE from GET /api/v1/analytics/overview/multi-store with 403", async () => {
     const token = makeToken("EMPLOYEE", 2, 1, 10);
-    const res = await fetch(`${baseUrl}/api/analytics/overview/multi-store`, {
+    const res = await fetch(`${baseUrl}/api/v1/analytics/overview/multi-store`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     assert.equal(res.status, 403);
   });
 
-  it("blocks PRO plan ADMIN from GET /api/analytics/profit with 403 requiring Signature", async () => {
+  it("blocks PRO plan ADMIN from GET /api/v1/analytics/profit with 403 requiring Signature", async () => {
     mock.method(SubscriptionService, "currentSubscription", async () => ({
       plan: { code: "PRO", name: "Pro" },
       features: ["ADVANCED_REPORTS"],
@@ -189,7 +206,7 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
     }) as any);
 
     const token = makeToken("ADMIN", 1, 1, 10);
-    const res = await fetch(`${baseUrl}/api/analytics/profit`, {
+    const res = await fetch(`${baseUrl}/api/v1/analytics/profit`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     assert.equal(res.status, 403);
@@ -197,9 +214,9 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
     assert.match(body.message, /Signature/);
   });
 
-  it("rejects non-numeric :id param on GET /api/sales/abc with 400", async () => {
+  it("rejects non-numeric :id param on GET /api/v1/sales/abc with 400", async () => {
     const token = makeToken("ADMIN", 1, 1, 10);
-    const res = await fetch(`${baseUrl}/api/sales/abc`, {
+    const res = await fetch(`${baseUrl}/api/v1/sales/abc`, {
       headers: { Authorization: `Bearer ${token}` },
     });
     assert.equal(res.status, 400);
@@ -209,7 +226,7 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
 
   it("rejects invalid cash transaction type with 400", async () => {
     const token = makeToken("ADMIN", 1, 1, 10);
-    const res = await fetch(`${baseUrl}/api/cash/transactions`, {
+    const res = await fetch(`${baseUrl}/api/v1/cash/transactions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -220,9 +237,9 @@ describe("HTTP Integration Tests (Express pipeline)", () => {
     assert.equal(res.status, 400);
   });
 
-  it("rejects POST /api/sales with empty items array with 400", async () => {
+  it("rejects POST /api/v1/sales with empty items array with 400", async () => {
     const token = makeToken("ADMIN", 1, 1, 10);
-    const res = await fetch(`${baseUrl}/api/sales`, {
+    const res = await fetch(`${baseUrl}/api/v1/sales`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
