@@ -135,7 +135,7 @@ export const SuperAdminShopController = {
     }
   },
 
-  // Purger définitivement une boutique en attente de suppression (préserve les paiements OHADA)
+  // Supprimer définitivement une boutique (active, archivée ou en attente de suppression ; préserve les paiements OHADA)
   purgeShopPermanently: async (
     req: AuthRequest,
     res: Response,
@@ -146,14 +146,18 @@ export const SuperAdminShopController = {
       if (!Number.isInteger(shopId) || shopId <= 0) {
         throw new BadRequestError("Identifiant de boutique invalide");
       }
+      const confirmationName =
+        typeof req.body?.confirmationName === "string"
+          ? req.body.confirmationName
+          : undefined;
       const result = await ShopDeletionService.purgePermanently(
         shopId,
         getAuditActor(req),
-        { requirePendingStatus: true },
+        { requirePendingStatus: false, confirmationName },
       );
       return res.status(200).json({
         message:
-          "Boutique purgée définitivement (paiements d'abonnement conservés en comptabilité)",
+          "Boutique supprimée définitivement (paiements d'abonnement conservés en comptabilité)",
         ...result,
       });
     } catch (error) {

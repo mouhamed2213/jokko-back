@@ -223,7 +223,7 @@ export const ShopDeletionService = {
   purgePermanently: async (
     shopId: number,
     actor?: Actor,
-    options?: { requirePendingStatus?: boolean },
+    options?: { requirePendingStatus?: boolean; confirmationName?: string },
   ) => {
     const requirePending = options?.requirePendingStatus ?? true;
 
@@ -244,6 +244,15 @@ export const ShopDeletionService = {
     if (requirePending && shop.status !== SHOP_STATUS.PENDING_DELETION) {
       throw new ConflictError(
         "Seule une boutique en attente de suppression (PENDING_DELETION) peut être purgée définitivement.",
+      );
+    }
+    if (
+      !requirePending &&
+      shop.status !== SHOP_STATUS.PENDING_DELETION &&
+      options?.confirmationName?.trim() !== shop.name
+    ) {
+      throw new BadRequestError(
+        "Pour supprimer définitivement une boutique active ou archivée, saisissez exactement son nom.",
       );
     }
 
