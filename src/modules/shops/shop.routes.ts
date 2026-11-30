@@ -4,13 +4,16 @@ import { authorizeRoles, protect } from "../../middlewares/auth.middleware.js";
 import {
   createSecondShop,
   createShop,
+  deleteInvoiceStamp,
   deleteShopAccount,
   deleteShopLogo,
   exportShopData,
   getShops,
   getShopSettings,
   switchShop,
+  updateInvoiceSettings,
   updateShopSettings,
+  uploadInvoiceStamp,
   uploadShopLogo,
 } from "./shop.controller.js";
 
@@ -40,6 +43,25 @@ router.post(
   uploadShopLogo,
 );
 router.delete("/logo", protect, authorizeRoles("ADMIN"), deleteShopLogo);
+router.put(
+  "/invoice-settings",
+  protect,
+  authorizeRoles("ADMIN"),
+  updateInvoiceSettings,
+);
+router.post(
+  "/invoice-stamp",
+  protect,
+  authorizeRoles("ADMIN"),
+  upload.single("stamp"),
+  uploadInvoiceStamp,
+);
+router.delete(
+  "/invoice-stamp",
+  protect,
+  authorizeRoles("ADMIN"),
+  deleteInvoiceStamp,
+);
 router.get("/export", protect, authorizeRoles("ADMIN"), exportShopData);
 router.post(
   "/delete-account",

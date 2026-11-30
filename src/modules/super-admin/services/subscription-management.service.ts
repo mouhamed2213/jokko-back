@@ -1,15 +1,17 @@
 import { prisma } from "../../../config/prisma.js";
-import { PaymentMethod, PaymentStatus, SubscriptionStatus } from "../../../database/prisma/generated/prisma/enums.js";
-import { dateManagement } from "../../../helpers/dates.js";
+import { BillingCycle, PaymentMethod, PaymentStatus, SubscriptionStatus } from "../../../database/prisma/generated/prisma/enums.js";
+import { computePlanPrice, dateManagement, type BillingCycleType } from "../../../helpers/dates.js";
 import { LATEST_SUBSCRIPTION_ORDER } from "../../../helpers/subscription-order.js";
 import { BadRequestError, ForbiddenError, NotFoundError } from "../../../utils/errors.js";
 
 const paymentMethods = ["WAVE", "ORANGE_MONEY", "OTHER"] as const;
+const billingCycles: readonly BillingCycleType[] = ["MONTHLY", "ANNUAL"];
 
 type ManualPaymentInput = {
   shopId: number;
   planCode: string;
   provider: (typeof paymentMethods)[number];
+  billingCycle?: BillingCycleType;
   amount?: number;
   transactionReference?: string;
 };
@@ -19,7 +21,7 @@ export const SubscriptionManagementService = {
    * A paid plan change first creates a PENDING payment.
    * The current subscription is intentionally left unchanged until verification.
    */
-  changePlan: async ({ shopId, planCode, provider, amount, transactionReference }: ManualPaymentInput) => {
+  changePlan: async ({ shopId, planCode, provider, billingCycle = "MONTHLY", amount, transactionReference }: ManualPaymentInput) => {
     if (!Number.isSafeInteger(shopId) || shopId <= 0) {
       throw new BadRequestError("Identifiant de boutique invalide");
     }
@@ -52,6 +54,11 @@ export const SubscriptionManagementService = {
       throw new NotFoundError("Propriétaire associé à l'abonnement introuvable");
     }
 
+    const normalizedBillingCycle = String(billingCycle || "MONTHLY").trim().toUpperCase() as BillingCycleType;
+    if (!billingCycles.includes(normalizedBillingCycle)) {
+      throw new BadRequestError("Périodicité invalide (MONTHLY ou ANNUAL attendue)");
+    }
+
     const newPlan = await prisma.plan.findUnique({ where: { code: normalizedPlanCode as any } });
     if (!newPlan) throw new NotFoundError(`Plan ${normalizedPlanCode} introuvable`);
     const samePlanRenewal =
@@ -59,9 +66,13 @@ export const SubscriptionManagementService = {
       !!currentSub.endDate &&
       currentSub.endDate.getTime() <= Date.now() &&
       (currentSub.status === "ACTIVE" || currentSub.status === "TRIAL");
+    const samePlanCycleSwitch =
+      newPlan.code === currentSub.plan.code &&
+      newPlan.code !== "FREE" &&
+      currentSub.billingCycle !== normalizedBillingCycle;
 
-    if (newPlan.code === currentSub.plan.code && !samePlanRenewal) {
-      throw new BadRequestError("Cette boutique utilise déjà ce forfait");
+    if (newPlan.code === currentSub.plan.code && !samePlanRenewal && !samePlanCycleSwitch) {
+      throw new BadRequestError("Cette boutique utilise déjà ce forfait avec cette périodicité");
     }
 
     if (newPlan.code === "FREE") {
@@ -84,6 +95,7 @@ export const SubscriptionManagementService = {
           data: {
             planId: freePlan.id,
             status: currentSub.status === "TRIAL" ? "TRIAL_EXPIRED" : "EXPIRED",
+            billingCycle: BillingCycle.MONTHLY,
             startDate: new Date(),
             endDate: null,
             gracePeriodEndsAt: null,
@@ -97,7 +109,8 @@ export const SubscriptionManagementService = {
     if (!paymentMethods.includes(provider)) {
       throw new BadRequestError("Moyen de paiement invalide");
     }
-    const paymentAmount = amount === undefined ? newPlan.price : Number(amount);
+    const defaultPrice = computePlanPrice(newPlan.price, normalizedBillingCycle);
+    const paymentAmount = amount === undefined ? defaultPrice : Number(amount);
     if (!Number.isSafeInteger(paymentAmount) || paymentAmount <= 0) {
       throw new BadRequestError("Le montant doit être un entier positif en FCFA");
     }
@@ -124,6 +137,7 @@ export const SubscriptionManagementService = {
           planCode: newPlan.code,
           planName: newPlan.name,
           provider: provider as PaymentMethod,
+          billingCycle: normalizedBillingCycle as BillingCycle,
           amount: paymentAmount,
           status: PaymentStatus.PENDING,
           paymentType: "SUBSCRIPTION",
@@ -181,13 +195,15 @@ export const SubscriptionManagementService = {
         throw new BadRequestError("Ce paiement vient d'être traité par un autre administrateur");
       }
 
-      const now = new Date();
-      const dates = dateManagement();
+      const cycle: BillingCycleType =
+        payment.billingCycle === "ANNUAL" ? "ANNUAL" : "MONTHLY";
+      const dates = dateManagement(cycle);
       const subscription = await tx.subscription.update({
         where: { id: payment.subscriptionId, shopOwnerId: payment.shopOwnerId },
         data: {
           planId: payment.planId,
           status: SubscriptionStatus.ACTIVE,
+          billingCycle: cycle as BillingCycle,
           startDate: dates.startDate,
           endDate: dates.endSubscriptionSate,
           gracePeriodEndsAt: null,
@@ -210,6 +226,7 @@ export const SubscriptionManagementService = {
             shopId: payment.shopOwner.shopId,
             subscriptionId: payment.subscriptionId,
             planCode: payment.planCode,
+            billingCycle: cycle,
             amount: payment.amount,
             provider: payment.provider,
             transactionReference: payment.transactionReference,

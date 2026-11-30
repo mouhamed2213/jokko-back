@@ -141,6 +141,57 @@ export const deleteShopLogo = async (
   }
 };
 
+export const updateInvoiceSettings = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const shop = await ShopService.updateInvoiceSettings(
+      req.user!.shopId,
+      req.body ?? {},
+    );
+    return res.status(200).json({
+      message: "Personnalisation des factures enregistrée",
+      shop,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const uploadInvoiceStamp = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const result = await ShopService.uploadInvoiceStamp(
+      req.user!.shopId,
+      req.file,
+    );
+    return res.status(200).json({
+      message: "Cachet / signature enregistré",
+      ...result,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const deleteInvoiceStamp = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    await ShopService.deleteInvoiceStamp(req.user!.shopId);
+    return res.status(200).json({ message: "Cachet / signature supprimé" });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 export const exportShopData = async (
   req: AuthRequest,
   res: Response,

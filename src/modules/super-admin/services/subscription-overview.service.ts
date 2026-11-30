@@ -74,6 +74,7 @@ export const SubscriptionOverviewService = {
         plan: subscription.plan,
         status: lifecycle.status,
         storedStatus: subscription.status,
+        billingCycle: subscription.billingCycle,
         startDate: subscription.startDate,
         endDate: subscription.endDate,
         gracePeriodEndsAt: lifecycle.gracePeriodEndsAt,

@@ -52,6 +52,7 @@ export type PaymentMinAggregateOutputType = {
   planName: string | null
   status: $Enums.PaymentStatus | null
   paymentType: $Enums.PaymentType | null
+  billingCycle: $Enums.BillingCycle | null
   amount: number | null
   currency: $Enums.Currency | null
   transactionReference: string | null
@@ -71,6 +72,7 @@ export type PaymentMaxAggregateOutputType = {
   planName: string | null
   status: $Enums.PaymentStatus | null
   paymentType: $Enums.PaymentType | null
+  billingCycle: $Enums.BillingCycle | null
   amount: number | null
   currency: $Enums.Currency | null
   transactionReference: string | null
@@ -90,6 +92,7 @@ export type PaymentCountAggregateOutputType = {
   planName: number
   status: number
   paymentType: number
+  billingCycle: number
   amount: number
   currency: number
   transactionReference: number
@@ -127,6 +130,7 @@ export type PaymentMinAggregateInputType = {
   planName?: true
   status?: true
   paymentType?: true
+  billingCycle?: true
   amount?: true
   currency?: true
   transactionReference?: true
@@ -146,6 +150,7 @@ export type PaymentMaxAggregateInputType = {
   planName?: true
   status?: true
   paymentType?: true
+  billingCycle?: true
   amount?: true
   currency?: true
   transactionReference?: true
@@ -165,6 +170,7 @@ export type PaymentCountAggregateInputType = {
   planName?: true
   status?: true
   paymentType?: true
+  billingCycle?: true
   amount?: true
   currency?: true
   transactionReference?: true
@@ -271,6 +277,7 @@ export type PaymentGroupByOutputType = {
   planName: string | null
   status: $Enums.PaymentStatus
   paymentType: $Enums.PaymentType
+  billingCycle: $Enums.BillingCycle
   amount: number
   currency: $Enums.Currency
   transactionReference: string | null
@@ -313,6 +320,7 @@ export type PaymentWhereInput = {
   planName?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFilter<"Payment"> | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Payment"> | $Enums.BillingCycle
   amount?: Prisma.IntFilter<"Payment"> | number
   currency?: Prisma.EnumCurrencyFilter<"Payment"> | $Enums.Currency
   transactionReference?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -335,6 +343,7 @@ export type PaymentOrderByWithRelationInput = {
   planName?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentType?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   transactionReference?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,6 +369,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   planName?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFilter<"Payment"> | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Payment"> | $Enums.BillingCycle
   amount?: Prisma.IntFilter<"Payment"> | number
   currency?: Prisma.EnumCurrencyFilter<"Payment"> | $Enums.Currency
   transactionReference?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -382,6 +392,7 @@ export type PaymentOrderByWithAggregationInput = {
   planName?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentType?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   transactionReference?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -409,6 +420,7 @@ export type PaymentScalarWhereWithAggregatesInput = {
   planName?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
   status?: Prisma.EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeWithAggregatesFilter<"Payment"> | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleWithAggregatesFilter<"Payment"> | $Enums.BillingCycle
   amount?: Prisma.IntWithAggregatesFilter<"Payment"> | number
   currency?: Prisma.EnumCurrencyWithAggregatesFilter<"Payment"> | $Enums.Currency
   transactionReference?: Prisma.StringNullableWithAggregatesFilter<"Payment"> | string | null
@@ -424,6 +436,7 @@ export type PaymentCreateInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -446,6 +459,7 @@ export type PaymentUncheckedCreateInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -461,6 +475,7 @@ export type PaymentUpdateInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -483,6 +498,7 @@ export type PaymentUncheckedUpdateInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -502,6 +518,7 @@ export type PaymentCreateManyInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -517,6 +534,7 @@ export type PaymentUpdateManyMutationInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -536,6 +554,7 @@ export type PaymentUncheckedUpdateManyInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -565,6 +584,7 @@ export type PaymentCountOrderByAggregateInput = {
   planName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentType?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   transactionReference?: Prisma.SortOrder
@@ -592,6 +612,7 @@ export type PaymentMaxOrderByAggregateInput = {
   planName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentType?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   transactionReference?: Prisma.SortOrder
@@ -611,6 +632,7 @@ export type PaymentMinOrderByAggregateInput = {
   planName?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentType?: Prisma.SortOrder
+  billingCycle?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   transactionReference?: Prisma.SortOrder
@@ -776,6 +798,7 @@ export type PaymentCreateWithoutShopOwnerInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -796,6 +819,7 @@ export type PaymentUncheckedCreateWithoutShopOwnerInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -844,6 +868,7 @@ export type PaymentScalarWhereInput = {
   planName?: Prisma.StringNullableFilter<"Payment"> | string | null
   status?: Prisma.EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFilter<"Payment"> | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFilter<"Payment"> | $Enums.BillingCycle
   amount?: Prisma.IntFilter<"Payment"> | number
   currency?: Prisma.EnumCurrencyFilter<"Payment"> | $Enums.Currency
   transactionReference?: Prisma.StringNullableFilter<"Payment"> | string | null
@@ -859,6 +884,7 @@ export type PaymentCreateWithoutSubscriptionInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -879,6 +905,7 @@ export type PaymentUncheckedCreateWithoutSubscriptionInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -920,6 +947,7 @@ export type PaymentCreateWithoutPlanInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -940,6 +968,7 @@ export type PaymentUncheckedCreateWithoutPlanInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -984,6 +1013,7 @@ export type PaymentCreateManyShopOwnerInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -999,6 +1029,7 @@ export type PaymentUpdateWithoutShopOwnerInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1019,6 +1050,7 @@ export type PaymentUncheckedUpdateWithoutShopOwnerInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1037,6 +1069,7 @@ export type PaymentUncheckedUpdateManyWithoutShopOwnerInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1055,6 +1088,7 @@ export type PaymentCreateManySubscriptionInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -1070,6 +1104,7 @@ export type PaymentUpdateWithoutSubscriptionInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1090,6 +1125,7 @@ export type PaymentUncheckedUpdateWithoutSubscriptionInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1108,6 +1144,7 @@ export type PaymentUncheckedUpdateManyWithoutSubscriptionInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1126,6 +1163,7 @@ export type PaymentCreateManyPlanInput = {
   planName?: string | null
   status?: $Enums.PaymentStatus
   paymentType?: $Enums.PaymentType
+  billingCycle?: $Enums.BillingCycle
   amount: number
   currency?: $Enums.Currency
   transactionReference?: string | null
@@ -1141,6 +1179,7 @@ export type PaymentUpdateWithoutPlanInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1161,6 +1200,7 @@ export type PaymentUncheckedUpdateWithoutPlanInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1179,6 +1219,7 @@ export type PaymentUncheckedUpdateManyWithoutPlanInput = {
   planName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   paymentType?: Prisma.EnumPaymentTypeFieldUpdateOperationsInput | $Enums.PaymentType
+  billingCycle?: Prisma.EnumBillingCycleFieldUpdateOperationsInput | $Enums.BillingCycle
   amount?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumCurrencyFieldUpdateOperationsInput | $Enums.Currency
   transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1200,6 +1241,7 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   planName?: boolean
   status?: boolean
   paymentType?: boolean
+  billingCycle?: boolean
   amount?: boolean
   currency?: boolean
   transactionReference?: boolean
@@ -1222,6 +1264,7 @@ export type PaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   planName?: boolean
   status?: boolean
   paymentType?: boolean
+  billingCycle?: boolean
   amount?: boolean
   currency?: boolean
   transactionReference?: boolean
@@ -1244,6 +1287,7 @@ export type PaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   planName?: boolean
   status?: boolean
   paymentType?: boolean
+  billingCycle?: boolean
   amount?: boolean
   currency?: boolean
   transactionReference?: boolean
@@ -1266,6 +1310,7 @@ export type PaymentSelectScalar = {
   planName?: boolean
   status?: boolean
   paymentType?: boolean
+  billingCycle?: boolean
   amount?: boolean
   currency?: boolean
   transactionReference?: boolean
@@ -1275,7 +1320,7 @@ export type PaymentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopOwnerId" | "subscriptionId" | "planId" | "provider" | "planCode" | "planName" | "status" | "paymentType" | "amount" | "currency" | "transactionReference" | "providerReference" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+export type PaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopOwnerId" | "subscriptionId" | "planId" | "provider" | "planCode" | "planName" | "status" | "paymentType" | "billingCycle" | "amount" | "currency" | "transactionReference" | "providerReference" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
 export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shopOwner?: boolean | Prisma.Payment$shopOwnerArgs<ExtArgs>
   subscription?: boolean | Prisma.Payment$subscriptionArgs<ExtArgs>
@@ -1309,6 +1354,7 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     planName: string | null
     status: $Enums.PaymentStatus
     paymentType: $Enums.PaymentType
+    billingCycle: $Enums.BillingCycle
     amount: number
     currency: $Enums.Currency
     transactionReference: string | null
@@ -1751,6 +1797,7 @@ export interface PaymentFieldRefs {
   readonly planName: Prisma.FieldRef<"Payment", 'String'>
   readonly status: Prisma.FieldRef<"Payment", 'PaymentStatus'>
   readonly paymentType: Prisma.FieldRef<"Payment", 'PaymentType'>
+  readonly billingCycle: Prisma.FieldRef<"Payment", 'BillingCycle'>
   readonly amount: Prisma.FieldRef<"Payment", 'Int'>
   readonly currency: Prisma.FieldRef<"Payment", 'Currency'>
   readonly transactionReference: Prisma.FieldRef<"Payment", 'String'>

@@ -3,6 +3,13 @@ import {
   assertTermsAccepted,
   CURRENT_TERMS_VERSION,
 } from "../../helpers/legal.js";
+import {
+  assertCanCustomizeInvoice,
+  assertCanUseInvoiceStamp,
+  validateInvoiceSettings,
+  type InvoiceSettingsInput,
+} from "../../helpers/invoice-branding.js";
+import { validateShopSettings } from "../../helpers/shop-settings.js";
 import { ShopDeletionService } from "./shop-deletion.service.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
@@ -560,14 +567,23 @@ export const ShopService = {
       throw new NotFoundError("Boutique introuvable");
     }
 
+    const effectiveSubscriptions = shopData.primaryShopId
+      ? shopData.primaryShop?.subscriptions ?? []
+      : shopData.subscriptions;
+    const effectivePlanCode = effectiveSubscriptions[0]?.plan?.code ?? "FREE";
+
     return {
       ...shopData,
-      subscriptions: shopData.primaryShopId
-        ? shopData.primaryShop?.subscriptions ?? []
-        : shopData.subscriptions,
+      subscriptions: effectiveSubscriptions,
+      effectivePlanCode,
       subscriptionInherited: !!shopData.primaryShopId,
       billingShopId: shopData.primaryShopId ?? shopData.id,
-      logoUrl: getFullStorageUrl(LOGO_BUCKET, shopData.logoUrl as string),
+      logoUrl: shopData.logoUrl
+        ? getFullStorageUrl(LOGO_BUCKET, shopData.logoUrl)
+        : null,
+      invoiceStampUrl: shopData.invoiceStampUrl
+        ? getFullStorageUrl(LOGO_BUCKET, shopData.invoiceStampUrl)
+        : null,
     };
   },
 
@@ -579,23 +595,22 @@ export const ShopService = {
       ownerName?: string;
       phone?: string;
       address?: string;
+      ninea?: string;
+      rccm?: string;
     },
   ) => {
-    const { name, ownerName, phone, address } = payload;
-    if (!name || !ownerName || !phone) {
-      throw new BadRequestError(
-        "Nom boutique, nom propriétaire et numéro obligatoires",
-      );
-    }
+    const validated = validateShopSettings(payload);
 
-    return prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx) => {
       const updated = await tx.shop.update({
         where: { id: shopId },
         data: {
-          name: name.trim(),
-          ownerName: ownerName.trim(),
-          phone: phone.trim(),
-          address: address?.trim() || null,
+          name: validated.name,
+          ownerName: validated.ownerName,
+          phone: validated.phone,
+          address: validated.address,
+          ...(validated.ninea !== undefined ? { ninea: validated.ninea } : {}),
+          ...(validated.rccm !== undefined ? { rccm: validated.rccm } : {}),
         },
       });
 
@@ -603,8 +618,78 @@ export const ShopService = {
         where: { shopId, userId: ownerId },
         data: { phone: updated.phone },
       });
+    });
 
-      return updated;
+    return ShopService.getSettings(shopId);
+  },
+
+  updateInvoiceSettings: async (
+    shopId: number,
+    payload: InvoiceSettingsInput,
+  ) => {
+    const settings = await ShopService.getSettings(shopId);
+    assertCanCustomizeInvoice(settings.effectivePlanCode);
+
+    const validated = validateInvoiceSettings(payload);
+    if (Object.keys(validated).length === 0) {
+      throw new BadRequestError("Aucun paramètre de facture fourni.");
+    }
+
+    await prisma.shop.update({
+      where: { id: shopId },
+      data: validated,
+    });
+
+    return ShopService.getSettings(shopId);
+  },
+
+  uploadInvoiceStamp: async (shopId: number, file?: Express.Multer.File) => {
+    const settings = await ShopService.getSettings(shopId);
+    assertCanUseInvoiceStamp(settings.effectivePlanCode);
+
+    if (!file) {
+      throw new BadRequestError("Aucun fichier reçu");
+    }
+    validateFile(file);
+
+    const existing = await prisma.shop.findUnique({
+      where: { id: shopId },
+      select: { invoiceStampUrl: true },
+    });
+
+    const generatePath = `stamps/${cleanPath(file)}`;
+    const uploaded = await UploadService.uploadFile(file, generatePath, "logo");
+
+    await prisma.shop.update({
+      where: { id: shopId },
+      data: { invoiceStampUrl: uploaded.path },
+    });
+
+    if (existing?.invoiceStampUrl && existing.invoiceStampUrl !== uploaded.path) {
+      await UploadService.deleteFiles(LOGO_BUCKET, [existing.invoiceStampUrl]);
+    }
+
+    return {
+      invoiceStampUrl: getFullStorageUrl(LOGO_BUCKET, uploaded.path),
+    };
+  },
+
+  deleteInvoiceStamp: async (shopId: number) => {
+    const shop = await prisma.shop.findUnique({
+      where: { id: shopId },
+      select: { invoiceStampUrl: true },
+    });
+    if (!shop) {
+      throw new NotFoundError("Boutique introuvable");
+    }
+
+    if (shop.invoiceStampUrl) {
+      await UploadService.deleteFiles(LOGO_BUCKET, [shop.invoiceStampUrl]);
+    }
+
+    await prisma.shop.update({
+      where: { id: shopId },
+      data: { invoiceStampUrl: null },
     });
   },
 
@@ -663,7 +748,18 @@ export const ShopService = {
         email: true,
         phone: true,
         address: true,
+        ninea: true,
+        rccm: true,
         logoUrl: true,
+        invoiceTemplate: true,
+        invoicePrimaryColor: true,
+        invoiceFooterText: true,
+        invoiceShowLogo: true,
+        invoiceShowNineaRccm: true,
+        invoiceShowCashier: true,
+        invoiceShowNotes: true,
+        invoiceShowSignatureBox: true,
+        invoiceStampUrl: true,
         status: true,
         currentShop: true,
         createdAt: true,
@@ -747,6 +843,9 @@ export const ShopService = {
         ...shop,
         logoUrl: shop.logoUrl
           ? getFullStorageUrl(LOGO_BUCKET, shop.logoUrl)
+          : null,
+        invoiceStampUrl: shop.invoiceStampUrl
+          ? getFullStorageUrl(LOGO_BUCKET, shop.invoiceStampUrl)
           : null,
       },
       users,

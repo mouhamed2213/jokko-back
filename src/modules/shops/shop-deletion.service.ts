@@ -234,7 +234,8 @@ export const ShopDeletionService = {
         name: true,
         status: true,
         logoUrl: true,
-        secondaryShops: { select: { id: true, logoUrl: true } },
+        invoiceStampUrl: true,
+        secondaryShops: { select: { id: true, logoUrl: true, invoiceStampUrl: true } },
       },
     });
     if (!shop) {
@@ -251,7 +252,8 @@ export const ShopDeletionService = {
 
     const logoPaths = [
       shop.logoUrl,
-      ...shop.secondaryShops.map((s) => s.logoUrl),
+      shop.invoiceStampUrl,
+      ...shop.secondaryShops.flatMap((s) => [s.logoUrl, s.invoiceStampUrl]),
     ].filter((p): p is string => typeof p === "string" && p.trim().length > 0);
 
     const productsWithImages = await prisma.product.findMany({

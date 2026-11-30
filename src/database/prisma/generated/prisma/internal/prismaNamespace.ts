@@ -2352,7 +2352,18 @@ export const ShopScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   address: 'address',
+  ninea: 'ninea',
+  rccm: 'rccm',
   logoUrl: 'logoUrl',
+  invoiceTemplate: 'invoiceTemplate',
+  invoicePrimaryColor: 'invoicePrimaryColor',
+  invoiceFooterText: 'invoiceFooterText',
+  invoiceShowLogo: 'invoiceShowLogo',
+  invoiceShowNineaRccm: 'invoiceShowNineaRccm',
+  invoiceShowCashier: 'invoiceShowCashier',
+  invoiceShowNotes: 'invoiceShowNotes',
+  invoiceShowSignatureBox: 'invoiceShowSignatureBox',
+  invoiceStampUrl: 'invoiceStampUrl',
   primaryShopId: 'primaryShopId',
   status: 'status',
   deletionRequestedAt: 'deletionRequestedAt',
@@ -2383,6 +2394,7 @@ export const SubscriptionScalarFieldEnum = {
   shopOwnerId: 'shopOwnerId',
   planId: 'planId',
   status: 'status',
+  billingCycle: 'billingCycle',
   startDate: 'startDate',
   endDate: 'endDate',
   gracePeriodEndsAt: 'gracePeriodEndsAt',
@@ -2658,6 +2670,7 @@ export const PaymentScalarFieldEnum = {
   planName: 'planName',
   status: 'status',
   paymentType: 'paymentType',
+  billingCycle: 'billingCycle',
   amount: 'amount',
   currency: 'currency',
   transactionReference: 'transactionReference',
@@ -2831,6 +2844,20 @@ export type EnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'SubscriptionStatus[]'
  */
 export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingCycle'
+ */
+export type EnumBillingCycleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingCycle'>
+    
+
+
+/**
+ * Reference to a field of type 'BillingCycle[]'
+ */
+export type ListEnumBillingCycleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BillingCycle[]'>
     
 
 
