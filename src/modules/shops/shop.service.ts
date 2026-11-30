@@ -37,6 +37,7 @@ import {
 import { LOGO_BUCKET, PRODUCT_BUCKET } from "../../config/storage.config.js";
 import { UploadService } from "../uploads/upload.service.js";
 import { AccountAuthService } from "../email/account-auth.service.js";
+import { SubscriptionLifecycleService } from "../subscriptions/subscription-lifecycle.service.js";
 
 export const ShopService = {
   createShop: async (
@@ -570,7 +571,21 @@ export const ShopService = {
     const effectiveSubscriptions = shopData.primaryShopId
       ? shopData.primaryShop?.subscriptions ?? []
       : shopData.subscriptions;
-    const effectivePlanCode = effectiveSubscriptions[0]?.plan?.code ?? "FREE";
+    const latestSub = effectiveSubscriptions[0] ?? null;
+    let effectivePlanCode = "FREE";
+    if (latestSub) {
+      const gracePeriodDays =
+        await SubscriptionLifecycleService.getGracePeriodDays();
+      const lifecycle = SubscriptionLifecycleService.getLifecycleInfo(
+        latestSub,
+        gracePeriodDays,
+      );
+      const isEntitled =
+        lifecycle.status === "ACTIVE" ||
+        lifecycle.status === "TRIAL" ||
+        lifecycle.status === "GRACE_PERIOD";
+      effectivePlanCode = isEntitled ? (latestSub.plan?.code ?? "FREE") : "FREE";
+    }
 
     return {
       ...shopData,
