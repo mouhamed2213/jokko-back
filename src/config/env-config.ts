@@ -7,6 +7,13 @@ dotenv.config();
 const data = process.env;
 const trustProxyHops = Number(data.TRUST_PROXY_HOPS || 0);
 
+const storageProvider =
+  data.STORAGE_PROVIDER?.toLowerCase() === "r2" ? "r2" : "supabase";
+const r2PublicUrl = (data.R2_PUBLIC_URL || "").replace(/\/+$/, "");
+const supabasePublicBucketsUrl = data.SUPABASE_URL
+  ? `${data.SUPABASE_URL.replace(/\/+$/, "")}/storage/v1/object/public`
+  : "";
+
 export const env = {
   server: data.SERVER || "http://localhost",
   port: Number(data.PORT) || 3000,
@@ -23,9 +30,18 @@ export const env = {
     ADMIN_PASSWORD: data.ADMIN_PASSWORD!,
   },
   storage: {
-    superbaseUrl: data.SUPABASE_URL!,
-    superbaseSecretKey: data.SUPABASE_SECRET_KEY!,
-    publicBucketsUrl: `${data.SUPABASE_URL}/storage/v1/object/public`,
+    provider: storageProvider as "supabase" | "r2",
+    superbaseUrl: data.SUPABASE_URL || "",
+    superbaseSecretKey: data.SUPABASE_SECRET_KEY || "",
+    r2: {
+      endpoint: data.R2_ENDPOINT || "",
+      accessKeyId: data.R2_ACCESS_KEY_ID || "",
+      secretAccessKey: data.R2_SECRET_ACCESS_KEY || "",
+      bucket: data.R2_BUCKET || "",
+      publicUrl: r2PublicUrl,
+    },
+    publicBucketsUrl:
+      storageProvider === "r2" ? r2PublicUrl : supabasePublicBucketsUrl,
   },
   mail: {
     token: data.MAILTRAP_TOKEN,

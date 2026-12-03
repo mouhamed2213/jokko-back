@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { BadRequestError } from "./errors.js";
 import { env } from "../config/env-config.js";
+import { resolvePublicStorageUrl } from "../modules/uploads/storage-provider.js";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 Mo
 export const SUPABASE_PUBLIC_BUCKETS_URL = env.storage.publicBucketsUrl;
@@ -17,14 +18,11 @@ export function getFullStorageUrl(
   bucket: string,
   relativePath: string | null,
 ): string | null {
-  if (!relativePath) return null;
-  if (
-    relativePath.startsWith("http://") ||
-    relativePath.startsWith("https://")
-  ) {
-    return relativePath;
-  }
-  return `${SUPABASE_PUBLIC_BUCKETS_URL}/${bucket}/${relativePath}`;
+  return resolvePublicStorageUrl(
+    bucket,
+    relativePath,
+    env.storage.publicBucketsUrl,
+  );
 }
 
 // file Validator

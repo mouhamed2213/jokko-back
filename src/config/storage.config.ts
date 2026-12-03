@@ -1,23 +1,35 @@
-// ---cut---
-import { createClient } from "@supabase/supabase-js";
-import { env } from "./env-config.js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import multer from "multer";
+import { env } from "./env-config.js";
 
-// console.log(env)
-export const LOGO_BUCKET = "logos"
-export const PRODUCT_BUCKET = "products"
+export const LOGO_BUCKET = "logos";
+export const PRODUCT_BUCKET = "products";
 
-//  Supabase client
-export const supabase = createClient(
-  env.storage.superbaseUrl,
-  env.storage.superbaseSecretKey,
-);
+let supabaseClient: SupabaseClient | null = null;
 
-//  multer
+/**
+ * Initialise le client Supabase Storage à la demande.
+ * Permet de tourner en production avec STORAGE_PROVIDER=r2 sans dépendre
+ * des variables SUPABASE_URL / SUPABASE_SECRET_KEY.
+ */
+export function getSupabaseClient(): SupabaseClient {
+  if (supabaseClient) return supabaseClient;
+  if (!env.storage.superbaseUrl || !env.storage.superbaseSecretKey) {
+    throw new Error(
+      "SUPABASE_URL et SUPABASE_SECRET_KEY sont requis lorsque STORAGE_PROVIDER=supabase.",
+    );
+  }
+  supabaseClient = createClient(
+    env.storage.superbaseUrl,
+    env.storage.superbaseSecretKey,
+  );
+  return supabaseClient;
+}
+
+// Multer en mémoire vive (limite stricte de 5 Mo)
 export const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 5 * 1024 * 1024, // Limite stricte de 5 Mo pour éviter la saturation mémoire
+    fileSize: 5 * 1024 * 1024,
   },
 });
-
