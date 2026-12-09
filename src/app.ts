@@ -64,6 +64,12 @@ export function createApp() {
     }),
   );
 
+  // Empêche les moteurs de recherche d'indexer les réponses JSON de l'API
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
+
   app.get("/", (_req: Request, res: Response) => {
     res.json({
       message: "Jokko Business API v1",
