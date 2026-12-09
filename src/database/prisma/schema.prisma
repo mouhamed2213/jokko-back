@@ -108,6 +108,8 @@ model Subscription {
   plan         Plan               @relation(fields: [planId], references: [id])
   subsctiption Payment[]
 
+  @@index([shopId, createdAt])
+  @@index([shopId, status])
   @@map("subscriptions")
 }
 
@@ -187,6 +189,7 @@ model User {
   userCounts     Int             @default(0)
   ownedShops     ShopOwner[]
 
+  @@index([shopId])
   @@map("users")
 }
 
@@ -199,6 +202,7 @@ model Category {
   shop     Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
   products Product[]
 
+  @@index([shopId])
   @@map("categories")
 }
 
@@ -237,6 +241,9 @@ model Product {
   stockMovements StockMovement[]
   saleItems      SaleItem[]
 
+  @@index([shopId, isActive])
+  @@index([shopId, categoryId])
+  @@index([shopId, quantity])
   @@map("products")
 }
 
@@ -253,6 +260,7 @@ model Client {
   shop  Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
   sales Sale[]
 
+  @@index([shopId])
   @@map("clients")
 }
 
@@ -270,6 +278,7 @@ model Supplier {
   stockMovements StockMovement[]
   supplierDebts  SupplierDebt[]
 
+  @@index([shopId])
   @@map("suppliers")
 }
 
@@ -287,6 +296,7 @@ model SupplierDebt {
   supplier Supplier          @relation(fields: [supplierId], references: [id], onDelete: Cascade)
   payments SupplierPayment[]
 
+  @@index([supplierId, status])
   @@map("supplier_debts")
 }
 
@@ -300,6 +310,7 @@ model SupplierPayment {
 
   debt SupplierDebt @relation(fields: [debtId], references: [id], onDelete: Cascade)
 
+  @@index([debtId])
   @@map("supplier_payments")
 }
 
@@ -320,6 +331,8 @@ model StockMovement {
   user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
   supplier Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
 
+  @@index([shopId, createdAt])
+  @@index([productId])
   @@map("stock_movements")
 }
 
@@ -345,6 +358,9 @@ model Sale {
   payments SalePayment[]
 
   @@unique([shopId, invoiceNumber])
+  @@index([shopId, createdAt])
+  @@index([shopId, status])
+  @@index([clientId])
   @@map("sales")
 }
 
@@ -364,6 +380,8 @@ model SaleItem {
   sale    Sale     @relation(fields: [saleId], references: [id], onDelete: Cascade)
   product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
 
+  @@index([saleId])
+  @@index([productId])
   @@map("sale_items")
 }
 
@@ -377,6 +395,8 @@ model SalePayment {
 
   sale Sale @relation(fields: [saleId], references: [id], onDelete: Cascade)
 
+  @@index([saleId])
+  @@index([paymentMethod])
   @@map("sale_payments")
 }
 
@@ -398,6 +418,8 @@ model CashRegister {
   user         User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
   transactions CashTransaction[]
 
+  @@index([shopId, status])
+  @@index([shopId, openedAt])
   @@map("cash_registers")
 }
 
@@ -413,6 +435,7 @@ model CashTransaction {
 
   cashRegister CashRegister @relation(fields: [cashRegisterId], references: [id], onDelete: Cascade)
 
+  @@index([cashRegisterId, createdAt])
   @@map("cash_transactions")
 }
 
@@ -528,6 +551,7 @@ model AuditLog {
   details    Json?
   createdAt  DateTime @default(now())
 
+  @@index([createdAt])
   @@map("audit_logs")
 }
 

@@ -1,0 +1,25 @@
+-- CreateIndex (scalability composite indexes, 100% non-destructive)
+CREATE INDEX IF NOT EXISTS "subscriptions_shopId_createdAt_idx" ON "subscriptions"("shopId", "createdAt");
+CREATE INDEX IF NOT EXISTS "subscriptions_shopId_status_idx" ON "subscriptions"("shopId", "status");
+CREATE INDEX IF NOT EXISTS "users_shopId_idx" ON "users"("shopId");
+CREATE INDEX IF NOT EXISTS "categories_shopId_idx" ON "categories"("shopId");
+CREATE INDEX IF NOT EXISTS "products_shopId_isActive_idx" ON "products"("shopId", "isActive");
+CREATE INDEX IF NOT EXISTS "products_shopId_categoryId_idx" ON "products"("shopId", "categoryId");
+CREATE INDEX IF NOT EXISTS "products_shopId_quantity_idx" ON "products"("shopId", "quantity");
+CREATE INDEX IF NOT EXISTS "clients_shopId_idx" ON "clients"("shopId");
+CREATE INDEX IF NOT EXISTS "suppliers_shopId_idx" ON "suppliers"("shopId");
+CREATE INDEX IF NOT EXISTS "supplier_debts_supplierId_status_idx" ON "supplier_debts"("supplierId", "status");
+CREATE INDEX IF NOT EXISTS "supplier_payments_debtId_idx" ON "supplier_payments"("debtId");
+CREATE INDEX IF NOT EXISTS "stock_movements_shopId_createdAt_idx" ON "stock_movements"("shopId", "createdAt");
+CREATE INDEX IF NOT EXISTS "stock_movements_productId_idx" ON "stock_movements"("productId");
+CREATE INDEX IF NOT EXISTS "sales_shopId_createdAt_idx" ON "sales"("shopId", "createdAt");
+CREATE INDEX IF NOT EXISTS "sales_shopId_status_idx" ON "sales"("shopId", "status");
+CREATE INDEX IF NOT EXISTS "sales_clientId_idx" ON "sales"("clientId");
+CREATE INDEX IF NOT EXISTS "sale_items_saleId_idx" ON "sale_items"("saleId");
+CREATE INDEX IF NOT EXISTS "sale_items_productId_idx" ON "sale_items"("productId");
+CREATE INDEX IF NOT EXISTS "sale_payments_saleId_idx" ON "sale_payments"("saleId");
+CREATE INDEX IF NOT EXISTS "sale_payments_paymentMethod_idx" ON "sale_payments"("paymentMethod");
+CREATE INDEX IF NOT EXISTS "cash_registers_shopId_status_idx" ON "cash_registers"("shopId", "status");
+CREATE INDEX IF NOT EXISTS "cash_registers_shopId_openedAt_idx" ON "cash_registers"("shopId", "openedAt");
+CREATE INDEX IF NOT EXISTS "cash_transactions_cashRegisterId_createdAt_idx" ON "cash_transactions"("cashRegisterId", "createdAt");
+CREATE INDEX IF NOT EXISTS "audit_logs_createdAt_idx" ON "audit_logs"("createdAt");
