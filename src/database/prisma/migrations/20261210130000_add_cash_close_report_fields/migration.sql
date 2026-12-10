@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "shops"
+ADD COLUMN IF NOT EXISTS "cashCloseEmailEnabled" BOOLEAN NOT NULL DEFAULT true;
+
+-- AlterTable
+ALTER TABLE "cash_registers"
+ADD COLUMN IF NOT EXISTS "countedAmount" DOUBLE PRECISION,
+ADD COLUMN IF NOT EXISTS "discrepancy" DOUBLE PRECISION;

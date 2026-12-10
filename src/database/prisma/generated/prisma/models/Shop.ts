@@ -55,6 +55,7 @@ export type ShopMinAggregateOutputType = {
   invoiceShowNotes: boolean | null
   invoiceShowSignatureBox: boolean | null
   invoiceStampUrl: string | null
+  cashCloseEmailEnabled: boolean | null
   primaryShopId: number | null
   status: string | null
   deletionRequestedAt: Date | null
@@ -84,6 +85,7 @@ export type ShopMaxAggregateOutputType = {
   invoiceShowNotes: boolean | null
   invoiceShowSignatureBox: boolean | null
   invoiceStampUrl: string | null
+  cashCloseEmailEnabled: boolean | null
   primaryShopId: number | null
   status: string | null
   deletionRequestedAt: Date | null
@@ -113,6 +115,7 @@ export type ShopCountAggregateOutputType = {
   invoiceShowNotes: number
   invoiceShowSignatureBox: number
   invoiceStampUrl: number
+  cashCloseEmailEnabled: number
   primaryShopId: number
   status: number
   deletionRequestedAt: number
@@ -154,6 +157,7 @@ export type ShopMinAggregateInputType = {
   invoiceShowNotes?: true
   invoiceShowSignatureBox?: true
   invoiceStampUrl?: true
+  cashCloseEmailEnabled?: true
   primaryShopId?: true
   status?: true
   deletionRequestedAt?: true
@@ -183,6 +187,7 @@ export type ShopMaxAggregateInputType = {
   invoiceShowNotes?: true
   invoiceShowSignatureBox?: true
   invoiceStampUrl?: true
+  cashCloseEmailEnabled?: true
   primaryShopId?: true
   status?: true
   deletionRequestedAt?: true
@@ -212,6 +217,7 @@ export type ShopCountAggregateInputType = {
   invoiceShowNotes?: true
   invoiceShowSignatureBox?: true
   invoiceStampUrl?: true
+  cashCloseEmailEnabled?: true
   primaryShopId?: true
   status?: true
   deletionRequestedAt?: true
@@ -328,6 +334,7 @@ export type ShopGroupByOutputType = {
   invoiceShowNotes: boolean
   invoiceShowSignatureBox: boolean
   invoiceStampUrl: string | null
+  cashCloseEmailEnabled: boolean
   primaryShopId: number | null
   status: string
   deletionRequestedAt: Date | null
@@ -380,6 +387,7 @@ export type ShopWhereInput = {
   invoiceShowNotes?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceShowSignatureBox?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceStampUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFilter<"Shop"> | boolean
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
   deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
@@ -423,6 +431,7 @@ export type ShopOrderByWithRelationInput = {
   invoiceShowNotes?: Prisma.SortOrder
   invoiceShowSignatureBox?: Prisma.SortOrder
   invoiceStampUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  cashCloseEmailEnabled?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -469,6 +478,7 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   invoiceShowNotes?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceShowSignatureBox?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceStampUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFilter<"Shop"> | boolean
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
   deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
@@ -512,6 +522,7 @@ export type ShopOrderByWithAggregationInput = {
   invoiceShowNotes?: Prisma.SortOrder
   invoiceShowSignatureBox?: Prisma.SortOrder
   invoiceStampUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  cashCloseEmailEnabled?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -549,6 +560,7 @@ export type ShopScalarWhereWithAggregatesInput = {
   invoiceShowNotes?: Prisma.BoolWithAggregatesFilter<"Shop"> | boolean
   invoiceShowSignatureBox?: Prisma.BoolWithAggregatesFilter<"Shop"> | boolean
   invoiceStampUrl?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
+  cashCloseEmailEnabled?: Prisma.BoolWithAggregatesFilter<"Shop"> | boolean
   primaryShopId?: Prisma.IntNullableWithAggregatesFilter<"Shop"> | number | null
   status?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   deletionRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Shop"> | Date | string | null
@@ -577,6 +589,7 @@ export type ShopCreateInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -619,6 +632,7 @@ export type ShopUncheckedCreateInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -660,6 +674,7 @@ export type ShopUpdateInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -702,6 +717,7 @@ export type ShopUncheckedUpdateInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -744,6 +760,7 @@ export type ShopCreateManyInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -772,6 +789,7 @@ export type ShopUpdateManyMutationInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -800,6 +818,7 @@ export type ShopUncheckedUpdateManyInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -844,6 +863,7 @@ export type ShopCountOrderByAggregateInput = {
   invoiceShowNotes?: Prisma.SortOrder
   invoiceShowSignatureBox?: Prisma.SortOrder
   invoiceStampUrl?: Prisma.SortOrder
+  cashCloseEmailEnabled?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
@@ -878,6 +898,7 @@ export type ShopMaxOrderByAggregateInput = {
   invoiceShowNotes?: Prisma.SortOrder
   invoiceShowSignatureBox?: Prisma.SortOrder
   invoiceStampUrl?: Prisma.SortOrder
+  cashCloseEmailEnabled?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
@@ -907,6 +928,7 @@ export type ShopMinOrderByAggregateInput = {
   invoiceShowNotes?: Prisma.SortOrder
   invoiceShowSignatureBox?: Prisma.SortOrder
   invoiceStampUrl?: Prisma.SortOrder
+  cashCloseEmailEnabled?: Prisma.SortOrder
   primaryShopId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   deletionRequestedAt?: Prisma.SortOrder
@@ -1187,6 +1209,7 @@ export type ShopCreateWithoutSecondaryShopsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1228,6 +1251,7 @@ export type ShopUncheckedCreateWithoutSecondaryShopsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -1273,6 +1297,7 @@ export type ShopCreateWithoutPrimaryShopInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1314,6 +1339,7 @@ export type ShopUncheckedCreateWithoutPrimaryShopInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1375,6 +1401,7 @@ export type ShopUpdateWithoutSecondaryShopsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1416,6 +1443,7 @@ export type ShopUncheckedUpdateWithoutSecondaryShopsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1476,6 +1504,7 @@ export type ShopScalarWhereInput = {
   invoiceShowNotes?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceShowSignatureBox?: Prisma.BoolFilter<"Shop"> | boolean
   invoiceStampUrl?: Prisma.StringNullableFilter<"Shop"> | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFilter<"Shop"> | boolean
   primaryShopId?: Prisma.IntNullableFilter<"Shop"> | number | null
   status?: Prisma.StringFilter<"Shop"> | string
   deletionRequestedAt?: Prisma.DateTimeNullableFilter<"Shop"> | Date | string | null
@@ -1504,6 +1533,7 @@ export type ShopCreateWithoutOwnersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1545,6 +1575,7 @@ export type ShopUncheckedCreateWithoutOwnersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -1601,6 +1632,7 @@ export type ShopUpdateWithoutOwnersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1642,6 +1674,7 @@ export type ShopUncheckedUpdateWithoutOwnersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1682,6 +1715,7 @@ export type ShopCreateWithoutSubscriptionsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1723,6 +1757,7 @@ export type ShopUncheckedCreateWithoutSubscriptionsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -1779,6 +1814,7 @@ export type ShopUpdateWithoutSubscriptionsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1820,6 +1856,7 @@ export type ShopUncheckedUpdateWithoutSubscriptionsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1860,6 +1897,7 @@ export type ShopCreateWithoutUsageCounterInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -1901,6 +1939,7 @@ export type ShopUncheckedCreateWithoutUsageCounterInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -1957,6 +1996,7 @@ export type ShopUpdateWithoutUsageCounterInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1998,6 +2038,7 @@ export type ShopUncheckedUpdateWithoutUsageCounterInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2038,6 +2079,7 @@ export type ShopCreateWithoutUsersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2079,6 +2121,7 @@ export type ShopUncheckedCreateWithoutUsersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -2135,6 +2178,7 @@ export type ShopUpdateWithoutUsersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2176,6 +2220,7 @@ export type ShopUncheckedUpdateWithoutUsersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2216,6 +2261,7 @@ export type ShopCreateWithoutCategoriesInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2257,6 +2303,7 @@ export type ShopUncheckedCreateWithoutCategoriesInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -2313,6 +2360,7 @@ export type ShopUpdateWithoutCategoriesInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2354,6 +2402,7 @@ export type ShopUncheckedUpdateWithoutCategoriesInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2394,6 +2443,7 @@ export type ShopCreateWithoutProductsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2435,6 +2485,7 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -2491,6 +2542,7 @@ export type ShopUpdateWithoutProductsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2532,6 +2584,7 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2572,6 +2625,7 @@ export type ShopCreateWithoutClientsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2613,6 +2667,7 @@ export type ShopUncheckedCreateWithoutClientsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -2669,6 +2724,7 @@ export type ShopUpdateWithoutClientsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2710,6 +2766,7 @@ export type ShopUncheckedUpdateWithoutClientsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2750,6 +2807,7 @@ export type ShopCreateWithoutSuppliersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2791,6 +2849,7 @@ export type ShopUncheckedCreateWithoutSuppliersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -2847,6 +2906,7 @@ export type ShopUpdateWithoutSuppliersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2888,6 +2948,7 @@ export type ShopUncheckedUpdateWithoutSuppliersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2928,6 +2989,7 @@ export type ShopCreateWithoutStockMovementsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -2969,6 +3031,7 @@ export type ShopUncheckedCreateWithoutStockMovementsInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -3025,6 +3088,7 @@ export type ShopUpdateWithoutStockMovementsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3066,6 +3130,7 @@ export type ShopUncheckedUpdateWithoutStockMovementsInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3106,6 +3171,7 @@ export type ShopCreateWithoutSalesInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -3147,6 +3213,7 @@ export type ShopUncheckedCreateWithoutSalesInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -3203,6 +3270,7 @@ export type ShopUpdateWithoutSalesInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3244,6 +3312,7 @@ export type ShopUncheckedUpdateWithoutSalesInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3284,6 +3353,7 @@ export type ShopCreateWithoutProformasInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -3325,6 +3395,7 @@ export type ShopUncheckedCreateWithoutProformasInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -3381,6 +3452,7 @@ export type ShopUpdateWithoutProformasInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3422,6 +3494,7 @@ export type ShopUncheckedUpdateWithoutProformasInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3462,6 +3535,7 @@ export type ShopCreateWithoutCashRegistersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -3503,6 +3577,7 @@ export type ShopUncheckedCreateWithoutCashRegistersInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: number | null
   status?: string
   deletionRequestedAt?: Date | string | null
@@ -3559,6 +3634,7 @@ export type ShopUpdateWithoutCashRegistersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3600,6 +3676,7 @@ export type ShopUncheckedUpdateWithoutCashRegistersInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3641,6 +3718,7 @@ export type ShopCreateManyPrimaryShopInput = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
   status?: string
   deletionRequestedAt?: Date | string | null
   deletionScheduledAt?: Date | string | null
@@ -3668,6 +3746,7 @@ export type ShopUpdateWithoutPrimaryShopInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3709,6 +3788,7 @@ export type ShopUncheckedUpdateWithoutPrimaryShopInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3750,6 +3830,7 @@ export type ShopUncheckedUpdateManyWithoutPrimaryShopInput = {
   invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
   invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   status?: Prisma.StringFieldUpdateOperationsInput | string
   deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -3917,6 +3998,7 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: boolean
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: boolean
   status?: boolean
   deletionRequestedAt?: boolean
@@ -3961,6 +4043,7 @@ export type ShopSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: boolean
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: boolean
   status?: boolean
   deletionRequestedAt?: boolean
@@ -3991,6 +4074,7 @@ export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: boolean
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: boolean
   status?: boolean
   deletionRequestedAt?: boolean
@@ -4021,6 +4105,7 @@ export type ShopSelectScalar = {
   invoiceShowNotes?: boolean
   invoiceShowSignatureBox?: boolean
   invoiceStampUrl?: boolean
+  cashCloseEmailEnabled?: boolean
   primaryShopId?: boolean
   status?: boolean
   deletionRequestedAt?: boolean
@@ -4031,7 +4116,7 @@ export type ShopSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "ninea" | "rccm" | "logoUrl" | "invoiceTemplate" | "invoicePrimaryColor" | "invoiceFooterText" | "invoiceShowLogo" | "invoiceShowNineaRccm" | "invoiceShowCashier" | "invoiceShowNotes" | "invoiceShowSignatureBox" | "invoiceStampUrl" | "primaryShopId" | "status" | "deletionRequestedAt" | "deletionScheduledAt" | "deletionReason" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
+export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "ninea" | "rccm" | "logoUrl" | "invoiceTemplate" | "invoicePrimaryColor" | "invoiceFooterText" | "invoiceShowLogo" | "invoiceShowNineaRccm" | "invoiceShowCashier" | "invoiceShowNotes" | "invoiceShowSignatureBox" | "invoiceStampUrl" | "cashCloseEmailEnabled" | "primaryShopId" | "status" | "deletionRequestedAt" | "deletionScheduledAt" | "deletionReason" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
 export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryShop?: boolean | Prisma.Shop$primaryShopArgs<ExtArgs>
   secondaryShops?: boolean | Prisma.Shop$secondaryShopsArgs<ExtArgs>
@@ -4093,6 +4178,7 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     invoiceShowNotes: boolean
     invoiceShowSignatureBox: boolean
     invoiceStampUrl: string | null
+    cashCloseEmailEnabled: boolean
     primaryShopId: number | null
     status: string
     deletionRequestedAt: Date | null
@@ -4556,6 +4642,7 @@ export interface ShopFieldRefs {
   readonly invoiceShowNotes: Prisma.FieldRef<"Shop", 'Boolean'>
   readonly invoiceShowSignatureBox: Prisma.FieldRef<"Shop", 'Boolean'>
   readonly invoiceStampUrl: Prisma.FieldRef<"Shop", 'String'>
+  readonly cashCloseEmailEnabled: Prisma.FieldRef<"Shop", 'Boolean'>
   readonly primaryShopId: Prisma.FieldRef<"Shop", 'Int'>
   readonly status: Prisma.FieldRef<"Shop", 'String'>
   readonly deletionRequestedAt: Prisma.FieldRef<"Shop", 'DateTime'>

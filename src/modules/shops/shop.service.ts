@@ -612,6 +612,7 @@ export const ShopService = {
       address?: string;
       ninea?: string;
       rccm?: string;
+      cashCloseEmailEnabled?: boolean;
     },
   ) => {
     const validated = validateShopSettings(payload);
@@ -626,6 +627,9 @@ export const ShopService = {
           address: validated.address,
           ...(validated.ninea !== undefined ? { ninea: validated.ninea } : {}),
           ...(validated.rccm !== undefined ? { rccm: validated.rccm } : {}),
+          ...(typeof payload.cashCloseEmailEnabled === "boolean"
+            ? { cashCloseEmailEnabled: payload.cashCloseEmailEnabled }
+            : {}),
         },
       });
 

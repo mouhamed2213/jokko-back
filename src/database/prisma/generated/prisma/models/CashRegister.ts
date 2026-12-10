@@ -34,6 +34,8 @@ export type CashRegisterAvgAggregateOutputType = {
   totalIn: number | null
   totalOut: number | null
   closingAmount: number | null
+  countedAmount: number | null
+  discrepancy: number | null
 }
 
 export type CashRegisterSumAggregateOutputType = {
@@ -44,6 +46,8 @@ export type CashRegisterSumAggregateOutputType = {
   totalIn: number | null
   totalOut: number | null
   closingAmount: number | null
+  countedAmount: number | null
+  discrepancy: number | null
 }
 
 export type CashRegisterMinAggregateOutputType = {
@@ -54,6 +58,8 @@ export type CashRegisterMinAggregateOutputType = {
   totalIn: number | null
   totalOut: number | null
   closingAmount: number | null
+  countedAmount: number | null
+  discrepancy: number | null
   status: string | null
   note: string | null
   openedAt: Date | null
@@ -69,6 +75,8 @@ export type CashRegisterMaxAggregateOutputType = {
   totalIn: number | null
   totalOut: number | null
   closingAmount: number | null
+  countedAmount: number | null
+  discrepancy: number | null
   status: string | null
   note: string | null
   openedAt: Date | null
@@ -84,6 +92,8 @@ export type CashRegisterCountAggregateOutputType = {
   totalIn: number
   totalOut: number
   closingAmount: number
+  countedAmount: number
+  discrepancy: number
   status: number
   note: number
   openedAt: number
@@ -101,6 +111,8 @@ export type CashRegisterAvgAggregateInputType = {
   totalIn?: true
   totalOut?: true
   closingAmount?: true
+  countedAmount?: true
+  discrepancy?: true
 }
 
 export type CashRegisterSumAggregateInputType = {
@@ -111,6 +123,8 @@ export type CashRegisterSumAggregateInputType = {
   totalIn?: true
   totalOut?: true
   closingAmount?: true
+  countedAmount?: true
+  discrepancy?: true
 }
 
 export type CashRegisterMinAggregateInputType = {
@@ -121,6 +135,8 @@ export type CashRegisterMinAggregateInputType = {
   totalIn?: true
   totalOut?: true
   closingAmount?: true
+  countedAmount?: true
+  discrepancy?: true
   status?: true
   note?: true
   openedAt?: true
@@ -136,6 +152,8 @@ export type CashRegisterMaxAggregateInputType = {
   totalIn?: true
   totalOut?: true
   closingAmount?: true
+  countedAmount?: true
+  discrepancy?: true
   status?: true
   note?: true
   openedAt?: true
@@ -151,6 +169,8 @@ export type CashRegisterCountAggregateInputType = {
   totalIn?: true
   totalOut?: true
   closingAmount?: true
+  countedAmount?: true
+  discrepancy?: true
   status?: true
   note?: true
   openedAt?: true
@@ -253,6 +273,8 @@ export type CashRegisterGroupByOutputType = {
   totalIn: number
   totalOut: number
   closingAmount: number | null
+  countedAmount: number | null
+  discrepancy: number | null
   status: string
   note: string | null
   openedAt: Date
@@ -291,6 +313,8 @@ export type CashRegisterWhereInput = {
   totalIn?: Prisma.FloatFilter<"CashRegister"> | number
   totalOut?: Prisma.FloatFilter<"CashRegister"> | number
   closingAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  countedAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  discrepancy?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
   status?: Prisma.StringFilter<"CashRegister"> | string
   note?: Prisma.StringNullableFilter<"CashRegister"> | string | null
   openedAt?: Prisma.DateTimeFilter<"CashRegister"> | Date | string
@@ -309,6 +333,8 @@ export type CashRegisterOrderByWithRelationInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  countedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discrepancy?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   openedAt?: Prisma.SortOrder
@@ -330,6 +356,8 @@ export type CashRegisterWhereUniqueInput = Prisma.AtLeast<{
   totalIn?: Prisma.FloatFilter<"CashRegister"> | number
   totalOut?: Prisma.FloatFilter<"CashRegister"> | number
   closingAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  countedAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  discrepancy?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
   status?: Prisma.StringFilter<"CashRegister"> | string
   note?: Prisma.StringNullableFilter<"CashRegister"> | string | null
   openedAt?: Prisma.DateTimeFilter<"CashRegister"> | Date | string
@@ -348,6 +376,8 @@ export type CashRegisterOrderByWithAggregationInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  countedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  discrepancy?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
   openedAt?: Prisma.SortOrder
@@ -371,6 +401,8 @@ export type CashRegisterScalarWhereWithAggregatesInput = {
   totalIn?: Prisma.FloatWithAggregatesFilter<"CashRegister"> | number
   totalOut?: Prisma.FloatWithAggregatesFilter<"CashRegister"> | number
   closingAmount?: Prisma.FloatNullableWithAggregatesFilter<"CashRegister"> | number | null
+  countedAmount?: Prisma.FloatNullableWithAggregatesFilter<"CashRegister"> | number | null
+  discrepancy?: Prisma.FloatNullableWithAggregatesFilter<"CashRegister"> | number | null
   status?: Prisma.StringWithAggregatesFilter<"CashRegister"> | string
   note?: Prisma.StringNullableWithAggregatesFilter<"CashRegister"> | string | null
   openedAt?: Prisma.DateTimeWithAggregatesFilter<"CashRegister"> | Date | string
@@ -383,6 +415,8 @@ export type CashRegisterCreateInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -401,6 +435,8 @@ export type CashRegisterUncheckedCreateInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -414,6 +450,8 @@ export type CashRegisterUpdateInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -432,6 +470,8 @@ export type CashRegisterUncheckedUpdateInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -448,6 +488,8 @@ export type CashRegisterCreateManyInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -460,6 +502,8 @@ export type CashRegisterUpdateManyMutationInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -475,6 +519,8 @@ export type CashRegisterUncheckedUpdateManyInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -500,6 +546,8 @@ export type CashRegisterCountOrderByAggregateInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrder
+  countedAmount?: Prisma.SortOrder
+  discrepancy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   note?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
@@ -515,6 +563,8 @@ export type CashRegisterAvgOrderByAggregateInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrder
+  countedAmount?: Prisma.SortOrder
+  discrepancy?: Prisma.SortOrder
 }
 
 export type CashRegisterMaxOrderByAggregateInput = {
@@ -525,6 +575,8 @@ export type CashRegisterMaxOrderByAggregateInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrder
+  countedAmount?: Prisma.SortOrder
+  discrepancy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   note?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
@@ -540,6 +592,8 @@ export type CashRegisterMinOrderByAggregateInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrder
+  countedAmount?: Prisma.SortOrder
+  discrepancy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   note?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
@@ -555,6 +609,8 @@ export type CashRegisterSumOrderByAggregateInput = {
   totalIn?: Prisma.SortOrder
   totalOut?: Prisma.SortOrder
   closingAmount?: Prisma.SortOrder
+  countedAmount?: Prisma.SortOrder
+  discrepancy?: Prisma.SortOrder
 }
 
 export type CashRegisterScalarRelationFilter = {
@@ -665,6 +721,8 @@ export type CashRegisterCreateWithoutShopInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -681,6 +739,8 @@ export type CashRegisterUncheckedCreateWithoutShopInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -726,6 +786,8 @@ export type CashRegisterScalarWhereInput = {
   totalIn?: Prisma.FloatFilter<"CashRegister"> | number
   totalOut?: Prisma.FloatFilter<"CashRegister"> | number
   closingAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  countedAmount?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
+  discrepancy?: Prisma.FloatNullableFilter<"CashRegister"> | number | null
   status?: Prisma.StringFilter<"CashRegister"> | string
   note?: Prisma.StringNullableFilter<"CashRegister"> | string | null
   openedAt?: Prisma.DateTimeFilter<"CashRegister"> | Date | string
@@ -738,6 +800,8 @@ export type CashRegisterCreateWithoutUserInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -754,6 +818,8 @@ export type CashRegisterUncheckedCreateWithoutUserInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -793,6 +859,8 @@ export type CashRegisterCreateWithoutTransactionsInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -810,6 +878,8 @@ export type CashRegisterUncheckedCreateWithoutTransactionsInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -838,6 +908,8 @@ export type CashRegisterUpdateWithoutTransactionsInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -855,6 +927,8 @@ export type CashRegisterUncheckedUpdateWithoutTransactionsInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -869,6 +943,8 @@ export type CashRegisterCreateManyShopInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -881,6 +957,8 @@ export type CashRegisterUpdateWithoutShopInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -897,6 +975,8 @@ export type CashRegisterUncheckedUpdateWithoutShopInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -912,6 +992,8 @@ export type CashRegisterUncheckedUpdateManyWithoutShopInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -926,6 +1008,8 @@ export type CashRegisterCreateManyUserInput = {
   totalIn?: number
   totalOut?: number
   closingAmount?: number | null
+  countedAmount?: number | null
+  discrepancy?: number | null
   status?: string
   note?: string | null
   openedAt?: Date | string
@@ -938,6 +1022,8 @@ export type CashRegisterUpdateWithoutUserInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -954,6 +1040,8 @@ export type CashRegisterUncheckedUpdateWithoutUserInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -969,6 +1057,8 @@ export type CashRegisterUncheckedUpdateManyWithoutUserInput = {
   totalIn?: Prisma.FloatFieldUpdateOperationsInput | number
   totalOut?: Prisma.FloatFieldUpdateOperationsInput | number
   closingAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  countedAmount?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  discrepancy?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1015,6 +1105,8 @@ export type CashRegisterSelect<ExtArgs extends runtime.Types.Extensions.Internal
   totalIn?: boolean
   totalOut?: boolean
   closingAmount?: boolean
+  countedAmount?: boolean
+  discrepancy?: boolean
   status?: boolean
   note?: boolean
   openedAt?: boolean
@@ -1034,6 +1126,8 @@ export type CashRegisterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   totalIn?: boolean
   totalOut?: boolean
   closingAmount?: boolean
+  countedAmount?: boolean
+  discrepancy?: boolean
   status?: boolean
   note?: boolean
   openedAt?: boolean
@@ -1051,6 +1145,8 @@ export type CashRegisterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   totalIn?: boolean
   totalOut?: boolean
   closingAmount?: boolean
+  countedAmount?: boolean
+  discrepancy?: boolean
   status?: boolean
   note?: boolean
   openedAt?: boolean
@@ -1068,6 +1164,8 @@ export type CashRegisterSelectScalar = {
   totalIn?: boolean
   totalOut?: boolean
   closingAmount?: boolean
+  countedAmount?: boolean
+  discrepancy?: boolean
   status?: boolean
   note?: boolean
   openedAt?: boolean
@@ -1075,7 +1173,7 @@ export type CashRegisterSelectScalar = {
   createdAt?: boolean
 }
 
-export type CashRegisterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "userId" | "openingAmount" | "totalIn" | "totalOut" | "closingAmount" | "status" | "note" | "openedAt" | "closedAt" | "createdAt", ExtArgs["result"]["cashRegister"]>
+export type CashRegisterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "userId" | "openingAmount" | "totalIn" | "totalOut" | "closingAmount" | "countedAmount" | "discrepancy" | "status" | "note" | "openedAt" | "closedAt" | "createdAt", ExtArgs["result"]["cashRegister"]>
 export type CashRegisterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   user?: boolean | Prisma.CashRegister$userArgs<ExtArgs>
@@ -1106,6 +1204,8 @@ export type $CashRegisterPayload<ExtArgs extends runtime.Types.Extensions.Intern
     totalIn: number
     totalOut: number
     closingAmount: number | null
+    countedAmount: number | null
+    discrepancy: number | null
     status: string
     note: string | null
     openedAt: Date
@@ -1544,6 +1644,8 @@ export interface CashRegisterFieldRefs {
   readonly totalIn: Prisma.FieldRef<"CashRegister", 'Float'>
   readonly totalOut: Prisma.FieldRef<"CashRegister", 'Float'>
   readonly closingAmount: Prisma.FieldRef<"CashRegister", 'Float'>
+  readonly countedAmount: Prisma.FieldRef<"CashRegister", 'Float'>
+  readonly discrepancy: Prisma.FieldRef<"CashRegister", 'Float'>
   readonly status: Prisma.FieldRef<"CashRegister", 'String'>
   readonly note: Prisma.FieldRef<"CashRegister", 'String'>
   readonly openedAt: Prisma.FieldRef<"CashRegister", 'DateTime'>

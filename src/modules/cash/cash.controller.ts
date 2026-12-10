@@ -38,7 +38,12 @@ export const closeCash = async (
     const result = await CashService.close(
       req.user!.shopId,
       Number(req.params.id),
-      req.body?.note,
+      {
+        note: req.body?.note,
+        countedAmount: req.body?.countedAmount,
+        closedByUserId: req.user!.userId,
+        ownerId: req.user!.ownerId,
+      },
     );
     return res.status(200).json({
       message: "Caisse fermée avec succès",

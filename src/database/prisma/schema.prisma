@@ -46,6 +46,7 @@ model Shop {
   invoiceShowNotes       Boolean  @default(true)
   invoiceShowSignatureBox Boolean @default(false)
   invoiceStampUrl        String?
+  cashCloseEmailEnabled  Boolean  @default(true)
   primaryShopId  Int?
   primaryShop    Shop?           @relation("ShopHierarchy", fields: [primaryShopId], references: [id])
   secondaryShops Shop[]          @relation("ShopHierarchy")
@@ -474,6 +475,8 @@ model CashRegister {
   totalIn       Float     @default(0)
   totalOut      Float     @default(0)
   closingAmount Float?
+  countedAmount Float?
+  discrepancy   Float?
   status        String    @default("OPEN")
   note          String?
   openedAt      DateTime  @default(now())

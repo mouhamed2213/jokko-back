@@ -5,6 +5,10 @@ import {
   type PaymentSplitInput,
 } from "../../helpers/payment-splits.js";
 import { BadRequestError, NotFoundError } from "../../utils/errors.js";
+import {
+  computeCashDiscrepancy,
+  dispatchCashCloseEmailIfEligible,
+} from "./cash-close-report.service.js";
 
 const METHOD_LABELS: Record<string, string> = {
   CASH: "💵 Espèces",
@@ -57,7 +61,16 @@ export const CashService = {
     return { alreadyOpen: false as const, cashRegister };
   },
 
-  close: async (shopId: number, id: number, note?: string) => {
+  close: async (
+    shopId: number,
+    id: number,
+    options?: {
+      note?: string;
+      countedAmount?: number | string | null;
+      closedByUserId?: number;
+      ownerId?: number;
+    },
+  ) => {
     const cashRegister = await prisma.cashRegister.findFirst({
       where: { id, shopId, status: "OPEN" },
       include: { transactions: true },
@@ -66,16 +79,38 @@ export const CashService = {
       throw new NotFoundError("Caisse ouverte introuvable");
     }
 
+    let parsedCountedAmount: number | null = null;
+    if (
+      options?.countedAmount !== undefined &&
+      options?.countedAmount !== null &&
+      String(options.countedAmount).trim() !== ""
+    ) {
+      const n = Number(options.countedAmount);
+      if (!Number.isFinite(n) || n < 0) {
+        throw new BadRequestError(
+          "Le montant compté en caisse doit être un nombre positif.",
+        );
+      }
+      parsedCountedAmount = n;
+    }
+
     const closingAmount =
       cashRegister.openingAmount + cashRegister.totalIn - cashRegister.totalOut;
+    const discrepancy = computeCashDiscrepancy(
+      closingAmount,
+      parsedCountedAmount,
+    );
+    const closedAt = new Date();
 
     const closed = await prisma.cashRegister.update({
       where: { id },
       data: {
         status: "CLOSED",
         closingAmount,
-        closedAt: new Date(),
-        note: note || cashRegister.note,
+        countedAmount: parsedCountedAmount,
+        discrepancy,
+        closedAt,
+        note: options?.note || cashRegister.note,
       },
       include: {
         transactions: true,
@@ -101,22 +136,94 @@ export const CashService = {
       }),
     );
 
+    const [sessionSales, activeProducts, closedByUser] = await Promise.all([
+      prisma.sale.aggregate({
+        where: {
+          shopId,
+          status: { not: "CANCELLED" },
+          createdAt: { gte: cashRegister.openedAt, lte: closedAt },
+        },
+        _count: { _all: true },
+        _sum: { totalAmount: true, remaining: true },
+      }),
+      prisma.product.findMany({
+        where: { shopId, isActive: true },
+        select: { name: true, quantity: true, alertThreshold: true },
+        orderBy: { quantity: "asc" },
+      }),
+      options?.closedByUserId
+        ? prisma.user.findUnique({
+            where: { id: options.closedByUserId },
+            select: { name: true },
+          })
+        : Promise.resolve(null),
+    ]);
+
+    const alertProducts = activeProducts.filter(
+      (p) => p.quantity <= p.alertThreshold,
+    );
+    const outOfStockCount = alertProducts.filter((p) => p.quantity === 0).length;
+    const lowStockCount = alertProducts.filter((p) => p.quantity > 0).length;
+    const topStockAlerts = alertProducts.slice(0, 5);
+
+    const salesCount = sessionSales._count._all;
+    const salesTotal = sessionSales._sum.totalAmount || 0;
+    const creditGranted = sessionSales._sum.remaining || 0;
+
     const summary = {
-      date: new Date().toLocaleDateString("fr-FR"),
+      date: closedAt.toLocaleDateString("fr-FR"),
       openedAt: cashRegister.openedAt,
       closedAt: closed.closedAt,
       openingAmount: cashRegister.openingAmount,
       totalIn: cashRegister.totalIn,
       totalOut: cashRegister.totalOut,
       closingAmount,
+      countedAmount: parsedCountedAmount,
+      discrepancy,
       transactionCount: cashRegister.transactions.length,
       openedBy: closed.user?.name || "Inconnu",
+      closedBy: closedByUser?.name || closed.user?.name || null,
+      note: closed.note || null,
       paymentMethodSummary,
+      salesCount,
+      salesTotal,
+      creditGranted,
+      outOfStockCount,
+      lowStockCount,
     };
 
     logger.info(
-      `🔴 Caisse fermée — Shop: ${shopId} — Clôture: ${closingAmount} FCFA — Entrées: ${cashRegister.totalIn} FCFA — Sorties: ${cashRegister.totalOut} FCFA`,
+      `🔴 Caisse fermée — Shop: ${shopId} — Clôture: ${closingAmount} FCFA — Entrées: ${cashRegister.totalIn} FCFA — Sorties: ${cashRegister.totalOut} FCFA${discrepancy !== null ? ` — Écart: ${discrepancy} FCFA` : ""}`,
     );
+
+    // Envoi e-mail asynchrone non bloquant (PRO / PREMIUM uniquement)
+    if (options?.ownerId) {
+      void dispatchCashCloseEmailIfEligible({
+        shopId,
+        ownerId: options.ownerId,
+        reportData: {
+          openedAt: cashRegister.openedAt,
+          closedAt,
+          openedBy: summary.openedBy,
+          closedBy: summary.closedBy,
+          openingAmount: summary.openingAmount,
+          totalIn: summary.totalIn,
+          totalOut: summary.totalOut,
+          closingAmount: summary.closingAmount,
+          countedAmount: parsedCountedAmount,
+          discrepancy,
+          transactionCount: summary.transactionCount,
+          note: closed.note,
+          paymentMethodSummary,
+          salesCount,
+          salesTotal,
+          creditGranted,
+          outOfStockCount,
+          lowStockCount,
+          stockAlerts: topStockAlerts,
+        },
+      });
+    }
 
     return { cashRegister: closed, summary };
   },
