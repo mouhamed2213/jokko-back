@@ -421,6 +421,7 @@ export type ShopWhereInput = {
   suppliers?: Prisma.SupplierListRelationFilter
   sales?: Prisma.SaleListRelationFilter
   proformas?: Prisma.ProformaListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   cashRegisters?: Prisma.CashRegisterListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
@@ -467,6 +468,7 @@ export type ShopOrderByWithRelationInput = {
   suppliers?: Prisma.SupplierOrderByRelationAggregateInput
   sales?: Prisma.SaleOrderByRelationAggregateInput
   proformas?: Prisma.ProformaOrderByRelationAggregateInput
+  purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
   stockMovements?: Prisma.StockMovementOrderByRelationAggregateInput
   cashRegisters?: Prisma.CashRegisterOrderByRelationAggregateInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
@@ -516,6 +518,7 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   suppliers?: Prisma.SupplierListRelationFilter
   sales?: Prisma.SaleListRelationFilter
   proformas?: Prisma.ProformaListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
   stockMovements?: Prisma.StockMovementListRelationFilter
   cashRegisters?: Prisma.CashRegisterListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
@@ -632,6 +635,7 @@ export type ShopCreateInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -677,6 +681,7 @@ export type ShopUncheckedCreateInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -721,6 +726,7 @@ export type ShopUpdateInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -766,6 +772,7 @@ export type ShopUncheckedUpdateInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -1183,6 +1190,20 @@ export type ShopUpdateOneRequiredWithoutSuppliersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutSuppliersInput, Prisma.ShopUpdateWithoutSuppliersInput>, Prisma.ShopUncheckedUpdateWithoutSuppliersInput>
 }
 
+export type ShopCreateNestedOneWithoutPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutPurchaseOrdersInput
+  connect?: Prisma.ShopWhereUniqueInput
+}
+
+export type ShopUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.ShopCreateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.ShopCreateOrConnectWithoutPurchaseOrdersInput
+  upsert?: Prisma.ShopUpsertWithoutPurchaseOrdersInput
+  connect?: Prisma.ShopWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ShopUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.ShopUpdateWithoutPurchaseOrdersInput>, Prisma.ShopUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
 export type ShopCreateNestedOneWithoutStockMovementsInput = {
   create?: Prisma.XOR<Prisma.ShopCreateWithoutStockMovementsInput, Prisma.ShopUncheckedCreateWithoutStockMovementsInput>
   connectOrCreate?: Prisma.ShopCreateOrConnectWithoutStockMovementsInput
@@ -1275,6 +1296,7 @@ export type ShopCreateWithoutSecondaryShopsInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -1319,6 +1341,7 @@ export type ShopUncheckedCreateWithoutSecondaryShopsInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -1367,6 +1390,7 @@ export type ShopCreateWithoutPrimaryShopInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -1411,6 +1435,7 @@ export type ShopUncheckedCreateWithoutPrimaryShopInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -1475,6 +1500,7 @@ export type ShopUpdateWithoutSecondaryShopsInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -1519,6 +1545,7 @@ export type ShopUncheckedUpdateWithoutSecondaryShopsInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -1614,6 +1641,7 @@ export type ShopCreateWithoutOwnersInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -1658,6 +1686,7 @@ export type ShopUncheckedCreateWithoutOwnersInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -1717,6 +1746,7 @@ export type ShopUpdateWithoutOwnersInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -1761,6 +1791,7 @@ export type ShopUncheckedUpdateWithoutOwnersInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -1804,6 +1835,7 @@ export type ShopCreateWithoutSubscriptionsInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterCreateNestedManyWithoutShopInput
@@ -1848,6 +1880,7 @@ export type ShopUncheckedCreateWithoutSubscriptionsInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterUncheckedCreateNestedManyWithoutShopInput
@@ -1907,6 +1940,7 @@ export type ShopUpdateWithoutSubscriptionsInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUpdateManyWithoutShopNestedInput
@@ -1951,6 +1985,7 @@ export type ShopUncheckedUpdateWithoutSubscriptionsInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUncheckedUpdateManyWithoutShopNestedInput
@@ -1994,6 +2029,7 @@ export type ShopCreateWithoutUsageCounterInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2038,6 +2074,7 @@ export type ShopUncheckedCreateWithoutUsageCounterInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -2097,6 +2134,7 @@ export type ShopUpdateWithoutUsageCounterInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -2141,6 +2179,7 @@ export type ShopUncheckedUpdateWithoutUsageCounterInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -2183,6 +2222,7 @@ export type ShopCreateWithoutUsersInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2227,6 +2267,7 @@ export type ShopUncheckedCreateWithoutUsersInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -2286,6 +2327,7 @@ export type ShopUpdateWithoutUsersInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -2330,6 +2372,7 @@ export type ShopUncheckedUpdateWithoutUsersInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -2373,6 +2416,7 @@ export type ShopCreateWithoutCategoriesInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2417,6 +2461,7 @@ export type ShopUncheckedCreateWithoutCategoriesInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -2476,6 +2521,7 @@ export type ShopUpdateWithoutCategoriesInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -2520,6 +2566,7 @@ export type ShopUncheckedUpdateWithoutCategoriesInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -2563,6 +2610,7 @@ export type ShopCreateWithoutProductsInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2607,6 +2655,7 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -2666,6 +2715,7 @@ export type ShopUpdateWithoutProductsInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -2710,6 +2760,7 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -2753,6 +2804,7 @@ export type ShopCreateWithoutClientsInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2797,6 +2849,7 @@ export type ShopUncheckedCreateWithoutClientsInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -2856,6 +2909,7 @@ export type ShopUpdateWithoutClientsInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -2900,6 +2954,7 @@ export type ShopUncheckedUpdateWithoutClientsInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -2943,6 +2998,7 @@ export type ShopCreateWithoutSuppliersInput = {
   clients?: Prisma.ClientCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -2987,6 +3043,7 @@ export type ShopUncheckedCreateWithoutSuppliersInput = {
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -3046,6 +3103,7 @@ export type ShopUpdateWithoutSuppliersInput = {
   clients?: Prisma.ClientUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -3088,6 +3146,201 @@ export type ShopUncheckedUpdateWithoutSuppliersInput = {
   products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
   categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
   clients?: Prisma.ClientUncheckedUpdateManyWithoutShopNestedInput
+  sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
+  proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
+  stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
+  cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
+  usageCounter?: Prisma.UsageCounterUncheckedUpdateManyWithoutShopNestedInput
+  owners?: Prisma.ShopOwnerUncheckedUpdateManyWithoutShopNestedInput
+}
+
+export type ShopCreateWithoutPurchaseOrdersInput = {
+  name: string
+  ownerName: string
+  email: string
+  phone: string
+  address?: string | null
+  countryCode?: string
+  businessType?: $Enums.ShopBusinessType
+  ninea?: string | null
+  rccm?: string | null
+  logoUrl?: string | null
+  invoiceTemplate?: string
+  invoicePrimaryColor?: string
+  invoiceFooterText?: string | null
+  invoiceShowLogo?: boolean
+  invoiceShowNineaRccm?: boolean
+  invoiceShowCashier?: boolean
+  invoiceShowNotes?: boolean
+  invoiceShowSignatureBox?: boolean
+  invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
+  status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
+  currentShop?: $Enums.CurrentShopType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  primaryShop?: Prisma.ShopCreateNestedOneWithoutSecondaryShopsInput
+  secondaryShops?: Prisma.ShopCreateNestedManyWithoutPrimaryShopInput
+  users?: Prisma.UserCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductCreateNestedManyWithoutShopInput
+  categories?: Prisma.CategoryCreateNestedManyWithoutShopInput
+  clients?: Prisma.ClientCreateNestedManyWithoutShopInput
+  suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
+  sales?: Prisma.SaleCreateNestedManyWithoutShopInput
+  proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
+  cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
+  usageCounter?: Prisma.UsageCounterCreateNestedManyWithoutShopInput
+  owners?: Prisma.ShopOwnerCreateNestedManyWithoutShopInput
+}
+
+export type ShopUncheckedCreateWithoutPurchaseOrdersInput = {
+  id?: number
+  name: string
+  ownerName: string
+  email: string
+  phone: string
+  address?: string | null
+  countryCode?: string
+  businessType?: $Enums.ShopBusinessType
+  ninea?: string | null
+  rccm?: string | null
+  logoUrl?: string | null
+  invoiceTemplate?: string
+  invoicePrimaryColor?: string
+  invoiceFooterText?: string | null
+  invoiceShowLogo?: boolean
+  invoiceShowNineaRccm?: boolean
+  invoiceShowCashier?: boolean
+  invoiceShowNotes?: boolean
+  invoiceShowSignatureBox?: boolean
+  invoiceStampUrl?: string | null
+  cashCloseEmailEnabled?: boolean
+  primaryShopId?: number | null
+  status?: string
+  deletionRequestedAt?: Date | string | null
+  deletionScheduledAt?: Date | string | null
+  deletionReason?: string | null
+  currentShop?: $Enums.CurrentShopType
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  secondaryShops?: Prisma.ShopUncheckedCreateNestedManyWithoutPrimaryShopInput
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutShopInput
+  products?: Prisma.ProductUncheckedCreateNestedManyWithoutShopInput
+  categories?: Prisma.CategoryUncheckedCreateNestedManyWithoutShopInput
+  clients?: Prisma.ClientUncheckedCreateNestedManyWithoutShopInput
+  suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
+  sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
+  proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
+  cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
+  usageCounter?: Prisma.UsageCounterUncheckedCreateNestedManyWithoutShopInput
+  owners?: Prisma.ShopOwnerUncheckedCreateNestedManyWithoutShopInput
+}
+
+export type ShopCreateOrConnectWithoutPurchaseOrdersInput = {
+  where: Prisma.ShopWhereUniqueInput
+  create: Prisma.XOR<Prisma.ShopCreateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedCreateWithoutPurchaseOrdersInput>
+}
+
+export type ShopUpsertWithoutPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.ShopUpdateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedUpdateWithoutPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.ShopCreateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedCreateWithoutPurchaseOrdersInput>
+  where?: Prisma.ShopWhereInput
+}
+
+export type ShopUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
+  where?: Prisma.ShopWhereInput
+  data: Prisma.XOR<Prisma.ShopUpdateWithoutPurchaseOrdersInput, Prisma.ShopUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type ShopUpdateWithoutPurchaseOrdersInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
+  ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  invoicePrimaryColor?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceFooterText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceShowLogo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowNineaRccm?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowCashier?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  primaryShop?: Prisma.ShopUpdateOneWithoutSecondaryShopsNestedInput
+  secondaryShops?: Prisma.ShopUpdateManyWithoutPrimaryShopNestedInput
+  users?: Prisma.UserUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUpdateManyWithoutShopNestedInput
+  categories?: Prisma.CategoryUpdateManyWithoutShopNestedInput
+  clients?: Prisma.ClientUpdateManyWithoutShopNestedInput
+  suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
+  sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
+  proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
+  cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
+  usageCounter?: Prisma.UsageCounterUpdateManyWithoutShopNestedInput
+  owners?: Prisma.ShopOwnerUpdateManyWithoutShopNestedInput
+}
+
+export type ShopUncheckedUpdateWithoutPurchaseOrdersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
+  businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
+  ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  invoicePrimaryColor?: Prisma.StringFieldUpdateOperationsInput | string
+  invoiceFooterText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  invoiceShowLogo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowNineaRccm?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowCashier?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowNotes?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceShowSignatureBox?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  invoiceStampUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashCloseEmailEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  primaryShopId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionScheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deletionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currentShop?: Prisma.EnumCurrentShopTypeFieldUpdateOperationsInput | $Enums.CurrentShopType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  secondaryShops?: Prisma.ShopUncheckedUpdateManyWithoutPrimaryShopNestedInput
+  users?: Prisma.UserUncheckedUpdateManyWithoutShopNestedInput
+  products?: Prisma.ProductUncheckedUpdateManyWithoutShopNestedInput
+  categories?: Prisma.CategoryUncheckedUpdateManyWithoutShopNestedInput
+  clients?: Prisma.ClientUncheckedUpdateManyWithoutShopNestedInput
+  suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
@@ -3134,6 +3387,7 @@ export type ShopCreateWithoutStockMovementsInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterCreateNestedManyWithoutShopInput
@@ -3178,6 +3432,7 @@ export type ShopUncheckedCreateWithoutStockMovementsInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterUncheckedCreateNestedManyWithoutShopInput
@@ -3237,6 +3492,7 @@ export type ShopUpdateWithoutStockMovementsInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUpdateManyWithoutShopNestedInput
@@ -3281,6 +3537,7 @@ export type ShopUncheckedUpdateWithoutStockMovementsInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUncheckedUpdateManyWithoutShopNestedInput
@@ -3323,6 +3580,7 @@ export type ShopCreateWithoutSalesInput = {
   clients?: Prisma.ClientCreateNestedManyWithoutShopInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -3367,6 +3625,7 @@ export type ShopUncheckedCreateWithoutSalesInput = {
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutShopInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -3426,6 +3685,7 @@ export type ShopUpdateWithoutSalesInput = {
   clients?: Prisma.ClientUpdateManyWithoutShopNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -3470,6 +3730,7 @@ export type ShopUncheckedUpdateWithoutSalesInput = {
   clients?: Prisma.ClientUncheckedUpdateManyWithoutShopNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -3513,6 +3774,7 @@ export type ShopCreateWithoutProformasInput = {
   clients?: Prisma.ClientCreateNestedManyWithoutShopInput
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
@@ -3557,6 +3819,7 @@ export type ShopUncheckedCreateWithoutProformasInput = {
   clients?: Prisma.ClientUncheckedCreateNestedManyWithoutShopInput
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   cashRegisters?: Prisma.CashRegisterUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
@@ -3616,6 +3879,7 @@ export type ShopUpdateWithoutProformasInput = {
   clients?: Prisma.ClientUpdateManyWithoutShopNestedInput
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -3660,6 +3924,7 @@ export type ShopUncheckedUpdateWithoutProformasInput = {
   clients?: Prisma.ClientUncheckedUpdateManyWithoutShopNestedInput
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -3704,6 +3969,7 @@ export type ShopCreateWithoutCashRegistersInput = {
   suppliers?: Prisma.SupplierCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterCreateNestedManyWithoutShopInput
@@ -3748,6 +4014,7 @@ export type ShopUncheckedCreateWithoutCashRegistersInput = {
   suppliers?: Prisma.SupplierUncheckedCreateNestedManyWithoutShopInput
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutShopInput
   proformas?: Prisma.ProformaUncheckedCreateNestedManyWithoutShopInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutShopInput
   stockMovements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutShopInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutShopInput
   usageCounter?: Prisma.UsageCounterUncheckedCreateNestedManyWithoutShopInput
@@ -3807,6 +4074,7 @@ export type ShopUpdateWithoutCashRegistersInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUpdateManyWithoutShopNestedInput
@@ -3851,6 +4119,7 @@ export type ShopUncheckedUpdateWithoutCashRegistersInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
   usageCounter?: Prisma.UsageCounterUncheckedUpdateManyWithoutShopNestedInput
@@ -3924,6 +4193,7 @@ export type ShopUpdateWithoutPrimaryShopInput = {
   suppliers?: Prisma.SupplierUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutShopNestedInput
@@ -3968,6 +4238,7 @@ export type ShopUncheckedUpdateWithoutPrimaryShopInput = {
   suppliers?: Prisma.SupplierUncheckedUpdateManyWithoutShopNestedInput
   sales?: Prisma.SaleUncheckedUpdateManyWithoutShopNestedInput
   proformas?: Prisma.ProformaUncheckedUpdateManyWithoutShopNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutShopNestedInput
   stockMovements?: Prisma.StockMovementUncheckedUpdateManyWithoutShopNestedInput
   cashRegisters?: Prisma.CashRegisterUncheckedUpdateManyWithoutShopNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutShopNestedInput
@@ -4020,6 +4291,7 @@ export type ShopCountOutputType = {
   suppliers: number
   sales: number
   proformas: number
+  purchaseOrders: number
   stockMovements: number
   cashRegisters: number
   subscriptions: number
@@ -4036,6 +4308,7 @@ export type ShopCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   suppliers?: boolean | ShopCountOutputTypeCountSuppliersArgs
   sales?: boolean | ShopCountOutputTypeCountSalesArgs
   proformas?: boolean | ShopCountOutputTypeCountProformasArgs
+  purchaseOrders?: boolean | ShopCountOutputTypeCountPurchaseOrdersArgs
   stockMovements?: boolean | ShopCountOutputTypeCountStockMovementsArgs
   cashRegisters?: boolean | ShopCountOutputTypeCountCashRegistersArgs
   subscriptions?: boolean | ShopCountOutputTypeCountSubscriptionsArgs
@@ -4107,6 +4380,13 @@ export type ShopCountOutputTypeCountSalesArgs<ExtArgs extends runtime.Types.Exte
  */
 export type ShopCountOutputTypeCountProformasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ProformaWhereInput
+}
+
+/**
+ * ShopCountOutputType without action
+ */
+export type ShopCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
 }
 
 /**
@@ -4184,6 +4464,7 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   suppliers?: boolean | Prisma.Shop$suppliersArgs<ExtArgs>
   sales?: boolean | Prisma.Shop$salesArgs<ExtArgs>
   proformas?: boolean | Prisma.Shop$proformasArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Shop$purchaseOrdersArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Shop$stockMovementsArgs<ExtArgs>
   cashRegisters?: boolean | Prisma.Shop$cashRegistersArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Shop$subscriptionsArgs<ExtArgs>
@@ -4301,6 +4582,7 @@ export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   suppliers?: boolean | Prisma.Shop$suppliersArgs<ExtArgs>
   sales?: boolean | Prisma.Shop$salesArgs<ExtArgs>
   proformas?: boolean | Prisma.Shop$proformasArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Shop$purchaseOrdersArgs<ExtArgs>
   stockMovements?: boolean | Prisma.Shop$stockMovementsArgs<ExtArgs>
   cashRegisters?: boolean | Prisma.Shop$cashRegistersArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Shop$subscriptionsArgs<ExtArgs>
@@ -4327,6 +4609,7 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     suppliers: Prisma.$SupplierPayload<ExtArgs>[]
     sales: Prisma.$SalePayload<ExtArgs>[]
     proformas: Prisma.$ProformaPayload<ExtArgs>[]
+    purchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
     stockMovements: Prisma.$StockMovementPayload<ExtArgs>[]
     cashRegisters: Prisma.$CashRegisterPayload<ExtArgs>[]
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
@@ -4766,6 +5049,7 @@ export interface Prisma__ShopClient<T, Null = never, ExtArgs extends runtime.Typ
   suppliers<T extends Prisma.Shop$suppliersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sales<T extends Prisma.Shop$salesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$salesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   proformas<T extends Prisma.Shop$proformasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$proformasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProformaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrders<T extends Prisma.Shop$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   stockMovements<T extends Prisma.Shop$stockMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$stockMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   cashRegisters<T extends Prisma.Shop$cashRegistersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$cashRegistersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CashRegisterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.Shop$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Shop$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5438,6 +5722,30 @@ export type Shop$proformasArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ProformaScalarFieldEnum | Prisma.ProformaScalarFieldEnum[]
+}
+
+/**
+ * Shop.purchaseOrders
+ */
+export type Shop$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
 }
 
 /**

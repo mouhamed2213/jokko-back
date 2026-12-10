@@ -42,6 +42,16 @@ export const PackagingUnit = {
 export type PackagingUnit = (typeof PackagingUnit)[keyof typeof PackagingUnit]
 
 
+export const PurchaseOrderStatus = {
+  DRAFT: 'DRAFT',
+  ORDERED: 'ORDERED',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
 export const ProformaStatus = {
   DRAFT: 'DRAFT',
   SENT: 'SENT',
@@ -124,7 +134,8 @@ export const FeatureCode = {
   EXPORT_PDF: 'EXPORT_PDF',
   API_ACCESS: 'API_ACCESS',
   OUT_OF_STOCK_ALERT: 'OUT_OF_STOCK_ALERT',
-  PROFORMA_INVOICES: 'PROFORMA_INVOICES'
+  PROFORMA_INVOICES: 'PROFORMA_INVOICES',
+  PURCHASE_ORDERS: 'PURCHASE_ORDERS'
 } as const
 
 export type FeatureCode = (typeof FeatureCode)[keyof typeof FeatureCode]

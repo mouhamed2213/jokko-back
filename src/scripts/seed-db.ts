@@ -94,6 +94,7 @@ export const seedDb = async () => {
       { code: "MULTI_STORE", name: "Multi Store" },
       { code: "API_ACCESS", name: "API Access" },
       { code: "PROFORMA_INVOICES", name: "Factures Proforma" },
+      { code: "PURCHASE_ORDERS", name: "Commandes & Réapprovisionnements" },
     ];
 
     for (const feature of features) {
@@ -169,7 +170,8 @@ BASIC: [
         "ADVANCED_REPORTS",
         "ACCOUNTING",
   `OUT_OF_STOCK_ALERT`,
-        "PROFORMA_INVOICES"
+        "PROFORMA_INVOICES",
+        "PURCHASE_ORDERS"
 
       ],
 
@@ -185,7 +187,8 @@ BASIC: [
         "MULTI_STORE",
         // "API_ACCESS",
   `OUT_OF_STOCK_ALERT`,
-        "PROFORMA_INVOICES"
+        "PROFORMA_INVOICES",
+        "PURCHASE_ORDERS"
 
 
       ],

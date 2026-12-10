@@ -12,6 +12,7 @@ import maintenanceRoutes from "../modules/maintenance/maintenance.routes.js";
 import notificationRoutes from "../modules/notifications/notification.routes.js";
 import productRoutes from "../modules/products/product.routes.js";
 import proformaRoutes from "../modules/proformas/proforma.routes.js";
+import purchaseOrderRoutes from "../modules/purchase-orders/purchase-order.routes.js";
 import saleRoutes from "../modules/sales/sale.routes.js";
 import shopRoutes from "../modules/shops/shop.routes.js";
 import stockRoutes from "../modules/stock/stock.routes.js";
@@ -43,6 +44,7 @@ export function createV1Router(): Router {
   router.use("/sales", saleRoutes);
   router.use("/invoices", invoiceRoutes);
   router.use("/proformas", proformaRoutes);
+  router.use("/purchase-orders", purchaseOrderRoutes);
   router.use("/cash", cashRoutes);
   router.use("/dashboard", dashboardRoutes);
   router.use("/shop", shopRoutes);

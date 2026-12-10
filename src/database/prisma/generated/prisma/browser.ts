@@ -93,6 +93,16 @@ export type SupplierDebt = Prisma.SupplierDebtModel
  */
 export type SupplierPayment = Prisma.SupplierPaymentModel
 /**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderItem
+ * 
+ */
+export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
+/**
  * Model StockMovement
  * 
  */

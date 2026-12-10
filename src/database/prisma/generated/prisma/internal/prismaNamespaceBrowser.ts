@@ -66,6 +66,8 @@ export const ModelName = {
   Supplier: 'Supplier',
   SupplierDebt: 'SupplierDebt',
   SupplierPayment: 'SupplierPayment',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderItem: 'PurchaseOrderItem',
   StockMovement: 'StockMovement',
   Sale: 'Sale',
   Proforma: 'Proforma',
@@ -334,6 +336,42 @@ export const SupplierPaymentScalarFieldEnum = {
 } as const
 
 export type SupplierPaymentScalarFieldEnum = (typeof SupplierPaymentScalarFieldEnum)[keyof typeof SupplierPaymentScalarFieldEnum]
+
+
+export const PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  userId: 'userId',
+  supplierId: 'supplierId',
+  orderNumber: 'orderNumber',
+  status: 'status',
+  totalAmount: 'totalAmount',
+  paidAmount: 'paidAmount',
+  note: 'note',
+  orderedAt: 'orderedAt',
+  receivedAt: 'receivedAt',
+  supplierDebtId: 'supplierDebtId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PurchaseOrderScalarFieldEnum = (typeof PurchaseOrderScalarFieldEnum)[keyof typeof PurchaseOrderScalarFieldEnum]
+
+
+export const PurchaseOrderItemScalarFieldEnum = {
+  id: 'id',
+  purchaseOrderId: 'purchaseOrderId',
+  productId: 'productId',
+  productName: 'productName',
+  unitType: 'unitType',
+  unitsPerPack: 'unitsPerPack',
+  quantity: 'quantity',
+  receivedQuantity: 'receivedQuantity',
+  unitCost: 'unitCost',
+  totalCost: 'totalCost'
+} as const
+
+export type PurchaseOrderItemScalarFieldEnum = (typeof PurchaseOrderItemScalarFieldEnum)[keyof typeof PurchaseOrderItemScalarFieldEnum]
 
 
 export const StockMovementScalarFieldEnum = {

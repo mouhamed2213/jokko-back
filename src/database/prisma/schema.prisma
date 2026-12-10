@@ -79,6 +79,7 @@ model Shop {
   suppliers      Supplier[]
   sales          Sale[]
   proformas      Proforma[]
+  purchaseOrders PurchaseOrder[]
   stockMovements StockMovement[]
   cashRegisters  CashRegister[]
   subscriptions  Subscription[]
@@ -206,6 +207,7 @@ model User {
   stockMovements StockMovement[]
   sales          Sale[]
   proformas      Proforma[]
+  purchaseOrders PurchaseOrder[]
   userCounts     Int             @default(0)
   ownedShops     ShopOwner[]
 
@@ -260,8 +262,9 @@ model Product {
   shop           Shop            @relation(fields: [shopId], references: [id], onDelete: Cascade)
   category       Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   stockMovements StockMovement[]
-  saleItems      SaleItem[]
-  proformaItems  ProformaItem[]
+  saleItems          SaleItem[]
+  proformaItems      ProformaItem[]
+  purchaseOrderItems PurchaseOrderItem[]
 
   @@index([shopId, isActive])
   @@index([shopId, categoryId])
@@ -303,6 +306,7 @@ model Supplier {
   shop           Shop            @relation(fields: [shopId], references: [id], onDelete: Cascade)
   stockMovements StockMovement[]
   supplierDebts  SupplierDebt[]
+  purchaseOrders PurchaseOrder[]
 
   @@index([shopId])
   @@map("suppliers")
@@ -319,8 +323,9 @@ model SupplierDebt {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  supplier Supplier          @relation(fields: [supplierId], references: [id], onDelete: Cascade)
-  payments SupplierPayment[]
+  supplier      Supplier          @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  payments      SupplierPayment[]
+  purchaseOrder PurchaseOrder?
 
   @@index([supplierId, status])
   @@map("supplier_debts")
@@ -338,6 +343,62 @@ model SupplierPayment {
 
   @@index([debtId])
   @@map("supplier_payments")
+}
+
+enum PurchaseOrderStatus {
+  DRAFT
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+model PurchaseOrder {
+  id             Int                 @id @default(autoincrement())
+  shopId         Int
+  userId         Int?
+  supplierId     Int?
+  orderNumber    String
+  status         PurchaseOrderStatus @default(DRAFT)
+  totalAmount    Float               @default(0)
+  paidAmount     Float               @default(0)
+  note           String?
+  orderedAt      DateTime?
+  receivedAt     DateTime?
+  supplierDebtId Int?                @unique
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  shop         Shop                @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  user         User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  supplier     Supplier?           @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  supplierDebt SupplierDebt?       @relation(fields: [supplierDebtId], references: [id], onDelete: SetNull)
+  items        PurchaseOrderItem[]
+
+  @@unique([shopId, orderNumber])
+  @@index([shopId, status])
+  @@index([shopId, createdAt])
+  @@index([supplierId])
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id               Int           @id @default(autoincrement())
+  purchaseOrderId  Int
+  productId        Int
+  productName      String
+  unitType         PackagingUnit @default(PIECE)
+  unitsPerPack     Int           @default(1)
+  quantity         Int
+  receivedQuantity Int           @default(0)
+  unitCost         Float         @default(0)
+  totalCost        Float         @default(0)
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  product       Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([purchaseOrderId])
+  @@index([productId])
+  @@map("purchase_order_items")
 }
 
 model StockMovement {
@@ -615,6 +676,7 @@ enum FeatureCode {
   API_ACCESS
   OUT_OF_STOCK_ALERT
   PROFORMA_INVOICES
+  PURCHASE_ORDERS
 }
 
 enum PlanType {
