@@ -18,7 +18,7 @@ export const seedDb = async () => {
         maxCustomers: null,
         maxSalesPerMonth: 10,
         maxStores: null,
-        maxSuppliers: 2,
+        maxSuppliers: 5,
       },
       {
         code: "BASIC",
@@ -29,7 +29,7 @@ export const seedDb = async () => {
         maxCustomers: null,
         maxSalesPerMonth: null,
         maxStores: null,
-        maxSuppliers: 5,
+        maxSuppliers: null,
       },
       {
         code: "PRO",
