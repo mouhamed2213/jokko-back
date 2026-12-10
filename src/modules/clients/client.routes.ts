@@ -6,6 +6,7 @@ import {
   deleteClient,
   getClientById,
   getClients,
+  remindClient,
   updateClient,
 } from "./client.controller.js";
 
@@ -20,6 +21,13 @@ router.get(
   getClientById,
 );
 router.post("/", protect, authorizeRoles("ADMIN", "EMPLOYEE"), createClient);
+router.post(
+  "/:id/remind",
+  protect,
+  authorizeRoles("ADMIN", "EMPLOYEE"),
+  validateNumericParams("id"),
+  remindClient,
+);
 router.put(
   "/:id",
   protect,

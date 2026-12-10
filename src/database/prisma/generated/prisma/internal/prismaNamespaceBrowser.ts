@@ -280,6 +280,8 @@ export const ClientScalarFieldEnum = {
   phone: 'phone',
   email: 'email',
   address: 'address',
+  lastRemindedAt: 'lastRemindedAt',
+  reminderCount: 'reminderCount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

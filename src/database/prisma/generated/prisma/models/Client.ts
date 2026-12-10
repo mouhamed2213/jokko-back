@@ -29,11 +29,13 @@ export type AggregateClient = {
 export type ClientAvgAggregateOutputType = {
   id: number | null
   shopId: number | null
+  reminderCount: number | null
 }
 
 export type ClientSumAggregateOutputType = {
   id: number | null
   shopId: number | null
+  reminderCount: number | null
 }
 
 export type ClientMinAggregateOutputType = {
@@ -43,6 +45,8 @@ export type ClientMinAggregateOutputType = {
   phone: string | null
   email: string | null
   address: string | null
+  lastRemindedAt: Date | null
+  reminderCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,6 +58,8 @@ export type ClientMaxAggregateOutputType = {
   phone: string | null
   email: string | null
   address: string | null
+  lastRemindedAt: Date | null
+  reminderCount: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -65,6 +71,8 @@ export type ClientCountAggregateOutputType = {
   phone: number
   email: number
   address: number
+  lastRemindedAt: number
+  reminderCount: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,11 +82,13 @@ export type ClientCountAggregateOutputType = {
 export type ClientAvgAggregateInputType = {
   id?: true
   shopId?: true
+  reminderCount?: true
 }
 
 export type ClientSumAggregateInputType = {
   id?: true
   shopId?: true
+  reminderCount?: true
 }
 
 export type ClientMinAggregateInputType = {
@@ -88,6 +98,8 @@ export type ClientMinAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  lastRemindedAt?: true
+  reminderCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -99,6 +111,8 @@ export type ClientMaxAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  lastRemindedAt?: true
+  reminderCount?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +124,8 @@ export type ClientCountAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  lastRemindedAt?: true
+  reminderCount?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -208,6 +224,8 @@ export type ClientGroupByOutputType = {
   phone: string
   email: string | null
   address: string | null
+  lastRemindedAt: Date | null
+  reminderCount: number
   createdAt: Date
   updatedAt: Date
   _count: ClientCountAggregateOutputType | null
@@ -242,6 +260,8 @@ export type ClientWhereInput = {
   phone?: Prisma.StringFilter<"Client"> | string
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   address?: Prisma.StringNullableFilter<"Client"> | string | null
+  lastRemindedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  reminderCount?: Prisma.IntFilter<"Client"> | number
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
@@ -255,6 +275,8 @@ export type ClientOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastRemindedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   shop?: Prisma.ShopOrderByWithRelationInput
@@ -271,6 +293,8 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringFilter<"Client"> | string
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   address?: Prisma.StringNullableFilter<"Client"> | string | null
+  lastRemindedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  reminderCount?: Prisma.IntFilter<"Client"> | number
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   shop?: Prisma.XOR<Prisma.ShopScalarRelationFilter, Prisma.ShopWhereInput>
@@ -284,6 +308,8 @@ export type ClientOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastRemindedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ClientCountOrderByAggregateInput
@@ -303,6 +329,8 @@ export type ClientScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"Client"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  lastRemindedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Client"> | Date | string | null
+  reminderCount?: Prisma.IntWithAggregatesFilter<"Client"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
 }
@@ -312,6 +340,8 @@ export type ClientCreateInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   shop: Prisma.ShopCreateNestedOneWithoutClientsInput
@@ -325,6 +355,8 @@ export type ClientUncheckedCreateInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutClientInput
@@ -335,6 +367,8 @@ export type ClientUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shop?: Prisma.ShopUpdateOneRequiredWithoutClientsNestedInput
@@ -348,6 +382,8 @@ export type ClientUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sales?: Prisma.SaleUncheckedUpdateManyWithoutClientNestedInput
@@ -360,6 +396,8 @@ export type ClientCreateManyInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -369,6 +407,8 @@ export type ClientUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -380,6 +420,8 @@ export type ClientUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -401,6 +443,8 @@ export type ClientCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  lastRemindedAt?: Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -408,6 +452,7 @@ export type ClientCountOrderByAggregateInput = {
 export type ClientAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
 }
 
 export type ClientMaxOrderByAggregateInput = {
@@ -417,6 +462,8 @@ export type ClientMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  lastRemindedAt?: Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -428,6 +475,8 @@ export type ClientMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  lastRemindedAt?: Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -435,6 +484,7 @@ export type ClientMinOrderByAggregateInput = {
 export type ClientSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   shopId?: Prisma.SortOrder
+  reminderCount?: Prisma.SortOrder
 }
 
 export type ClientNullableScalarRelationFilter = {
@@ -505,6 +555,8 @@ export type ClientCreateWithoutShopInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   sales?: Prisma.SaleCreateNestedManyWithoutClientInput
@@ -516,6 +568,8 @@ export type ClientUncheckedCreateWithoutShopInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   sales?: Prisma.SaleUncheckedCreateNestedManyWithoutClientInput
@@ -557,6 +611,8 @@ export type ClientScalarWhereInput = {
   phone?: Prisma.StringFilter<"Client"> | string
   email?: Prisma.StringNullableFilter<"Client"> | string | null
   address?: Prisma.StringNullableFilter<"Client"> | string | null
+  lastRemindedAt?: Prisma.DateTimeNullableFilter<"Client"> | Date | string | null
+  reminderCount?: Prisma.IntFilter<"Client"> | number
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
 }
@@ -566,6 +622,8 @@ export type ClientCreateWithoutSalesInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   shop: Prisma.ShopCreateNestedOneWithoutClientsInput
@@ -578,6 +636,8 @@ export type ClientUncheckedCreateWithoutSalesInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -603,6 +663,8 @@ export type ClientUpdateWithoutSalesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shop?: Prisma.ShopUpdateOneRequiredWithoutClientsNestedInput
@@ -615,6 +677,8 @@ export type ClientUncheckedUpdateWithoutSalesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -625,6 +689,8 @@ export type ClientCreateManyShopInput = {
   phone: string
   email?: string | null
   address?: string | null
+  lastRemindedAt?: Date | string | null
+  reminderCount?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -634,6 +700,8 @@ export type ClientUpdateWithoutShopInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sales?: Prisma.SaleUpdateManyWithoutClientNestedInput
@@ -645,6 +713,8 @@ export type ClientUncheckedUpdateWithoutShopInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sales?: Prisma.SaleUncheckedUpdateManyWithoutClientNestedInput
@@ -656,6 +726,8 @@ export type ClientUncheckedUpdateManyWithoutShopInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -698,6 +770,8 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   phone?: boolean
   email?: boolean
   address?: boolean
+  lastRemindedAt?: boolean
+  reminderCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -712,6 +786,8 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   email?: boolean
   address?: boolean
+  lastRemindedAt?: boolean
+  reminderCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -724,6 +800,8 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   phone?: boolean
   email?: boolean
   address?: boolean
+  lastRemindedAt?: boolean
+  reminderCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
@@ -736,11 +814,13 @@ export type ClientSelectScalar = {
   phone?: boolean
   email?: boolean
   address?: boolean
+  lastRemindedAt?: boolean
+  reminderCount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "name" | "phone" | "email" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "name" | "phone" | "email" | "address" | "lastRemindedAt" | "reminderCount" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   sales?: boolean | Prisma.Client$salesArgs<ExtArgs>
@@ -766,6 +846,8 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     phone: string
     email: string | null
     address: string | null
+    lastRemindedAt: Date | null
+    reminderCount: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["client"]>
@@ -1199,6 +1281,8 @@ export interface ClientFieldRefs {
   readonly phone: Prisma.FieldRef<"Client", 'String'>
   readonly email: Prisma.FieldRef<"Client", 'String'>
   readonly address: Prisma.FieldRef<"Client", 'String'>
+  readonly lastRemindedAt: Prisma.FieldRef<"Client", 'DateTime'>
+  readonly reminderCount: Prisma.FieldRef<"Client", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Client", 'DateTime'>
 }

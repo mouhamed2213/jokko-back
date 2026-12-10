@@ -59,17 +59,33 @@ export const ClientService = {
     ]);
 
     const clientIds = clients.map((client) => client.id);
-    const salesTotals = clientIds.length
-      ? await prisma.sale.groupBy({
-          by: ["clientId"],
-          where: {
-            shopId,
-            clientId: { in: clientIds },
-            status: { not: "CANCELLED" },
-          },
-          _sum: { totalAmount: true, paidAmount: true, remaining: true },
-        })
-      : [];
+    const [salesTotals, unpaidCounts] = clientIds.length
+      ? await Promise.all([
+          prisma.sale.groupBy({
+            by: ["clientId"],
+            where: {
+              shopId,
+              clientId: { in: clientIds },
+              status: { not: "CANCELLED" },
+            },
+            _sum: { totalAmount: true, paidAmount: true, remaining: true },
+          }),
+          prisma.sale.groupBy({
+            by: ["clientId"],
+            where: {
+              shopId,
+              clientId: { in: clientIds },
+              status: { not: "CANCELLED" },
+              remaining: { gt: 0 },
+            },
+            _count: { _all: true },
+          }),
+        ])
+      : [[], []];
+
+    const unpaidCountByClient = new Map(
+      unpaidCounts.map((row) => [row.clientId, row._count._all]),
+    );
 
     const totalsByClient = new Map(
       salesTotals.map((salesTotal) => [
@@ -89,6 +105,7 @@ export const ClientService = {
         totalPaid: 0,
         totalRemaining: 0,
       }),
+      unpaidInvoicesCount: unpaidCountByClient.get(client.id) || 0,
     }));
 
     return {
@@ -247,5 +264,74 @@ export const ClientService = {
     }
 
     await prisma.client.delete({ where: { id } });
+  },
+
+  remind: async (shopId: number, id: number) => {
+    const [client, shop, unpaidSales] = await Promise.all([
+      prisma.client.findFirst({ where: { id, shopId } }),
+      prisma.shop.findUnique({
+        where: { id: shopId },
+        select: { name: true, phone: true },
+      }),
+      prisma.sale.findMany({
+        where: {
+          shopId,
+          clientId: id,
+          status: { not: "CANCELLED" },
+          remaining: { gt: 0 },
+        },
+        select: {
+          id: true,
+          invoiceNumber: true,
+          remaining: true,
+          createdAt: true,
+        },
+        orderBy: { createdAt: "asc" },
+      }),
+    ]);
+
+    if (!client) {
+      throw new NotFoundError("Client introuvable");
+    }
+
+    const totalRemaining = unpaidSales.reduce(
+      (sum, sale) => sum + (sale.remaining || 0),
+      0,
+    );
+
+    if (totalRemaining <= 0 || unpaidSales.length === 0) {
+      throw new BadRequestError("Ce client n'a aucune créance en cours");
+    }
+
+    const updatedClient = await prisma.client.update({
+      where: { id: client.id },
+      data: {
+        lastRemindedAt: new Date(),
+        reminderCount: { increment: 1 },
+      },
+      select: {
+        id: true,
+        name: true,
+        phone: true,
+        lastRemindedAt: true,
+        reminderCount: true,
+      },
+    });
+
+    const invoiceNumbers = unpaidSales.map(
+      (sale) =>
+        sale.invoiceNumber || `FAC-${String(sale.id).padStart(5, "0")}`,
+    );
+
+    return {
+      client: updatedClient,
+      totalRemaining,
+      unpaidInvoicesCount: unpaidSales.length,
+      invoiceNumbers,
+      shop: {
+        name: shop?.name || "Jokko Business",
+        phone: shop?.phone || null,
+      },
+    };
   },
 };

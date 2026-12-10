@@ -97,3 +97,19 @@ export const deleteClient = async (
     return next(error);
   }
 };
+
+export const remindClient = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const result = await ClientService.remind(
+      req.user!.shopId,
+      Number(req.params.id),
+    );
+    return res.status(200).json(result);
+  } catch (error) {
+    return next(error);
+  }
+};
