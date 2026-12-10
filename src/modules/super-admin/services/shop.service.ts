@@ -1,5 +1,6 @@
 import { prisma } from "../../../config/prisma.js";
 import { Prisma } from "../../../database/prisma/generated/prisma/client.js";
+import { parseBusinessType } from "../../../helpers/business-type.js";
 import { NotFoundError } from "../../../utils/errors.js";
 import { LATEST_SUBSCRIPTION_ORDER } from "../../../helpers/subscription-order.js";
 import { SubscriptionLifecycleService } from "../../subscriptions/subscription-lifecycle.service.js";
@@ -8,8 +9,9 @@ type ShopListFilters = {
   page?: number;
   limit?: number;
   q?: string;
-  status?: string;   // Shop.status (e.g. ACTIVE / SUSPENDED)
-  plan?: string;      // Plan.code (e.g. FREE / BASIC / PRO / PREMIUM)
+  status?: string;       // Shop.status (e.g. ACTIVE / SUSPENDED)
+  plan?: string;         // Plan.code (e.g. FREE / BASIC / PRO / PREMIUM)
+  businessType?: string; // Shop.businessType (e.g. HARDWARE / SUPERMARKET)
 };
 
 export const SuperAdminShopService = {
@@ -42,6 +44,9 @@ export const SuperAdminShopService = {
 
     const where: Prisma.ShopWhereInput = {
       ...(filters.status ? { status: filters.status } : {}),
+      ...(filters.businessType
+        ? { businessType: parseBusinessType(filters.businessType) }
+        : {}),
       ...(filters.q
         ? {
             OR: [
@@ -98,6 +103,7 @@ export const SuperAdminShopService = {
         ownerName: shop.ownerName,
         email: shop.email,
         phone: shop.phone,
+        businessType: shop.businessType,
         status: shop.status,
         deletionRequestedAt: shop.deletionRequestedAt,
         deletionScheduledAt: shop.deletionScheduledAt,
@@ -221,6 +227,7 @@ export const SuperAdminShopService = {
     email: shop.email,
     phone: shop.phone,
     address: shop.address,
+    businessType: shop.businessType,
     logoUrl: shop.logoUrl,
     status: shop.status,
     deletionRequestedAt: shop.deletionRequestedAt,

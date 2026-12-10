@@ -14,6 +14,7 @@ export const SuperAdminDashboardService = {
     const [
       totalShops,
       shopsByStatusGroup,
+      shopsByBusinessTypeGroup,
       recentShops,
       recentSubscriptions,
       subsGroup,
@@ -24,6 +25,10 @@ export const SuperAdminDashboardService = {
         by: ["status"],
         _count: { _all: true },
       }),
+      prisma.shop.groupBy({
+        by: ["businessType"],
+        _count: { _all: true },
+      }),
       prisma.shop.findMany({
         orderBy: { createdAt: "desc" },
         take: 10,
@@ -31,6 +36,7 @@ export const SuperAdminDashboardService = {
           id: true,
           name: true,
           email: true,
+          businessType: true,
           createdAt: true,
           status: true,
         },
@@ -60,6 +66,11 @@ export const SuperAdminDashboardService = {
       shopsByStatus[g.status] = g._count._all;
     });
 
+    const shopsByBusinessType: Record<string, number> = {};
+    shopsByBusinessTypeGroup.forEach((g: any) => {
+      shopsByBusinessType[g.businessType] = g._count._all;
+    });
+
     const planIds = Array.from(new Set(subsGroup.map((s: any) => s.planId)));
     const plans =
       planIds.length > 0
@@ -87,6 +98,7 @@ export const SuperAdminDashboardService = {
     return {
       totalShops,
       shopsByStatus,
+      shopsByBusinessType,
       subscriptionsByStatus,
       subscriptionsByPlan,
       mrr,

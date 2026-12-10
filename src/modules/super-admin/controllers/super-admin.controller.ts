@@ -39,7 +39,7 @@ export const SuperAdminShopController = {
   // list shop
   listShops: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { page, limit, q, status, plan } = req.query;
+      const { page, limit, q, status, plan, businessType } = req.query;
 
       const result = await SuperAdminShopService.listShops({
         page: page ? Number(page) : undefined,
@@ -47,6 +47,7 @@ export const SuperAdminShopController = {
         q: q ? String(q) : undefined,
         status: status ? String(status) : undefined,
         plan: plan ? String(plan) : undefined,
+        businessType: businessType ? String(businessType) : undefined,
       });
 
       return res.status(200).json(result);

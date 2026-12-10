@@ -2502,6 +2502,7 @@ export const ShopScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   address: 'address',
+  businessType: 'businessType',
   ninea: 'ninea',
   rccm: 'rccm',
   logoUrl: 'logoUrl',
@@ -3010,6 +3011,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'ShopBusinessType'
+ */
+export type EnumShopBusinessTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShopBusinessType'>
+    
+
+
+/**
+ * Reference to a field of type 'ShopBusinessType[]'
+ */
+export type ListEnumShopBusinessTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ShopBusinessType[]'>
     
 
 

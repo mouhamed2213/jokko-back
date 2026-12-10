@@ -19,8 +19,13 @@ import { prisma } from "../../config/prisma.js";
 import {
   CurrentShopType,
   PlanType,
+  ShopBusinessType,
   SubscriptionStatus,
 } from "../../database/prisma/generated/prisma/enums.js";
+import {
+  getBusinessTypeMeta,
+  parseBusinessType,
+} from "../../helpers/business-type.js";
 import {
   BadRequestError,
   ConflictError,
@@ -48,8 +53,10 @@ export const ShopService = {
     address: string | null,
     hashedPassword: string,
     planType: PlanType,
+    businessType: ShopBusinessType = ShopBusinessType.GENERAL_STORE,
   ) => {
     try {
+      const sectorMeta = getBusinessTypeMeta(businessType);
       let endDate: Date | null;
       let subscriptionStatus: SubscriptionStatus;
 
@@ -71,9 +78,21 @@ export const ShopService = {
             email,
             phone: phone,
             address: address || null,
+            businessType,
+            invoiceTemplate: sectorMeta.defaultInvoiceTemplate,
             currentShop: "PRIMARY",
           },
         });
+
+        // Pré-créer les catégories produits adaptées au secteur d'activité
+        if (sectorMeta.defaultCategories.length > 0) {
+          await tx.category.createMany({
+            data: sectorMeta.defaultCategories.map((categoryName) => ({
+              shopId: newShop.id,
+              name: categoryName,
+            })),
+          });
+        }
 
         
         // Find existing plan
@@ -201,6 +220,11 @@ export const ShopService = {
       throw new ForbiddenError(`Limite de boutiques atteinte (${maxStores})`);
     }
 
+    const secondaryBusinessType = parseBusinessType(
+      (shopData as { businessType?: string }).businessType,
+    );
+    const secondarySectorMeta = getBusinessTypeMeta(secondaryBusinessType);
+
     return prisma.$transaction(async (tx) => {
       const shop = await tx.shop.create({
         data: {
@@ -208,11 +232,22 @@ export const ShopService = {
           ownerName: shopData.ownerName.trim(),
           email: shopEmail,
           address: shopData.address?.trim() || null,
+          businessType: secondaryBusinessType,
+          invoiceTemplate: secondarySectorMeta.defaultInvoiceTemplate,
           primaryShopId: owner.shopId,
           currentShop: CurrentShopType.SECONDARY,
           phone: shopData.phone.trim(),
         },
       });
+
+      if (secondarySectorMeta.defaultCategories.length > 0) {
+        await tx.category.createMany({
+          data: secondarySectorMeta.defaultCategories.map((categoryName) => ({
+            shopId: shop.id,
+            name: categoryName,
+          })),
+        });
+      }
 
       // Le responsable est facultatif : la boutique reste administrable par son propriétaire.
       if (shopData.manager) {
@@ -405,6 +440,7 @@ export const ShopService = {
     adminPassword?: string;
     currentShop?: string;
     planType?: PlanType;
+    businessType?: string;
     acceptedTerms?: boolean;
   }) => {
     const {
@@ -416,6 +452,7 @@ export const ShopService = {
       adminPassword,
       currentShop,
       planType,
+      businessType,
       acceptedTerms,
     } = payload;
 
@@ -424,6 +461,7 @@ export const ShopService = {
     }
 
     assertTermsAccepted(acceptedTerms);
+    const parsedBusinessType = parseBusinessType(businessType);
 
     const existingShop = await ShopService.find(email);
     if (existingShop && currentShop === "PRIMARY") {
@@ -439,6 +477,7 @@ export const ShopService = {
       address || "",
       hashedPassword,
       planType,
+      parsedBusinessType,
     );
 
     const ownerAccount = await prisma.user.findUnique({
@@ -612,10 +651,15 @@ export const ShopService = {
       address?: string;
       ninea?: string;
       rccm?: string;
+      businessType?: string;
       cashCloseEmailEnabled?: boolean;
     },
   ) => {
     const validated = validateShopSettings(payload);
+    const nextBusinessType =
+      payload.businessType !== undefined
+        ? parseBusinessType(payload.businessType)
+        : undefined;
 
     await prisma.$transaction(async (tx) => {
       const updated = await tx.shop.update({
@@ -627,6 +671,9 @@ export const ShopService = {
           address: validated.address,
           ...(validated.ninea !== undefined ? { ninea: validated.ninea } : {}),
           ...(validated.rccm !== undefined ? { rccm: validated.rccm } : {}),
+          ...(nextBusinessType !== undefined
+            ? { businessType: nextBusinessType }
+            : {}),
           ...(typeof payload.cashCloseEmailEnabled === "boolean"
             ? { cashCloseEmailEnabled: payload.cashCloseEmailEnabled }
             : {}),

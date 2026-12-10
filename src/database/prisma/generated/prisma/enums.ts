@@ -9,6 +9,22 @@
 * 🟢 You can import this file directly.
 */
 
+export const ShopBusinessType = {
+  GENERAL_STORE: 'GENERAL_STORE',
+  SUPERMARKET: 'SUPERMARKET',
+  HARDWARE: 'HARDWARE',
+  PHARMACY: 'PHARMACY',
+  COSMETICS: 'COSMETICS',
+  FASHION: 'FASHION',
+  ELECTRONICS: 'ELECTRONICS',
+  RESTAURANT: 'RESTAURANT',
+  WHOLESALE: 'WHOLESALE',
+  OTHER: 'OTHER'
+} as const
+
+export type ShopBusinessType = (typeof ShopBusinessType)[keyof typeof ShopBusinessType]
+
+
 export const CurrentShopType = {
   PRIMARY: 'PRIMARY',
   SECONDARY: 'SECONDARY'

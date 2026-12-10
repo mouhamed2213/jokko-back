@@ -157,6 +157,13 @@ export type StringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
+export type EnumShopBusinessTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShopBusinessType | Prisma.EnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel> | $Enums.ShopBusinessType
+}
+
 export type IntNullableFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
@@ -191,6 +198,16 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type EnumShopBusinessTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShopBusinessType | Prisma.EnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShopBusinessTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShopBusinessType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel>
 }
 
 export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -685,6 +702,13 @@ export type NestedStringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
+export type NestedEnumShopBusinessTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShopBusinessType | Prisma.EnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel> | $Enums.ShopBusinessType
+}
+
 export type NestedEnumCurrentShopTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.CurrentShopType | Prisma.EnumCurrentShopTypeFieldRefInput<$PrismaModel>
   in?: $Enums.CurrentShopType[] | Prisma.ListEnumCurrentShopTypeFieldRefInput<$PrismaModel>
@@ -707,6 +731,16 @@ export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumShopBusinessTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ShopBusinessType | Prisma.EnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ShopBusinessType[] | Prisma.ListEnumShopBusinessTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumShopBusinessTypeWithAggregatesFilter<$PrismaModel> | $Enums.ShopBusinessType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumShopBusinessTypeFilter<$PrismaModel>
 }
 
 export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {

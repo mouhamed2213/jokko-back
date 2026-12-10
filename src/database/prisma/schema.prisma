@@ -26,6 +26,19 @@ model SuperAdmin {
   @@map("super_admins")
 }
 
+enum ShopBusinessType {
+  GENERAL_STORE
+  SUPERMARKET
+  HARDWARE
+  PHARMACY
+  COSMETICS
+  FASHION
+  ELECTRONICS
+  RESTAURANT
+  WHOLESALE
+  OTHER
+}
+
 // ── Shop ─────────────────────────────────────────────────────
 model Shop {
   id             Int             @id @default(autoincrement())
@@ -34,6 +47,7 @@ model Shop {
   email          String          @unique
   phone          String
   address        String?
+  businessType   ShopBusinessType @default(GENERAL_STORE)
   ninea          String?
   rccm           String?
   logoUrl        String?
@@ -70,6 +84,7 @@ model Shop {
   usageCounter   UsageCounter[]
   owners         ShopOwner[]
 
+  @@index([businessType])
   @@map("shops")
 }
 
