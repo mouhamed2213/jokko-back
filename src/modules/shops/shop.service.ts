@@ -44,6 +44,24 @@ import { UploadService } from "../uploads/upload.service.js";
 import { AccountAuthService } from "../email/account-auth.service.js";
 import { SubscriptionLifecycleService } from "../subscriptions/subscription-lifecycle.service.js";
 
+const VALID_COUNTRY_CODES = new Set([
+  "SN",
+  "CI",
+  "ML",
+  "BF",
+  "BJ",
+  "TG",
+  "NE",
+  "GW",
+  "OTHER",
+]);
+
+function normalizeCountryCode(value?: string | null): string {
+  if (!value) return "SN";
+  const upper = value.trim().toUpperCase();
+  return VALID_COUNTRY_CODES.has(upper) ? upper : "SN";
+}
+
 export const ShopService = {
   createShop: async (
     shopName: string,
@@ -54,9 +72,11 @@ export const ShopService = {
     hashedPassword: string,
     planType: PlanType,
     businessType: ShopBusinessType = ShopBusinessType.GENERAL_STORE,
+    countryCode: string = "SN",
   ) => {
     try {
       const sectorMeta = getBusinessTypeMeta(businessType);
+      const safeCountryCode = normalizeCountryCode(countryCode);
       let endDate: Date | null;
       let subscriptionStatus: SubscriptionStatus;
 
@@ -78,6 +98,7 @@ export const ShopService = {
             email,
             phone: phone,
             address: address || null,
+            countryCode: safeCountryCode,
             businessType,
             invoiceTemplate: sectorMeta.defaultInvoiceTemplate,
             currentShop: "PRIMARY",
@@ -223,6 +244,9 @@ export const ShopService = {
     const secondaryBusinessType = parseBusinessType(
       (shopData as { businessType?: string }).businessType,
     );
+    const secondaryCountryCode = normalizeCountryCode(
+      (shopData as { countryCode?: string }).countryCode,
+    );
     const secondarySectorMeta = getBusinessTypeMeta(secondaryBusinessType);
 
     return prisma.$transaction(async (tx) => {
@@ -232,6 +256,7 @@ export const ShopService = {
           ownerName: shopData.ownerName.trim(),
           email: shopEmail,
           address: shopData.address?.trim() || null,
+          countryCode: secondaryCountryCode,
           businessType: secondaryBusinessType,
           invoiceTemplate: secondarySectorMeta.defaultInvoiceTemplate,
           primaryShopId: owner.shopId,
@@ -441,6 +466,7 @@ export const ShopService = {
     currentShop?: string;
     planType?: PlanType;
     businessType?: string;
+    countryCode?: string;
     acceptedTerms?: boolean;
   }) => {
     const {
@@ -453,6 +479,7 @@ export const ShopService = {
       currentShop,
       planType,
       businessType,
+      countryCode,
       acceptedTerms,
     } = payload;
 
@@ -462,6 +489,7 @@ export const ShopService = {
 
     assertTermsAccepted(acceptedTerms);
     const parsedBusinessType = parseBusinessType(businessType);
+    const parsedCountryCode = normalizeCountryCode(countryCode);
 
     const existingShop = await ShopService.find(email);
     if (existingShop && currentShop === "PRIMARY") {
@@ -478,6 +506,7 @@ export const ShopService = {
       hashedPassword,
       planType,
       parsedBusinessType,
+      parsedCountryCode,
     );
 
     const ownerAccount = await prisma.user.findUnique({
@@ -652,6 +681,7 @@ export const ShopService = {
       ninea?: string;
       rccm?: string;
       businessType?: string;
+      countryCode?: string;
       cashCloseEmailEnabled?: boolean;
     },
   ) => {
@@ -659,6 +689,10 @@ export const ShopService = {
     const nextBusinessType =
       payload.businessType !== undefined
         ? parseBusinessType(payload.businessType)
+        : undefined;
+    const nextCountryCode =
+      payload.countryCode !== undefined
+        ? normalizeCountryCode(payload.countryCode)
         : undefined;
 
     await prisma.$transaction(async (tx) => {
@@ -673,6 +707,9 @@ export const ShopService = {
           ...(validated.rccm !== undefined ? { rccm: validated.rccm } : {}),
           ...(nextBusinessType !== undefined
             ? { businessType: nextBusinessType }
+            : {}),
+          ...(nextCountryCode !== undefined
+            ? { countryCode: nextCountryCode }
             : {}),
           ...(typeof payload.cashCloseEmailEnabled === "boolean"
             ? { cashCloseEmailEnabled: payload.cashCloseEmailEnabled }

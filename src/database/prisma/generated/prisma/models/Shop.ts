@@ -43,6 +43,7 @@ export type ShopMinAggregateOutputType = {
   email: string | null
   phone: string | null
   address: string | null
+  countryCode: string | null
   businessType: $Enums.ShopBusinessType | null
   ninea: string | null
   rccm: string | null
@@ -74,6 +75,7 @@ export type ShopMaxAggregateOutputType = {
   email: string | null
   phone: string | null
   address: string | null
+  countryCode: string | null
   businessType: $Enums.ShopBusinessType | null
   ninea: string | null
   rccm: string | null
@@ -105,6 +107,7 @@ export type ShopCountAggregateOutputType = {
   email: number
   phone: number
   address: number
+  countryCode: number
   businessType: number
   ninea: number
   rccm: number
@@ -148,6 +151,7 @@ export type ShopMinAggregateInputType = {
   email?: true
   phone?: true
   address?: true
+  countryCode?: true
   businessType?: true
   ninea?: true
   rccm?: true
@@ -179,6 +183,7 @@ export type ShopMaxAggregateInputType = {
   email?: true
   phone?: true
   address?: true
+  countryCode?: true
   businessType?: true
   ninea?: true
   rccm?: true
@@ -210,6 +215,7 @@ export type ShopCountAggregateInputType = {
   email?: true
   phone?: true
   address?: true
+  countryCode?: true
   businessType?: true
   ninea?: true
   rccm?: true
@@ -328,6 +334,7 @@ export type ShopGroupByOutputType = {
   email: string
   phone: string
   address: string | null
+  countryCode: string
   businessType: $Enums.ShopBusinessType
   ninea: string | null
   rccm: string | null
@@ -382,6 +389,7 @@ export type ShopWhereInput = {
   email?: Prisma.StringFilter<"Shop"> | string
   phone?: Prisma.StringFilter<"Shop"> | string
   address?: Prisma.StringNullableFilter<"Shop"> | string | null
+  countryCode?: Prisma.StringFilter<"Shop"> | string
   businessType?: Prisma.EnumShopBusinessTypeFilter<"Shop"> | $Enums.ShopBusinessType
   ninea?: Prisma.StringNullableFilter<"Shop"> | string | null
   rccm?: Prisma.StringNullableFilter<"Shop"> | string | null
@@ -427,6 +435,7 @@ export type ShopOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   businessType?: Prisma.SortOrder
   ninea?: Prisma.SortOrderInput | Prisma.SortOrder
   rccm?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -475,6 +484,7 @@ export type ShopWhereUniqueInput = Prisma.AtLeast<{
   ownerName?: Prisma.StringFilter<"Shop"> | string
   phone?: Prisma.StringFilter<"Shop"> | string
   address?: Prisma.StringNullableFilter<"Shop"> | string | null
+  countryCode?: Prisma.StringFilter<"Shop"> | string
   businessType?: Prisma.EnumShopBusinessTypeFilter<"Shop"> | $Enums.ShopBusinessType
   ninea?: Prisma.StringNullableFilter<"Shop"> | string | null
   rccm?: Prisma.StringNullableFilter<"Shop"> | string | null
@@ -520,6 +530,7 @@ export type ShopOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   businessType?: Prisma.SortOrder
   ninea?: Prisma.SortOrderInput | Prisma.SortOrder
   rccm?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -559,6 +570,7 @@ export type ShopScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   phone?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   address?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
+  countryCode?: Prisma.StringWithAggregatesFilter<"Shop"> | string
   businessType?: Prisma.EnumShopBusinessTypeWithAggregatesFilter<"Shop"> | $Enums.ShopBusinessType
   ninea?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
   rccm?: Prisma.StringNullableWithAggregatesFilter<"Shop"> | string | null
@@ -589,6 +601,7 @@ export type ShopCreateInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -633,6 +646,7 @@ export type ShopUncheckedCreateInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -676,6 +690,7 @@ export type ShopUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -720,6 +735,7 @@ export type ShopUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -764,6 +780,7 @@ export type ShopCreateManyInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -794,6 +811,7 @@ export type ShopUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -824,6 +842,7 @@ export type ShopUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -870,6 +889,7 @@ export type ShopCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   businessType?: Prisma.SortOrder
   ninea?: Prisma.SortOrder
   rccm?: Prisma.SortOrder
@@ -906,6 +926,7 @@ export type ShopMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   businessType?: Prisma.SortOrder
   ninea?: Prisma.SortOrder
   rccm?: Prisma.SortOrder
@@ -937,6 +958,7 @@ export type ShopMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   businessType?: Prisma.SortOrder
   ninea?: Prisma.SortOrder
   rccm?: Prisma.SortOrder
@@ -1223,6 +1245,7 @@ export type ShopCreateWithoutSecondaryShopsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1266,6 +1289,7 @@ export type ShopUncheckedCreateWithoutSecondaryShopsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1313,6 +1337,7 @@ export type ShopCreateWithoutPrimaryShopInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1356,6 +1381,7 @@ export type ShopUncheckedCreateWithoutPrimaryShopInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1419,6 +1445,7 @@ export type ShopUpdateWithoutSecondaryShopsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1462,6 +1489,7 @@ export type ShopUncheckedUpdateWithoutSecondaryShopsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1524,6 +1552,7 @@ export type ShopScalarWhereInput = {
   email?: Prisma.StringFilter<"Shop"> | string
   phone?: Prisma.StringFilter<"Shop"> | string
   address?: Prisma.StringNullableFilter<"Shop"> | string | null
+  countryCode?: Prisma.StringFilter<"Shop"> | string
   businessType?: Prisma.EnumShopBusinessTypeFilter<"Shop"> | $Enums.ShopBusinessType
   ninea?: Prisma.StringNullableFilter<"Shop"> | string | null
   rccm?: Prisma.StringNullableFilter<"Shop"> | string | null
@@ -1554,6 +1583,7 @@ export type ShopCreateWithoutOwnersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1597,6 +1627,7 @@ export type ShopUncheckedCreateWithoutOwnersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1655,6 +1686,7 @@ export type ShopUpdateWithoutOwnersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1698,6 +1730,7 @@ export type ShopUncheckedUpdateWithoutOwnersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1740,6 +1773,7 @@ export type ShopCreateWithoutSubscriptionsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1783,6 +1817,7 @@ export type ShopUncheckedCreateWithoutSubscriptionsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1841,6 +1876,7 @@ export type ShopUpdateWithoutSubscriptionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1884,6 +1920,7 @@ export type ShopUncheckedUpdateWithoutSubscriptionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1926,6 +1963,7 @@ export type ShopCreateWithoutUsageCounterInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -1969,6 +2007,7 @@ export type ShopUncheckedCreateWithoutUsageCounterInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2027,6 +2066,7 @@ export type ShopUpdateWithoutUsageCounterInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2070,6 +2110,7 @@ export type ShopUncheckedUpdateWithoutUsageCounterInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2112,6 +2153,7 @@ export type ShopCreateWithoutUsersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2155,6 +2197,7 @@ export type ShopUncheckedCreateWithoutUsersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2213,6 +2256,7 @@ export type ShopUpdateWithoutUsersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2256,6 +2300,7 @@ export type ShopUncheckedUpdateWithoutUsersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2298,6 +2343,7 @@ export type ShopCreateWithoutCategoriesInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2341,6 +2387,7 @@ export type ShopUncheckedCreateWithoutCategoriesInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2399,6 +2446,7 @@ export type ShopUpdateWithoutCategoriesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2442,6 +2490,7 @@ export type ShopUncheckedUpdateWithoutCategoriesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2484,6 +2533,7 @@ export type ShopCreateWithoutProductsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2527,6 +2577,7 @@ export type ShopUncheckedCreateWithoutProductsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2585,6 +2636,7 @@ export type ShopUpdateWithoutProductsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2628,6 +2680,7 @@ export type ShopUncheckedUpdateWithoutProductsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2670,6 +2723,7 @@ export type ShopCreateWithoutClientsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2713,6 +2767,7 @@ export type ShopUncheckedCreateWithoutClientsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2771,6 +2826,7 @@ export type ShopUpdateWithoutClientsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2814,6 +2870,7 @@ export type ShopUncheckedUpdateWithoutClientsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2856,6 +2913,7 @@ export type ShopCreateWithoutSuppliersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2899,6 +2957,7 @@ export type ShopUncheckedCreateWithoutSuppliersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -2957,6 +3016,7 @@ export type ShopUpdateWithoutSuppliersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3000,6 +3060,7 @@ export type ShopUncheckedUpdateWithoutSuppliersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3042,6 +3103,7 @@ export type ShopCreateWithoutStockMovementsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3085,6 +3147,7 @@ export type ShopUncheckedCreateWithoutStockMovementsInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3143,6 +3206,7 @@ export type ShopUpdateWithoutStockMovementsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3186,6 +3250,7 @@ export type ShopUncheckedUpdateWithoutStockMovementsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3228,6 +3293,7 @@ export type ShopCreateWithoutSalesInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3271,6 +3337,7 @@ export type ShopUncheckedCreateWithoutSalesInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3329,6 +3396,7 @@ export type ShopUpdateWithoutSalesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3372,6 +3440,7 @@ export type ShopUncheckedUpdateWithoutSalesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3414,6 +3483,7 @@ export type ShopCreateWithoutProformasInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3457,6 +3527,7 @@ export type ShopUncheckedCreateWithoutProformasInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3515,6 +3586,7 @@ export type ShopUpdateWithoutProformasInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3558,6 +3630,7 @@ export type ShopUncheckedUpdateWithoutProformasInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3600,6 +3673,7 @@ export type ShopCreateWithoutCashRegistersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3643,6 +3717,7 @@ export type ShopUncheckedCreateWithoutCashRegistersInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3701,6 +3776,7 @@ export type ShopUpdateWithoutCashRegistersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3744,6 +3820,7 @@ export type ShopUncheckedUpdateWithoutCashRegistersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3787,6 +3864,7 @@ export type ShopCreateManyPrimaryShopInput = {
   email: string
   phone: string
   address?: string | null
+  countryCode?: string
   businessType?: $Enums.ShopBusinessType
   ninea?: string | null
   rccm?: string | null
@@ -3816,6 +3894,7 @@ export type ShopUpdateWithoutPrimaryShopInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3859,6 +3938,7 @@ export type ShopUncheckedUpdateWithoutPrimaryShopInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3902,6 +3982,7 @@ export type ShopUncheckedUpdateManyWithoutPrimaryShopInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  countryCode?: Prisma.StringFieldUpdateOperationsInput | string
   businessType?: Prisma.EnumShopBusinessTypeFieldUpdateOperationsInput | $Enums.ShopBusinessType
   ninea?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   rccm?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -4071,6 +4152,7 @@ export type ShopSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   email?: boolean
   phone?: boolean
   address?: boolean
+  countryCode?: boolean
   businessType?: boolean
   ninea?: boolean
   rccm?: boolean
@@ -4117,6 +4199,7 @@ export type ShopSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   phone?: boolean
   address?: boolean
+  countryCode?: boolean
   businessType?: boolean
   ninea?: boolean
   rccm?: boolean
@@ -4149,6 +4232,7 @@ export type ShopSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   email?: boolean
   phone?: boolean
   address?: boolean
+  countryCode?: boolean
   businessType?: boolean
   ninea?: boolean
   rccm?: boolean
@@ -4181,6 +4265,7 @@ export type ShopSelectScalar = {
   email?: boolean
   phone?: boolean
   address?: boolean
+  countryCode?: boolean
   businessType?: boolean
   ninea?: boolean
   rccm?: boolean
@@ -4205,7 +4290,7 @@ export type ShopSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "businessType" | "ninea" | "rccm" | "logoUrl" | "invoiceTemplate" | "invoicePrimaryColor" | "invoiceFooterText" | "invoiceShowLogo" | "invoiceShowNineaRccm" | "invoiceShowCashier" | "invoiceShowNotes" | "invoiceShowSignatureBox" | "invoiceStampUrl" | "cashCloseEmailEnabled" | "primaryShopId" | "status" | "deletionRequestedAt" | "deletionScheduledAt" | "deletionReason" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
+export type ShopOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "ownerName" | "email" | "phone" | "address" | "countryCode" | "businessType" | "ninea" | "rccm" | "logoUrl" | "invoiceTemplate" | "invoicePrimaryColor" | "invoiceFooterText" | "invoiceShowLogo" | "invoiceShowNineaRccm" | "invoiceShowCashier" | "invoiceShowNotes" | "invoiceShowSignatureBox" | "invoiceStampUrl" | "cashCloseEmailEnabled" | "primaryShopId" | "status" | "deletionRequestedAt" | "deletionScheduledAt" | "deletionReason" | "currentShop" | "createdAt" | "updatedAt", ExtArgs["result"]["shop"]>
 export type ShopInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   primaryShop?: boolean | Prisma.Shop$primaryShopArgs<ExtArgs>
   secondaryShops?: boolean | Prisma.Shop$secondaryShopsArgs<ExtArgs>
@@ -4255,6 +4340,7 @@ export type $ShopPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     phone: string
     address: string | null
+    countryCode: string
     businessType: $Enums.ShopBusinessType
     ninea: string | null
     rccm: string | null
@@ -4720,6 +4806,7 @@ export interface ShopFieldRefs {
   readonly email: Prisma.FieldRef<"Shop", 'String'>
   readonly phone: Prisma.FieldRef<"Shop", 'String'>
   readonly address: Prisma.FieldRef<"Shop", 'String'>
+  readonly countryCode: Prisma.FieldRef<"Shop", 'String'>
   readonly businessType: Prisma.FieldRef<"Shop", 'ShopBusinessType'>
   readonly ninea: Prisma.FieldRef<"Shop", 'String'>
   readonly rccm: Prisma.FieldRef<"Shop", 'String'>

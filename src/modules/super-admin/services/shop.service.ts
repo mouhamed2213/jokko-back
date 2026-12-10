@@ -12,6 +12,7 @@ type ShopListFilters = {
   status?: string;       // Shop.status (e.g. ACTIVE / SUSPENDED)
   plan?: string;         // Plan.code (e.g. FREE / BASIC / PRO / PREMIUM)
   businessType?: string; // Shop.businessType (e.g. HARDWARE / SUPERMARKET)
+  countryCode?: string;  // Shop.countryCode (e.g. SN / CI / ML)
 };
 
 export const SuperAdminShopService = {
@@ -46,6 +47,9 @@ export const SuperAdminShopService = {
       ...(filters.status ? { status: filters.status } : {}),
       ...(filters.businessType
         ? { businessType: parseBusinessType(filters.businessType) }
+        : {}),
+      ...(filters.countryCode
+        ? { countryCode: filters.countryCode.trim().toUpperCase() }
         : {}),
       ...(filters.q
         ? {
@@ -103,6 +107,7 @@ export const SuperAdminShopService = {
         ownerName: shop.ownerName,
         email: shop.email,
         phone: shop.phone,
+        countryCode: shop.countryCode,
         businessType: shop.businessType,
         status: shop.status,
         deletionRequestedAt: shop.deletionRequestedAt,
@@ -227,6 +232,7 @@ export const SuperAdminShopService = {
     email: shop.email,
     phone: shop.phone,
     address: shop.address,
+    countryCode: shop.countryCode,
     businessType: shop.businessType,
     logoUrl: shop.logoUrl,
     status: shop.status,

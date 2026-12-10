@@ -47,6 +47,7 @@ model Shop {
   email          String          @unique
   phone          String
   address        String?
+  countryCode    String          @default("SN")
   businessType   ShopBusinessType @default(GENERAL_STORE)
   ninea          String?
   rccm           String?
@@ -85,6 +86,7 @@ model Shop {
   owners         ShopOwner[]
 
   @@index([businessType])
+  @@index([countryCode])
   @@map("shops")
 }
 

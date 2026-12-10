@@ -118,6 +118,7 @@ export const ShopScalarFieldEnum = {
   email: 'email',
   phone: 'phone',
   address: 'address',
+  countryCode: 'countryCode',
   businessType: 'businessType',
   ninea: 'ninea',
   rccm: 'rccm',
