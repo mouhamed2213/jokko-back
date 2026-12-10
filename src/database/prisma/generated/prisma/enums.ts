@@ -26,6 +26,17 @@ export const PackagingUnit = {
 export type PackagingUnit = (typeof PackagingUnit)[keyof typeof PackagingUnit]
 
 
+export const ProformaStatus = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  CONVERTED: 'CONVERTED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ProformaStatus = (typeof ProformaStatus)[keyof typeof ProformaStatus]
+
+
 export const PaymentType = {
   SUBSCRIPTION: 'SUBSCRIPTION',
   RENEWAL: 'RENEWAL',
@@ -96,7 +107,8 @@ export const FeatureCode = {
   EXPORT_EXCEL: 'EXPORT_EXCEL',
   EXPORT_PDF: 'EXPORT_PDF',
   API_ACCESS: 'API_ACCESS',
-  OUT_OF_STOCK_ALERT: 'OUT_OF_STOCK_ALERT'
+  OUT_OF_STOCK_ALERT: 'OUT_OF_STOCK_ALERT',
+  PROFORMA_INVOICES: 'PROFORMA_INVOICES'
 } as const
 
 export type FeatureCode = (typeof FeatureCode)[keyof typeof FeatureCode]

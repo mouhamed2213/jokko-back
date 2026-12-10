@@ -375,6 +375,23 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
 }
 
+export type EnumProformaStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProformaStatus | Prisma.EnumProformaStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel> | $Enums.ProformaStatus
+}
+
+export type EnumProformaStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProformaStatus | Prisma.EnumProformaStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProformaStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProformaStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel>
+}
+
 export type EnumPaymentMethodFilter<$PrismaModel = never> = {
   equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel>
   in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel>
@@ -861,6 +878,23 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumProformaStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProformaStatus | Prisma.EnumProformaStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel> | $Enums.ProformaStatus
+}
+
+export type NestedEnumProformaStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProformaStatus | Prisma.EnumProformaStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProformaStatus[] | Prisma.ListEnumProformaStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProformaStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProformaStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProformaStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {

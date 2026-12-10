@@ -127,6 +127,16 @@ export type StockMovement = Prisma.StockMovementModel
  */
 export type Sale = Prisma.SaleModel
 /**
+ * Model Proforma
+ * 
+ */
+export type Proforma = Prisma.ProformaModel
+/**
+ * Model ProformaItem
+ * 
+ */
+export type ProformaItem = Prisma.ProformaItemModel
+/**
  * Model SaleItem
  * 
  */

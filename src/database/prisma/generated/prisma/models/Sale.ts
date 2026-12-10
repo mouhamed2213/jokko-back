@@ -309,6 +309,7 @@ export type SaleWhereInput = {
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   items?: Prisma.SaleItemListRelationFilter
   payments?: Prisma.SalePaymentListRelationFilter
+  proforma?: Prisma.XOR<Prisma.ProformaNullableScalarRelationFilter, Prisma.ProformaWhereInput> | null
 }
 
 export type SaleOrderByWithRelationInput = {
@@ -330,6 +331,7 @@ export type SaleOrderByWithRelationInput = {
   client?: Prisma.ClientOrderByWithRelationInput
   items?: Prisma.SaleItemOrderByRelationAggregateInput
   payments?: Prisma.SalePaymentOrderByRelationAggregateInput
+  proforma?: Prisma.ProformaOrderByWithRelationInput
 }
 
 export type SaleWhereUniqueInput = Prisma.AtLeast<{
@@ -355,6 +357,7 @@ export type SaleWhereUniqueInput = Prisma.AtLeast<{
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   items?: Prisma.SaleItemListRelationFilter
   payments?: Prisma.SalePaymentListRelationFilter
+  proforma?: Prisma.XOR<Prisma.ProformaNullableScalarRelationFilter, Prisma.ProformaWhereInput> | null
 }, "id" | "shopId_invoiceNumber">
 
 export type SaleOrderByWithAggregationInput = {
@@ -412,6 +415,7 @@ export type SaleCreateInput = {
   client?: Prisma.ClientCreateNestedOneWithoutSalesInput
   items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateInput = {
@@ -430,6 +434,7 @@ export type SaleUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUpdateInput = {
@@ -447,6 +452,7 @@ export type SaleUpdateInput = {
   client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
   items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateInput = {
@@ -465,6 +471,7 @@ export type SaleUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleCreateManyInput = {
@@ -592,6 +599,11 @@ export type SaleSumOrderByAggregateInput = {
   totalAmount?: Prisma.SortOrder
   paidAmount?: Prisma.SortOrder
   remaining?: Prisma.SortOrder
+}
+
+export type SaleNullableScalarRelationFilter = {
+  is?: Prisma.SaleWhereInput | null
+  isNot?: Prisma.SaleWhereInput | null
 }
 
 export type SaleScalarRelationFilter = {
@@ -725,6 +737,22 @@ export type SaleUncheckedUpdateManyWithoutClientNestedInput = {
   deleteMany?: Prisma.SaleScalarWhereInput | Prisma.SaleScalarWhereInput[]
 }
 
+export type SaleCreateNestedOneWithoutProformaInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutProformaInput, Prisma.SaleUncheckedCreateWithoutProformaInput>
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutProformaInput
+  connect?: Prisma.SaleWhereUniqueInput
+}
+
+export type SaleUpdateOneWithoutProformaNestedInput = {
+  create?: Prisma.XOR<Prisma.SaleCreateWithoutProformaInput, Prisma.SaleUncheckedCreateWithoutProformaInput>
+  connectOrCreate?: Prisma.SaleCreateOrConnectWithoutProformaInput
+  upsert?: Prisma.SaleUpsertWithoutProformaInput
+  disconnect?: Prisma.SaleWhereInput | boolean
+  delete?: Prisma.SaleWhereInput | boolean
+  connect?: Prisma.SaleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SaleUpdateToOneWithWhereWithoutProformaInput, Prisma.SaleUpdateWithoutProformaInput>, Prisma.SaleUncheckedUpdateWithoutProformaInput>
+}
+
 export type SaleCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.SaleCreateWithoutItemsInput, Prisma.SaleUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.SaleCreateOrConnectWithoutItemsInput
@@ -767,6 +795,7 @@ export type SaleCreateWithoutShopInput = {
   client?: Prisma.ClientCreateNestedOneWithoutSalesInput
   items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateWithoutShopInput = {
@@ -784,6 +813,7 @@ export type SaleUncheckedCreateWithoutShopInput = {
   updatedAt?: Date | string
   items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleCreateOrConnectWithoutShopInput = {
@@ -845,6 +875,7 @@ export type SaleCreateWithoutUserInput = {
   client?: Prisma.ClientCreateNestedOneWithoutSalesInput
   items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateWithoutUserInput = {
@@ -862,6 +893,7 @@ export type SaleUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleCreateOrConnectWithoutUserInput = {
@@ -904,6 +936,7 @@ export type SaleCreateWithoutClientInput = {
   user?: Prisma.UserCreateNestedOneWithoutSalesInput
   items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateWithoutClientInput = {
@@ -921,6 +954,7 @@ export type SaleUncheckedCreateWithoutClientInput = {
   updatedAt?: Date | string
   items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
   payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleCreateOrConnectWithoutClientInput = {
@@ -949,6 +983,92 @@ export type SaleUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.SaleUpdateManyMutationInput, Prisma.SaleUncheckedUpdateManyWithoutClientInput>
 }
 
+export type SaleCreateWithoutProformaInput = {
+  invoiceNumber?: string | null
+  customerName?: string | null
+  totalAmount: number
+  paidAmount?: number
+  remaining?: number
+  status?: string
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  shop: Prisma.ShopCreateNestedOneWithoutSalesInput
+  user?: Prisma.UserCreateNestedOneWithoutSalesInput
+  client?: Prisma.ClientCreateNestedOneWithoutSalesInput
+  items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
+  payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+}
+
+export type SaleUncheckedCreateWithoutProformaInput = {
+  id?: number
+  shopId: number
+  userId?: number | null
+  clientId?: number | null
+  invoiceNumber?: string | null
+  customerName?: string | null
+  totalAmount: number
+  paidAmount?: number
+  remaining?: number
+  status?: string
+  note?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
+  payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+}
+
+export type SaleCreateOrConnectWithoutProformaInput = {
+  where: Prisma.SaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.SaleCreateWithoutProformaInput, Prisma.SaleUncheckedCreateWithoutProformaInput>
+}
+
+export type SaleUpsertWithoutProformaInput = {
+  update: Prisma.XOR<Prisma.SaleUpdateWithoutProformaInput, Prisma.SaleUncheckedUpdateWithoutProformaInput>
+  create: Prisma.XOR<Prisma.SaleCreateWithoutProformaInput, Prisma.SaleUncheckedCreateWithoutProformaInput>
+  where?: Prisma.SaleWhereInput
+}
+
+export type SaleUpdateToOneWithWhereWithoutProformaInput = {
+  where?: Prisma.SaleWhereInput
+  data: Prisma.XOR<Prisma.SaleUpdateWithoutProformaInput, Prisma.SaleUncheckedUpdateWithoutProformaInput>
+}
+
+export type SaleUpdateWithoutProformaInput = {
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  remaining?: Prisma.FloatFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  shop?: Prisma.ShopUpdateOneRequiredWithoutSalesNestedInput
+  user?: Prisma.UserUpdateOneWithoutSalesNestedInput
+  client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
+  items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
+  payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+}
+
+export type SaleUncheckedUpdateWithoutProformaInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  shopId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  clientId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  invoiceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  totalAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  paidAmount?: Prisma.FloatFieldUpdateOperationsInput | number
+  remaining?: Prisma.FloatFieldUpdateOperationsInput | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
+  payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+}
+
 export type SaleCreateWithoutItemsInput = {
   invoiceNumber?: string | null
   customerName?: string | null
@@ -963,6 +1083,7 @@ export type SaleCreateWithoutItemsInput = {
   user?: Prisma.UserCreateNestedOneWithoutSalesInput
   client?: Prisma.ClientCreateNestedOneWithoutSalesInput
   payments?: Prisma.SalePaymentCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateWithoutItemsInput = {
@@ -980,6 +1101,7 @@ export type SaleUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.SalePaymentUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleCreateOrConnectWithoutItemsInput = {
@@ -1012,6 +1134,7 @@ export type SaleUpdateWithoutItemsInput = {
   user?: Prisma.UserUpdateOneWithoutSalesNestedInput
   client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
   payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutItemsInput = {
@@ -1029,6 +1152,7 @@ export type SaleUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleCreateWithoutPaymentsInput = {
@@ -1045,6 +1169,7 @@ export type SaleCreateWithoutPaymentsInput = {
   user?: Prisma.UserCreateNestedOneWithoutSalesInput
   client?: Prisma.ClientCreateNestedOneWithoutSalesInput
   items?: Prisma.SaleItemCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleUncheckedCreateWithoutPaymentsInput = {
@@ -1062,6 +1187,7 @@ export type SaleUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.SaleItemUncheckedCreateNestedManyWithoutSaleInput
+  proforma?: Prisma.ProformaUncheckedCreateNestedOneWithoutConvertedSaleInput
 }
 
 export type SaleCreateOrConnectWithoutPaymentsInput = {
@@ -1094,6 +1220,7 @@ export type SaleUpdateWithoutPaymentsInput = {
   user?: Prisma.UserUpdateOneWithoutSalesNestedInput
   client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
   items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutPaymentsInput = {
@@ -1111,6 +1238,7 @@ export type SaleUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleCreateManyShopInput = {
@@ -1142,6 +1270,7 @@ export type SaleUpdateWithoutShopInput = {
   client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
   items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutShopInput = {
@@ -1159,6 +1288,7 @@ export type SaleUncheckedUpdateWithoutShopInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateManyWithoutShopInput = {
@@ -1205,6 +1335,7 @@ export type SaleUpdateWithoutUserInput = {
   client?: Prisma.ClientUpdateOneWithoutSalesNestedInput
   items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutUserInput = {
@@ -1222,6 +1353,7 @@ export type SaleUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateManyWithoutUserInput = {
@@ -1268,6 +1400,7 @@ export type SaleUpdateWithoutClientInput = {
   user?: Prisma.UserUpdateOneWithoutSalesNestedInput
   items?: Prisma.SaleItemUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateWithoutClientInput = {
@@ -1285,6 +1418,7 @@ export type SaleUncheckedUpdateWithoutClientInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.SaleItemUncheckedUpdateManyWithoutSaleNestedInput
   payments?: Prisma.SalePaymentUncheckedUpdateManyWithoutSaleNestedInput
+  proforma?: Prisma.ProformaUncheckedUpdateOneWithoutConvertedSaleNestedInput
 }
 
 export type SaleUncheckedUpdateManyWithoutClientInput = {
@@ -1361,6 +1495,7 @@ export type SaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   client?: boolean | Prisma.Sale$clientArgs<ExtArgs>
   items?: boolean | Prisma.Sale$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Sale$paymentsArgs<ExtArgs>
+  proforma?: boolean | Prisma.Sale$proformaArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sale"]>
 
@@ -1425,6 +1560,7 @@ export type SaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   client?: boolean | Prisma.Sale$clientArgs<ExtArgs>
   items?: boolean | Prisma.Sale$itemsArgs<ExtArgs>
   payments?: boolean | Prisma.Sale$paymentsArgs<ExtArgs>
+  proforma?: boolean | Prisma.Sale$proformaArgs<ExtArgs>
   _count?: boolean | Prisma.SaleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SaleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1446,6 +1582,7 @@ export type $SalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     client: Prisma.$ClientPayload<ExtArgs> | null
     items: Prisma.$SaleItemPayload<ExtArgs>[]
     payments: Prisma.$SalePaymentPayload<ExtArgs>[]
+    proforma: Prisma.$ProformaPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1860,6 +1997,7 @@ export interface Prisma__SaleClient<T, Null = never, ExtArgs extends runtime.Typ
   client<T extends Prisma.Sale$clientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$clientArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Sale$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SaleItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.Sale$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  proforma<T extends Prisma.Sale$proformaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Sale$proformaArgs<ExtArgs>>): Prisma.Prisma__ProformaClient<runtime.Types.Result.GetResult<Prisma.$ProformaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2386,6 +2524,25 @@ export type Sale$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SalePaymentScalarFieldEnum | Prisma.SalePaymentScalarFieldEnum[]
+}
+
+/**
+ * Sale.proforma
+ */
+export type Sale$proformaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Proforma
+   */
+  select?: Prisma.ProformaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Proforma
+   */
+  omit?: Prisma.ProformaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProformaInclude<ExtArgs> | null
+  where?: Prisma.ProformaWhereInput
 }
 
 /**

@@ -414,6 +414,8 @@ export const ModelName = {
   SupplierPayment: 'SupplierPayment',
   StockMovement: 'StockMovement',
   Sale: 'Sale',
+  Proforma: 'Proforma',
+  ProformaItem: 'ProformaItem',
   SaleItem: 'SaleItem',
   SalePayment: 'SalePayment',
   CashRegister: 'CashRegister',
@@ -437,7 +439,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "superAdmin" | "shop" | "shopOwner" | "subscription" | "plan" | "feature" | "planFeature" | "usageCounter" | "user" | "category" | "product" | "client" | "supplier" | "supplierDebt" | "supplierPayment" | "stockMovement" | "sale" | "saleItem" | "salePayment" | "cashRegister" | "cashTransaction" | "payment" | "auditLog" | "authToken" | "platformSetting"
+    modelProps: "superAdmin" | "shop" | "shopOwner" | "subscription" | "plan" | "feature" | "planFeature" | "usageCounter" | "user" | "category" | "product" | "client" | "supplier" | "supplierDebt" | "supplierPayment" | "stockMovement" | "sale" | "proforma" | "proformaItem" | "saleItem" | "salePayment" | "cashRegister" | "cashTransaction" | "payment" | "auditLog" | "authToken" | "platformSetting"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1699,6 +1701,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Proforma: {
+      payload: Prisma.$ProformaPayload<ExtArgs>
+      fields: Prisma.ProformaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProformaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProformaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        findFirst: {
+          args: Prisma.ProformaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProformaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        findMany: {
+          args: Prisma.ProformaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>[]
+        }
+        create: {
+          args: Prisma.ProformaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        createMany: {
+          args: Prisma.ProformaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProformaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>[]
+        }
+        delete: {
+          args: Prisma.ProformaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        update: {
+          args: Prisma.ProformaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProformaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProformaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProformaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProformaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaPayload>
+        }
+        aggregate: {
+          args: Prisma.ProformaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProforma>
+        }
+        groupBy: {
+          args: Prisma.ProformaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProformaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProformaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProformaCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProformaItem: {
+      payload: Prisma.$ProformaItemPayload<ExtArgs>
+      fields: Prisma.ProformaItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProformaItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProformaItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        findFirst: {
+          args: Prisma.ProformaItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProformaItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        findMany: {
+          args: Prisma.ProformaItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>[]
+        }
+        create: {
+          args: Prisma.ProformaItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        createMany: {
+          args: Prisma.ProformaItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProformaItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>[]
+        }
+        delete: {
+          args: Prisma.ProformaItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        update: {
+          args: Prisma.ProformaItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProformaItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProformaItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProformaItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProformaItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProformaItemPayload>
+        }
+        aggregate: {
+          args: Prisma.ProformaItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProformaItem>
+        }
+        groupBy: {
+          args: Prisma.ProformaItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProformaItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProformaItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProformaItemCountAggregateOutputType> | number
+        }
+      }
+    }
     SaleItem: {
       payload: Prisma.$SaleItemPayload<ExtArgs>
       fields: Prisma.SaleItemFieldRefs
@@ -2601,6 +2751,44 @@ export const SaleScalarFieldEnum = {
 export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]
 
 
+export const ProformaScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  userId: 'userId',
+  clientId: 'clientId',
+  proformaNumber: 'proformaNumber',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  validUntil: 'validUntil',
+  note: 'note',
+  convertedSaleId: 'convertedSaleId',
+  convertedAt: 'convertedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProformaScalarFieldEnum = (typeof ProformaScalarFieldEnum)[keyof typeof ProformaScalarFieldEnum]
+
+
+export const ProformaItemScalarFieldEnum = {
+  id: 'id',
+  proformaId: 'proformaId',
+  productId: 'productId',
+  productName: 'productName',
+  productImageUrl: 'productImageUrl',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  soldUnit: 'soldUnit',
+  soldQuantity: 'soldQuantity',
+  soldUnitPrice: 'soldUnitPrice',
+  totalAmount: 'totalAmount'
+} as const
+
+export type ProformaItemScalarFieldEnum = (typeof ProformaItemScalarFieldEnum)[keyof typeof ProformaItemScalarFieldEnum]
+
+
 export const SaleItemScalarFieldEnum = {
   id: 'id',
   saleId: 'saleId',
@@ -2934,6 +3122,20 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'ProformaStatus'
+ */
+export type EnumProformaStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProformaStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ProformaStatus[]'
+ */
+export type ListEnumProformaStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProformaStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'PaymentMethod'
  */
 export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
@@ -3184,6 +3386,8 @@ export type GlobalOmitConfig = {
   supplierPayment?: Prisma.SupplierPaymentOmit
   stockMovement?: Prisma.StockMovementOmit
   sale?: Prisma.SaleOmit
+  proforma?: Prisma.ProformaOmit
+  proformaItem?: Prisma.ProformaItemOmit
   saleItem?: Prisma.SaleItemOmit
   salePayment?: Prisma.SalePaymentOmit
   cashRegister?: Prisma.CashRegisterOmit

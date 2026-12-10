@@ -68,6 +68,8 @@ export const ModelName = {
   SupplierPayment: 'SupplierPayment',
   StockMovement: 'StockMovement',
   Sale: 'Sale',
+  Proforma: 'Proforma',
+  ProformaItem: 'ProformaItem',
   SaleItem: 'SaleItem',
   SalePayment: 'SalePayment',
   CashRegister: 'CashRegister',
@@ -363,6 +365,44 @@ export const SaleScalarFieldEnum = {
 } as const
 
 export type SaleScalarFieldEnum = (typeof SaleScalarFieldEnum)[keyof typeof SaleScalarFieldEnum]
+
+
+export const ProformaScalarFieldEnum = {
+  id: 'id',
+  shopId: 'shopId',
+  userId: 'userId',
+  clientId: 'clientId',
+  proformaNumber: 'proformaNumber',
+  customerName: 'customerName',
+  customerPhone: 'customerPhone',
+  totalAmount: 'totalAmount',
+  status: 'status',
+  validUntil: 'validUntil',
+  note: 'note',
+  convertedSaleId: 'convertedSaleId',
+  convertedAt: 'convertedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProformaScalarFieldEnum = (typeof ProformaScalarFieldEnum)[keyof typeof ProformaScalarFieldEnum]
+
+
+export const ProformaItemScalarFieldEnum = {
+  id: 'id',
+  proformaId: 'proformaId',
+  productId: 'productId',
+  productName: 'productName',
+  productImageUrl: 'productImageUrl',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  soldUnit: 'soldUnit',
+  soldQuantity: 'soldQuantity',
+  soldUnitPrice: 'soldUnitPrice',
+  totalAmount: 'totalAmount'
+} as const
+
+export type ProformaItemScalarFieldEnum = (typeof ProformaItemScalarFieldEnum)[keyof typeof ProformaItemScalarFieldEnum]
 
 
 export const SaleItemScalarFieldEnum = {

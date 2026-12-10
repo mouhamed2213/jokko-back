@@ -62,6 +62,7 @@ model Shop {
   clients        Client[]
   suppliers      Supplier[]
   sales          Sale[]
+  proformas      Proforma[]
   stockMovements StockMovement[]
   cashRegisters  CashRegister[]
   subscriptions  Subscription[]
@@ -186,6 +187,7 @@ model User {
   cashRegisters  CashRegister[]
   stockMovements StockMovement[]
   sales          Sale[]
+  proformas      Proforma[]
   userCounts     Int             @default(0)
   ownedShops     ShopOwner[]
 
@@ -240,6 +242,7 @@ model Product {
   category       Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   stockMovements StockMovement[]
   saleItems      SaleItem[]
+  proformaItems  ProformaItem[]
 
   @@index([shopId, isActive])
   @@index([shopId, categoryId])
@@ -259,8 +262,9 @@ model Client {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  shop  Shop   @relation(fields: [shopId], references: [id], onDelete: Cascade)
-  sales Sale[]
+  shop      Shop       @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  sales     Sale[]
+  proformas Proforma[]
 
   @@index([shopId])
   @@map("clients")
@@ -358,12 +362,72 @@ model Sale {
   client   Client?       @relation(fields: [clientId], references: [id], onDelete: SetNull)
   items    SaleItem[]
   payments SalePayment[]
+  proforma Proforma?
 
   @@unique([shopId, invoiceNumber])
   @@index([shopId, createdAt])
   @@index([shopId, status])
   @@index([clientId])
   @@map("sales")
+}
+
+enum ProformaStatus {
+  DRAFT
+  SENT
+  CONVERTED
+  EXPIRED
+  CANCELLED
+}
+
+model Proforma {
+  id              Int            @id @default(autoincrement())
+  shopId          Int
+  userId          Int?
+  clientId        Int?
+  proformaNumber  String
+  customerName    String?
+  customerPhone   String?
+  totalAmount     Float
+  status          ProformaStatus @default(DRAFT)
+  validUntil      DateTime?
+  note            String?
+  convertedSaleId Int?           @unique
+  convertedAt     DateTime?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  shop          Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  user          User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  client        Client?        @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  convertedSale Sale?          @relation(fields: [convertedSaleId], references: [id], onDelete: SetNull)
+  items         ProformaItem[]
+
+  @@unique([shopId, proformaNumber])
+  @@index([shopId, createdAt])
+  @@index([shopId, status])
+  @@index([clientId])
+  @@map("proformas")
+}
+
+model ProformaItem {
+  id              Int           @id @default(autoincrement())
+  proformaId      Int
+  productId       Int?
+  productName     String
+  productImageUrl String?
+  quantity        Int
+  unitPrice       Float
+  soldUnit        PackagingUnit @default(PIECE)
+  soldQuantity    Int?
+  soldUnitPrice   Float?
+  totalAmount     Float
+
+  proforma Proforma @relation(fields: [proformaId], references: [id], onDelete: Cascade)
+  product  Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([proformaId])
+  @@index([productId])
+  @@map("proforma_items")
 }
 
 model SaleItem {
@@ -528,6 +592,7 @@ enum FeatureCode {
   EXPORT_PDF
   API_ACCESS
   OUT_OF_STOCK_ALERT
+  PROFORMA_INVOICES
 }
 
 enum PlanType {
