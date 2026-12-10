@@ -67,6 +67,7 @@ export type ProductMinAggregateOutputType = {
   name: string | null
   description: string | null
   reference: string | null
+  barcode: string | null
   unitType: $Enums.PackagingUnit | null
   unitsPerPack: number | null
   quantity: number | null
@@ -92,6 +93,7 @@ export type ProductMaxAggregateOutputType = {
   name: string | null
   description: string | null
   reference: string | null
+  barcode: string | null
   unitType: $Enums.PackagingUnit | null
   unitsPerPack: number | null
   quantity: number | null
@@ -117,6 +119,7 @@ export type ProductCountAggregateOutputType = {
   name: number
   description: number
   reference: number
+  barcode: number
   unitType: number
   unitsPerPack: number
   quantity: number
@@ -178,6 +181,7 @@ export type ProductMinAggregateInputType = {
   name?: true
   description?: true
   reference?: true
+  barcode?: true
   unitType?: true
   unitsPerPack?: true
   quantity?: true
@@ -203,6 +207,7 @@ export type ProductMaxAggregateInputType = {
   name?: true
   description?: true
   reference?: true
+  barcode?: true
   unitType?: true
   unitsPerPack?: true
   quantity?: true
@@ -228,6 +233,7 @@ export type ProductCountAggregateInputType = {
   name?: true
   description?: true
   reference?: true
+  barcode?: true
   unitType?: true
   unitsPerPack?: true
   quantity?: true
@@ -340,6 +346,7 @@ export type ProductGroupByOutputType = {
   name: string
   description: string | null
   reference: string | null
+  barcode: string | null
   unitType: $Enums.PackagingUnit
   unitsPerPack: number
   quantity: number
@@ -388,6 +395,7 @@ export type ProductWhereInput = {
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   reference?: Prisma.StringNullableFilter<"Product"> | string | null
+  barcode?: Prisma.StringNullableFilter<"Product"> | string | null
   unitType?: Prisma.EnumPackagingUnitFilter<"Product"> | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFilter<"Product"> | number
   quantity?: Prisma.IntFilter<"Product"> | number
@@ -418,6 +426,7 @@ export type ProductOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  barcode?: Prisma.SortOrderInput | Prisma.SortOrder
   unitType?: Prisma.SortOrder
   unitsPerPack?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -451,6 +460,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   reference?: Prisma.StringNullableFilter<"Product"> | string | null
+  barcode?: Prisma.StringNullableFilter<"Product"> | string | null
   unitType?: Prisma.EnumPackagingUnitFilter<"Product"> | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFilter<"Product"> | number
   quantity?: Prisma.IntFilter<"Product"> | number
@@ -481,6 +491,7 @@ export type ProductOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  barcode?: Prisma.SortOrderInput | Prisma.SortOrder
   unitType?: Prisma.SortOrder
   unitsPerPack?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -514,6 +525,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   reference?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  barcode?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   unitType?: Prisma.EnumPackagingUnitWithAggregatesFilter<"Product"> | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntWithAggregatesFilter<"Product"> | number
   quantity?: Prisma.IntWithAggregatesFilter<"Product"> | number
@@ -536,6 +548,7 @@ export type ProductCreateInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -566,6 +579,7 @@ export type ProductUncheckedCreateInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -591,6 +605,7 @@ export type ProductUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -621,6 +636,7 @@ export type ProductUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -649,6 +665,7 @@ export type ProductCreateManyInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -671,6 +688,7 @@ export type ProductUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -696,6 +714,7 @@ export type ProductUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -731,6 +750,7 @@ export type ProductCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
   unitsPerPack?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -773,6 +793,7 @@ export type ProductMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
   unitsPerPack?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -798,6 +819,7 @@ export type ProductMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
   reference?: Prisma.SortOrder
+  barcode?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
   unitsPerPack?: Prisma.SortOrder
   quantity?: Prisma.SortOrder
@@ -997,6 +1019,7 @@ export type ProductCreateWithoutShopInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1025,6 +1048,7 @@ export type ProductUncheckedCreateWithoutShopInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1082,6 +1106,7 @@ export type ProductScalarWhereInput = {
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
   reference?: Prisma.StringNullableFilter<"Product"> | string | null
+  barcode?: Prisma.StringNullableFilter<"Product"> | string | null
   unitType?: Prisma.EnumPackagingUnitFilter<"Product"> | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFilter<"Product"> | number
   quantity?: Prisma.IntFilter<"Product"> | number
@@ -1104,6 +1129,7 @@ export type ProductCreateWithoutCategoryInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1132,6 +1158,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1183,6 +1210,7 @@ export type ProductCreateWithoutStockMovementsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1212,6 +1240,7 @@ export type ProductUncheckedCreateWithoutStockMovementsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1252,6 +1281,7 @@ export type ProductUpdateWithoutStockMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1281,6 +1311,7 @@ export type ProductUncheckedUpdateWithoutStockMovementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1305,6 +1336,7 @@ export type ProductCreateWithoutProformaItemsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1334,6 +1366,7 @@ export type ProductUncheckedCreateWithoutProformaItemsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1374,6 +1407,7 @@ export type ProductUpdateWithoutProformaItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1403,6 +1437,7 @@ export type ProductUncheckedUpdateWithoutProformaItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1427,6 +1462,7 @@ export type ProductCreateWithoutSaleItemsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1456,6 +1492,7 @@ export type ProductUncheckedCreateWithoutSaleItemsInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1496,6 +1533,7 @@ export type ProductUpdateWithoutSaleItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1525,6 +1563,7 @@ export type ProductUncheckedUpdateWithoutSaleItemsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1551,6 +1590,7 @@ export type ProductCreateManyShopInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1573,6 +1613,7 @@ export type ProductUpdateWithoutShopInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1601,6 +1642,7 @@ export type ProductUncheckedUpdateWithoutShopInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1628,6 +1670,7 @@ export type ProductUncheckedUpdateManyWithoutShopInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1652,6 +1695,7 @@ export type ProductCreateManyCategoryInput = {
   name: string
   description?: string | null
   reference?: string | null
+  barcode?: string | null
   unitType?: $Enums.PackagingUnit
   unitsPerPack?: number
   quantity?: number
@@ -1674,6 +1718,7 @@ export type ProductUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1702,6 +1747,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1729,6 +1775,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  barcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   unitType?: Prisma.EnumPackagingUnitFieldUpdateOperationsInput | $Enums.PackagingUnit
   unitsPerPack?: Prisma.IntFieldUpdateOperationsInput | number
   quantity?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1803,6 +1850,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   description?: boolean
   reference?: boolean
+  barcode?: boolean
   unitType?: boolean
   unitsPerPack?: boolean
   quantity?: boolean
@@ -1834,6 +1882,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   description?: boolean
   reference?: boolean
+  barcode?: boolean
   unitType?: boolean
   unitsPerPack?: boolean
   quantity?: boolean
@@ -1861,6 +1910,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   description?: boolean
   reference?: boolean
+  barcode?: boolean
   unitType?: boolean
   unitsPerPack?: boolean
   quantity?: boolean
@@ -1888,6 +1938,7 @@ export type ProductSelectScalar = {
   name?: boolean
   description?: boolean
   reference?: boolean
+  barcode?: boolean
   unitType?: boolean
   unitsPerPack?: boolean
   quantity?: boolean
@@ -1906,7 +1957,7 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "categoryId" | "name" | "description" | "reference" | "unitType" | "unitsPerPack" | "quantity" | "purchasePrice" | "salePrice" | "packPurchasePrice" | "packSalePrice" | "semiWholesalePrice" | "semiWholesaleMinQty" | "wholesalePrice" | "wholesaleMinQty" | "alertThreshold" | "imageUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "shopId" | "categoryId" | "name" | "description" | "reference" | "barcode" | "unitType" | "unitsPerPack" | "quantity" | "purchasePrice" | "salePrice" | "packPurchasePrice" | "packSalePrice" | "semiWholesalePrice" | "semiWholesaleMinQty" | "wholesalePrice" | "wholesaleMinQty" | "alertThreshold" | "imageUrl" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   shop?: boolean | Prisma.ShopDefaultArgs<ExtArgs>
   category?: boolean | Prisma.Product$categoryArgs<ExtArgs>
@@ -1940,6 +1991,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     description: string | null
     reference: string | null
+    barcode: string | null
     unitType: $Enums.PackagingUnit
     unitsPerPack: number
     quantity: number
@@ -2390,6 +2442,7 @@ export interface ProductFieldRefs {
   readonly name: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly reference: Prisma.FieldRef<"Product", 'String'>
+  readonly barcode: Prisma.FieldRef<"Product", 'String'>
   readonly unitType: Prisma.FieldRef<"Product", 'PackagingUnit'>
   readonly unitsPerPack: Prisma.FieldRef<"Product", 'Int'>
   readonly quantity: Prisma.FieldRef<"Product", 'Int'>

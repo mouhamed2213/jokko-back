@@ -7,6 +7,7 @@ import {
   deleteProduct,
   getLowStockProducts,
   getOutOfStockProducts,
+  getProductByBarcode,
   getProductById,
   getProducts,
   getSuggestedPrice,
@@ -27,6 +28,12 @@ router.get(
   protect,
   authorizeRoles("ADMIN", "EMPLOYEE"),
   getOutOfStockProducts,
+);
+router.get(
+  "/barcode/:code",
+  protect,
+  authorizeRoles("ADMIN", "EMPLOYEE"),
+  getProductByBarcode,
 );
 router.get(
   "/:id/price",

@@ -255,6 +255,7 @@ export const ProductScalarFieldEnum = {
   name: 'name',
   description: 'description',
   reference: 'reference',
+  barcode: 'barcode',
   unitType: 'unitType',
   unitsPerPack: 'unitsPerPack',
   quantity: 'quantity',

@@ -160,6 +160,7 @@ export type CreateProductInput = {
   name: string;
   description?: string;
   reference?: string;
+  barcode?: string;
   categoryId?: string;
   unitType?: PackagingUnit;
   unitsPerPack?: number;
@@ -206,6 +207,31 @@ export const ProductService = {
     }
   },
 
+  async assertUniqueBarcode(
+    shopId: number,
+    barcode: string | null | undefined,
+    excludeProductId?: number,
+  ) {
+    const trimmed = barcode?.trim();
+    if (!trimmed) return;
+
+    const duplicate = await prisma.product.findFirst({
+      where: {
+        shopId,
+        isActive: true,
+        barcode: trimmed,
+        ...(excludeProductId ? { id: { not: excludeProductId } } : {}),
+      },
+      select: { id: true, name: true },
+    });
+
+    if (duplicate) {
+      throw new ConflictError(
+        `Le code-barres "${trimmed}" est déjà associé au produit "${duplicate.name}".`,
+      );
+    }
+  },
+
   async createProduct(input: CreateProductInput) {
     const {
       shopOwnerId,
@@ -214,6 +240,7 @@ export const ProductService = {
       name,
       description,
       reference,
+      barcode,
       categoryId,
       unitType = "PIECE",
       unitsPerPack: rawUnitsPerPack,
@@ -288,7 +315,9 @@ export const ProductService = {
     });
 
     const trimmedRef = reference?.trim() || null;
+    const trimmedBarcode = barcode?.trim() || null;
     await ProductService.assertUniqueReference(shopId, trimmedRef);
+    await ProductService.assertUniqueBarcode(shopId, trimmedBarcode);
 
     return prisma.$transaction(async (tx) => {
       const product = await tx.product.create({
@@ -297,6 +326,7 @@ export const ProductService = {
           name: name.trim(),
           description: description?.trim() || null,
           reference: trimmedRef,
+          barcode: trimmedBarcode,
           categoryId: categoryId ? Number(categoryId) : null,
           unitType,
           unitsPerPack,
@@ -359,6 +389,7 @@ export const ProductService = {
       where.OR = [
         { name: { contains: search, mode: "insensitive" } },
         { reference: { contains: search, mode: "insensitive" } },
+        { barcode: { contains: search, mode: "insensitive" } },
       ];
     }
     if (query.categoryId) where.categoryId = query.categoryId;
@@ -449,6 +480,7 @@ export const ProductService = {
       name,
       description,
       reference,
+      barcode,
       categoryId,
       unitType: rawUnitType,
       unitsPerPack: rawUnitsPerPack,
@@ -527,6 +559,7 @@ export const ProductService = {
       name,
       description,
       reference,
+      barcode,
       categoryId,
       unitType,
       unitsPerPack:
@@ -569,6 +602,7 @@ export const ProductService = {
       name,
       description,
       reference,
+      barcode,
       categoryId,
       unitType: rawUnitType,
       unitsPerPack: rawUnitsPerPack,
@@ -662,8 +696,13 @@ export const ProductService = {
       reference !== undefined
         ? String(reference).trim() || null
         : existing.reference;
+    const nextBarcode =
+      barcode !== undefined
+        ? String(barcode).trim() || null
+        : existing.barcode;
 
     await ProductService.assertUniqueReference(shopId, nextReference, id);
+    await ProductService.assertUniqueBarcode(shopId, nextBarcode, id);
 
     let finalImageUrl = existing.imageUrl;
     if (file) {
@@ -720,6 +759,7 @@ export const ProductService = {
             ? String(description).trim() || null
             : existing.description,
         reference: nextReference,
+        barcode: nextBarcode,
         categoryId:
           categoryId !== undefined
             ? categoryId
@@ -828,5 +868,30 @@ export const ProductService = {
             : null,
       },
     };
+  },
+
+  findByBarcode: async (shopId: number, rawCode: string) => {
+    const code = rawCode.trim();
+    if (!code) {
+      throw new BadRequestError("Code-barres requis");
+    }
+
+    const product = await prisma.product.findFirst({
+      where: {
+        shopId,
+        isActive: true,
+        OR: [
+          { barcode: code },
+          { reference: { equals: code, mode: "insensitive" } },
+        ],
+      },
+      include: { category: true },
+    });
+
+    if (!product) {
+      throw new NotFoundError(`Aucun produit trouvé pour le code "${code}".`);
+    }
+
+    return product;
   },
 };

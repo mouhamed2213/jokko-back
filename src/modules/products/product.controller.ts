@@ -50,6 +50,20 @@ export const getProductById = async (
   }
 };
 
+export const getProductByBarcode = async (
+  req: AuthRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const code = String(req.params.code || "").trim();
+    const product = await ProductService.findByBarcode(req.user!.shopId, code);
+    return res.status(200).json(product);
+  } catch (error) {
+    return next(error);
+  }
+};
+
 export const createProduct = async (
   req: AuthRequest,
   res: Response,

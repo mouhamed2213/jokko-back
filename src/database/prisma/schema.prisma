@@ -222,6 +222,7 @@ model Product {
   name                String
   description         String?
   reference           String?
+  barcode             String?
   unitType            PackagingUnit @default(PIECE)
   unitsPerPack        Int           @default(1)
   quantity            Int           @default(0)
@@ -248,6 +249,7 @@ model Product {
   @@index([shopId, isActive])
   @@index([shopId, categoryId])
   @@index([shopId, quantity])
+  @@index([shopId, barcode])
   @@map("products")
 }
 
