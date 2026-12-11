@@ -4,6 +4,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import { env } from "./config/env-config.js";
 import { logger, morganStream } from "./config/logger.js";
+import { csrfProtection } from "./middlewares/csrf.middleware.js";
 import { ErrorHandler } from "./middlewares/error-handler.middleware.js";
 import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
 import { createV1Router } from "./routes/v1.routes.js";
@@ -88,6 +89,7 @@ export function createApp() {
       res.setHeader("X-API-Version", "v1");
       next();
     },
+    csrfProtection,
     v1Router,
   );
 
@@ -101,7 +103,7 @@ export function createApp() {
       res.setHeader("X-API-Version", "v1");
       res.setHeader("Deprecation", "true");
       res.setHeader("Link", '</api/v1>; rel="successor-version"');
-      return v1Router(req, res, next);
+      return csrfProtection(req, res, () => v1Router(req, res, next));
     },
   );
 
