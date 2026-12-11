@@ -28,9 +28,10 @@ function mapKnownTechnicalError(
   // 2. Erreurs Multer (upload de fichiers)
   if (err.name === "MulterError") {
     if (err.code === "LIMIT_FILE_SIZE") {
+      const limitLabel = err.field === "video" ? "40 Mo" : "5 Mo";
       return {
         statusCode: 400,
-        message: "Le fichier dépasse la taille maximale autorisée (5 Mo).",
+        message: `Le fichier dépasse la taille maximale autorisée (${limitLabel}).`,
         code: "FILE_TOO_LARGE",
       };
     }

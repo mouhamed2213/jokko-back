@@ -186,3 +186,8 @@ export type AuthToken = Prisma.AuthTokenModel
  * 
  */
 export type PlatformSetting = Prisma.PlatformSettingModel
+/**
+ * Model HelpVideo
+ * 
+ */
+export type HelpVideo = Prisma.HelpVideoModel

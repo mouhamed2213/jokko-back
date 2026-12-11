@@ -425,7 +425,8 @@ export const ModelName = {
   Payment: 'Payment',
   AuditLog: 'AuditLog',
   AuthToken: 'AuthToken',
-  PlatformSetting: 'PlatformSetting'
+  PlatformSetting: 'PlatformSetting',
+  HelpVideo: 'HelpVideo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -441,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "superAdmin" | "shop" | "shopOwner" | "subscription" | "plan" | "feature" | "planFeature" | "usageCounter" | "user" | "category" | "product" | "client" | "supplier" | "supplierDebt" | "supplierPayment" | "purchaseOrder" | "purchaseOrderItem" | "stockMovement" | "sale" | "proforma" | "proformaItem" | "saleItem" | "salePayment" | "cashRegister" | "cashTransaction" | "payment" | "auditLog" | "authToken" | "platformSetting"
+    modelProps: "superAdmin" | "shop" | "shopOwner" | "subscription" | "plan" | "feature" | "planFeature" | "usageCounter" | "user" | "category" | "product" | "client" | "supplier" | "supplierDebt" | "supplierPayment" | "purchaseOrder" | "purchaseOrderItem" | "stockMovement" | "sale" | "proforma" | "proformaItem" | "saleItem" | "salePayment" | "cashRegister" | "cashTransaction" | "payment" | "auditLog" | "authToken" | "platformSetting" | "helpVideo"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2591,6 +2592,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HelpVideo: {
+      payload: Prisma.$HelpVideoPayload<ExtArgs>
+      fields: Prisma.HelpVideoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HelpVideoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HelpVideoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        findFirst: {
+          args: Prisma.HelpVideoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HelpVideoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        findMany: {
+          args: Prisma.HelpVideoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>[]
+        }
+        create: {
+          args: Prisma.HelpVideoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        createMany: {
+          args: Prisma.HelpVideoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HelpVideoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>[]
+        }
+        delete: {
+          args: Prisma.HelpVideoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        update: {
+          args: Prisma.HelpVideoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        deleteMany: {
+          args: Prisma.HelpVideoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HelpVideoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HelpVideoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>[]
+        }
+        upsert: {
+          args: Prisma.HelpVideoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HelpVideoPayload>
+        }
+        aggregate: {
+          args: Prisma.HelpVideoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHelpVideo>
+        }
+        groupBy: {
+          args: Prisma.HelpVideoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpVideoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HelpVideoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HelpVideoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3103,6 +3178,18 @@ export const PlatformSettingScalarFieldEnum = {
 } as const
 
 export type PlatformSettingScalarFieldEnum = (typeof PlatformSettingScalarFieldEnum)[keyof typeof PlatformSettingScalarFieldEnum]
+
+
+export const HelpVideoScalarFieldEnum = {
+  moduleId: 'moduleId',
+  frPath: 'frPath',
+  woPath: 'woPath',
+  duration: 'duration',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpVideoScalarFieldEnum = (typeof HelpVideoScalarFieldEnum)[keyof typeof HelpVideoScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3618,6 +3705,7 @@ export type GlobalOmitConfig = {
   auditLog?: Prisma.AuditLogOmit
   authToken?: Prisma.AuthTokenOmit
   platformSetting?: Prisma.PlatformSettingOmit
+  helpVideo?: Prisma.HelpVideoOmit
 }
 
 /* Types for Logging */

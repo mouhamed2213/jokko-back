@@ -6,6 +6,7 @@ import categoryRoutes from "../modules/categories/category.routes.js";
 import clientRoutes from "../modules/clients/client.routes.js";
 import contactRoutes from "../modules/contact/contact.routes.js";
 import dashboardRoutes from "../modules/dashboard/dashboard.routes.js";
+import helpVideoRoutes from "../modules/help-videos/help-video.routes.js";
 import invoiceRoutes from "../modules/invoices/invoice.routes.js";
 import { maintenanceMiddleware } from "../modules/maintenance/maintenance.middleware.js";
 import maintenanceRoutes from "../modules/maintenance/maintenance.routes.js";
@@ -32,6 +33,7 @@ export function createV1Router(): Router {
   router.use("/auth", authRoutes);
   router.use("/super-admin", superAdminRoutes);
   router.use("/maintenance", maintenanceRoutes);
+  router.use("/help-videos", helpVideoRoutes);
 
   router.use(maintenanceMiddleware);
   router.use("/contact", contactRoutes);

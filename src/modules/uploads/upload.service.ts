@@ -1,4 +1,5 @@
 import {
+  HELP_VIDEO_BUCKET,
   LOGO_BUCKET,
   PRODUCT_BUCKET,
 } from "../../config/storage.config.js";
@@ -8,6 +9,7 @@ import { getStorageProvider } from "./storage-provider.js";
 function resolveBucket(imageFor: string): string {
   if (imageFor === "logo") return LOGO_BUCKET;
   if (imageFor === "product") return PRODUCT_BUCKET;
+  if (imageFor === "help-video") return HELP_VIDEO_BUCKET;
   throw new AppError(`Type d'upload inconnu : ${imageFor}`, 400);
 }
 

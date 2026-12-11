@@ -741,3 +741,14 @@ model PlatformSetting {
 
   @@map("platform_settings")
 }
+
+model HelpVideo {
+  moduleId  String   @id
+  frPath    String?
+  woPath    String?
+  duration  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("help_videos")
+}

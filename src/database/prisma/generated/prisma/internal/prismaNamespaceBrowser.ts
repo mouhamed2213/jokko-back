@@ -79,7 +79,8 @@ export const ModelName = {
   Payment: 'Payment',
   AuditLog: 'AuditLog',
   AuthToken: 'AuthToken',
-  PlatformSetting: 'PlatformSetting'
+  PlatformSetting: 'PlatformSetting',
+  HelpVideo: 'HelpVideo'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -571,6 +572,18 @@ export const PlatformSettingScalarFieldEnum = {
 } as const
 
 export type PlatformSettingScalarFieldEnum = (typeof PlatformSettingScalarFieldEnum)[keyof typeof PlatformSettingScalarFieldEnum]
+
+
+export const HelpVideoScalarFieldEnum = {
+  moduleId: 'moduleId',
+  frPath: 'frPath',
+  woPath: 'woPath',
+  duration: 'duration',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HelpVideoScalarFieldEnum = (typeof HelpVideoScalarFieldEnum)[keyof typeof HelpVideoScalarFieldEnum]
 
 
 export const SortOrder = {

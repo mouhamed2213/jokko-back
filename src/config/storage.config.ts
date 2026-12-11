@@ -4,6 +4,7 @@ import { env } from "./env-config.js";
 
 export const LOGO_BUCKET = "logos";
 export const PRODUCT_BUCKET = "products";
+export const HELP_VIDEO_BUCKET = "help-videos";
 
 let supabaseClient: SupabaseClient | null = null;
 
@@ -26,10 +27,18 @@ export function getSupabaseClient(): SupabaseClient {
   return supabaseClient;
 }
 
-// Multer en mémoire vive (limite stricte de 5 Mo)
+// Multer en mémoire vive (limite stricte de 5 Mo pour les images)
 export const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 5 * 1024 * 1024,
+  },
+});
+
+// Multer pour les tutoriels vidéo du Centre d'aide (limite 40 Mo)
+export const videoUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 40 * 1024 * 1024,
   },
 });

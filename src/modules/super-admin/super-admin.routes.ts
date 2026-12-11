@@ -1,5 +1,7 @@
 import { Router } from "express";
+import { videoUpload } from "../../config/storage.config.js";
 import { protectSuperAdmin } from "../../middlewares/auth.middleware.js";
+import { HelpVideoController } from "../help-videos/help-video.controller.js";
 import { SuperAdminShopController } from "./controllers/super-admin.controller.js";
 import { SuperAdminManagementController } from "./controllers/super-admin-management.controller.js";
 import { SubscriptionOverviewController } from "./controllers/subscription-overview.controller.js";
@@ -56,5 +58,15 @@ router.patch(
   "/shops/:shopId/subscription/extend",
   SuperAdminShopController.extendTrialPeriod,
 );
+
+// Vidéos explicatives du Centre d'aide (FR / Wolof)
+router.get("/help-videos", HelpVideoController.listAdmin);
+router.post(
+  "/help-videos/:moduleId/:lang",
+  videoUpload.single("video"),
+  HelpVideoController.uploadVideo,
+);
+router.patch("/help-videos/:moduleId", HelpVideoController.updateDuration);
+router.delete("/help-videos/:moduleId/:lang", HelpVideoController.deleteVideo);
 
 export default router;
