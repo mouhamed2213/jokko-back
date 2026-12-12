@@ -143,10 +143,6 @@ export const SubscriptionLifecycleService = {
       };
     }
 
-    const deadline =
-      gracePeriodEndsAt ??
-      new Date(endDate.getTime() + gracePeriodDays * DAY_MS);
-
     if (now.getTime() < endDate.getTime()) {
       return {
         status,
@@ -154,6 +150,20 @@ export const SubscriptionLifecycleService = {
         gracePeriodDaysRemaining: 0,
       };
     }
+
+    // La période de grâce est réservée aux abonnements payants (ACTIVE).
+    // Un essai gratuit (TRIAL) expire strictement au bout des 14 jours.
+    if (status === "TRIAL") {
+      return {
+        status: "TRIAL_EXPIRED",
+        gracePeriodEndsAt: null as Date | null,
+        gracePeriodDaysRemaining: 0,
+      };
+    }
+
+    const deadline =
+      gracePeriodEndsAt ??
+      new Date(endDate.getTime() + gracePeriodDays * DAY_MS);
 
     if (
       deadline.getTime() > endDate.getTime() &&
@@ -170,7 +180,7 @@ export const SubscriptionLifecycleService = {
     }
 
     return {
-      status: status === "TRIAL" ? "TRIAL_EXPIRED" : "EXPIRED",
+      status: "EXPIRED",
       gracePeriodEndsAt: null as Date | null,
       gracePeriodDaysRemaining: 0,
     };
@@ -184,6 +194,18 @@ export const SubscriptionLifecycleService = {
       subscription.endDate.getTime() > Date.now()
     ) {
       return false;
+    }
+
+    // Un essai gratuit (TRIAL) bascule immédiatement en FREE / TRIAL_EXPIRED dès endDate atteinte
+    if (subscription.status === "TRIAL") {
+      const freePlan = await prisma.plan.findUnique({
+        where: { code: "FREE" },
+        select: { id: true },
+      });
+      if (!freePlan) {
+        throw new Error("Le forfait gratuit (FREE) est introuvable.");
+      }
+      return applyDowngrade(subscription, freePlan.id);
     }
 
     const gracePeriodDays = await SubscriptionLifecycleService.getGracePeriodDays();
@@ -233,6 +255,10 @@ export const SubscriptionLifecycleService = {
 
     for (const subscription of candidates) {
       if (subscription.plan.code === "FREE" || !subscription.endDate) continue;
+      if (subscription.status === "TRIAL") {
+        due.push(subscription);
+        continue;
+      }
       const deadline = await initializeGraceDeadline(
         subscription,
         gracePeriodDays,

@@ -80,9 +80,9 @@ export const ShopService = {
       let endDate: Date | null;
       let subscriptionStatus: SubscriptionStatus;
 
-      //  all plan except free has a 15 days free trial
+      // Tout forfait payant démarre par un essai gratuit strict de 14 jours (jamais 1 mois ni 1 an)
       if (planType !== "FREE") {
-        endDate = new Date(Date.now() + 15 * 24 * 60 * 60 * 1000);
+        endDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000);
         subscriptionStatus = "TRIAL";
       } else {
         endDate = null;
