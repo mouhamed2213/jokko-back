@@ -19,6 +19,7 @@ router.post("/admins/invitations", SuperAdminManagementController.invite);
 router.post("/admins/:id/invitation/resend", SuperAdminManagementController.resendInvitation);
 router.patch("/admins/:id/status", SuperAdminManagementController.setActive);
 router.get("/stats", SuperAdminShopController.getStats);
+router.get("/analytics", SuperAdminShopController.getSaasAnalytics);
 router.get("/subscriptions/overview", SubscriptionOverviewController.getStats);
 router.get("/subscriptions", SubscriptionOverviewController.list);
 router.get("/subscription-grace-period", SubscriptionOverviewController.getGracePeriod);

@@ -7,6 +7,7 @@ import { ShopArchiveService } from "../services/shop-archive.service.js";
 import { ShopDeletionService } from "../../shops/shop-deletion.service.js";
 import { SuperAdminOwnerService } from "../services/owner.service.js";
 import { SuperAdminDashboardService } from "../services/dashboard-stats.service.js";
+import { SuperAdminSaasAnalyticsService } from "../services/saas-analytics.service.js";
 import { getAuditActor } from "../../../helpers/audit-logger.js";
 import { BadRequestError } from "../../../utils/errors.js";
 import { SubscriptionManagementService } from "../services/subscription-management.service.js";
@@ -30,6 +31,16 @@ export const SuperAdminShopController = {
     try {
       const stats = await SuperAdminDashboardService.getPlatformStats();
       return res.status(200).json(stats);
+    } catch (error) {
+      logger.error(error);
+      return next(error);
+    }
+  },
+
+  getSaasAnalytics: async (_req: Request, res: Response, next: NextFunction) => {
+    try {
+      const analytics = await SuperAdminSaasAnalyticsService.getAnalytics();
+      return res.status(200).json(analytics);
     } catch (error) {
       logger.error(error);
       return next(error);
