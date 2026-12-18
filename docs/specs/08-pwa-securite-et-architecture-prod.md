@@ -3,16 +3,16 @@ type: spec
 projet: jokko-business
 feature: PWA Installable, Sécurité & Architecture Production
 statut: En production
-version: "1.0"
-derniere_maj: "2026-12-10"
+version: "1.1"
+derniere_maj: "2026-12-18"
 ---
 
 # Feature : PWA Installable, Sécurité & Architecture de Production
 
 **Statut :** En production  
-**Version :** 1.0  
-**Dernière mise à jour :** 2026-12-10  
-**Modules concernés :** Frontend (`public/sw.js`, `public/site.webmanifest`, `public/offline.html`, `public/_headers`, `src/hooks/usePwa.ts`, `src/components/PwaManager.tsx`, `src/utils/pwa.ts`) | Backend (`src/middlewares/error-handler.middleware.ts`, `src/helpers/storage-provider.ts`, `src/helpers/auth-cookies.ts`) | Infra (VPS OVH + PM2 + Caddy + Cloudflare Pages + R2 + Supabase PostgreSQL + Better Stack)
+**Version :** 1.1  
+**Dernière mise à jour :** 2026-12-18  
+**Modules concernés :** Frontend (`public/sw.js`, `public/site.webmanifest`, `public/offline.html`, `public/_headers`, `src/hooks/usePwa.ts`, `src/components/PwaManager.tsx`, `src/utils/pwa.ts`) | Backend (`src/middlewares/error-handler.middleware.ts`, `src/helpers/external-resilience.ts`, `src/modules/uploads/storage-provider.ts`, `src/modules/email/email.service.ts`, `src/helpers/auth-cookies.ts`) | Infra (VPS OVH + PM2 + Caddy + Cloudflare Pages + R2 + Supabase PostgreSQL + Better Stack)
 
 ---
 
@@ -33,6 +33,10 @@ derniere_maj: "2026-12-10"
 * **Règle 4 (Sécurité Auth & Erreurs) :** Sessions par cookies `HttpOnly`, `SameSite=Lax`, `Secure` en prod ; `ErrorHandler` global masque toute trace SQL/Prisma/stack en production avec un `errorId` de corrélation.
 * **Règle 5 (Stockage fichiers découplé) :** `storage-provider.ts` bascule proprement entre **Supabase Storage** (développement) et **Cloudflare R2** (production, 10 Go gratuits, 0 frais d'egress) via variables d'environnement sans changer le code métier.
 * **Règle 6 (Backups 3-2-1) :** Sauvegarde quotidienne automatisée (`backup.sh` + `cron`) de PostgreSQL (`pg_dump` compressé) + `/srv/api_jokko/shared`, envoyée hors-site sur **Cloudflare R2** (`rclone`) avec **Heartbeat Better Stack** en cas d'échec.
+* **Règle 7 (Résilience & Dégradation gracieuse des services externes — v1.1) :** Aucune panne d'un service tiers (**Mailtrap**, **Cloudflare R2**, **Supabase Storage**) ne doit bloquer le cœur métier (ventes, stock, caisse, factures, inscription) ni geler les requêtes HTTP :
+  * **Timeouts stricts (`withTimeout`) :** `8 s` sur Mailtrap, `20 s` sur l'upload d'images (`90 s` vidéos), `8 s` sur les suppressions distantes.
+  * **Coupe-circuit (`CircuitBreaker` dans `src/helpers/external-resilience.ts`) :** après `3` échecs consécutifs, le circuit s'ouvre (`60 s` e-mail, `45 s` stockage) et renvoie immédiatement une erreur propre `503 ServiceUnavailableError` (`< 1 ms`) sans accumuler de requêtes bloquées ; il se referme automatiquement dès qu'une requête sonde (`HALF_OPEN`) réussit.
+  * **Dégradation gracieuse (best-effort) :** les e-mails non bloquants (clôture de caisse, vérification post-inscription, alertes sécurité) et les suppressions de fichiers distants (logos, tampons, anciens médias) sont isolés en `try/catch` afin que l'opération en base réussisse toujours même si le prestataire externe est hors ligne.
 
 ---
 
@@ -53,6 +57,8 @@ derniere_maj: "2026-12-10"
 | Utilisateur refuse la bannière d'installation | Cooldown de 7 jours en `localStorage` (`jokko_pwa_install_dismissed_at`), bouton toujours disponible dans la Sidebar |
 | Déploiement d'une nouvelle version en prod | `sw.js` purge les anciens caches `jokko-pwa-*` à l'activation et propose le rechargement propre |
 | Perte de connexion pendant une saisie | Bandeau hors-ligne visible instantanément + toast vert *« Connexion internet rétablie »* à la reconnexion |
+| Mailtrap lent ou en panne (`5xx` / timeout) | Timeout à `8 s`, ouverture du coupe-circuit `60 s` après 3 échecs ; inscription, caisse, ventes et changements de mot de passe continuent sans erreur bloquante |
+| Cloudflare R2 / Supabase Storage en panne | Timeout strict + coupe-circuit `45 s` + erreur `503` claire invitant à enregistrer sans fichier ; la suppression de logo/tampon en base continue en best-effort |
 
 ---
 
@@ -67,7 +73,7 @@ derniere_maj: "2026-12-10"
 
 ## 6. Critères d'acceptation & Pistes V2 (dans 6 mois)
 - [x] Manifeste complet avec raccourcis, Service Worker sans cache API, page `offline.html` et `camera=(self)` vérifiés dans `dist/`.
-- [x] Tests unitaires `pwa.test.ts` (front) et `storage-provider.test.ts` / `error-handler.middleware.test.ts` (back) verts.
+- [x] Tests unitaires `pwa.test.ts` (front) et `storage-provider.test.ts` / `error-handler.middleware.test.ts` / `external-resilience.test.ts` (back) verts.
 - **Pistes V2 à évaluer plus tard (quand le trafic/nombre de boutiques grandit) :**
   * Notifications Web Push natives (alertes rupture stock / écart de caisse).
   * Passage PM2 en mode cluster ou migration PostgreSQL dédiée si dépassement des limites free-tier Supabase.

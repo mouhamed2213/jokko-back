@@ -695,6 +695,21 @@ export const ShopService = {
         ? normalizeCountryCode(payload.countryCode)
         : undefined;
 
+    let nextCashCloseEmailEnabled: boolean | undefined;
+    if (typeof payload.cashCloseEmailEnabled === "boolean") {
+      if (payload.cashCloseEmailEnabled) {
+        const currentSettings = await ShopService.getSettings(shopId);
+        if (
+          currentSettings.effectivePlanCode === "PRO" ||
+          currentSettings.effectivePlanCode === "PREMIUM"
+        ) {
+          nextCashCloseEmailEnabled = true;
+        }
+      } else {
+        nextCashCloseEmailEnabled = false;
+      }
+    }
+
     await prisma.$transaction(async (tx) => {
       const updated = await tx.shop.update({
         where: { id: shopId },
@@ -711,8 +726,8 @@ export const ShopService = {
           ...(nextCountryCode !== undefined
             ? { countryCode: nextCountryCode }
             : {}),
-          ...(typeof payload.cashCloseEmailEnabled === "boolean"
-            ? { cashCloseEmailEnabled: payload.cashCloseEmailEnabled }
+          ...(nextCashCloseEmailEnabled !== undefined
+            ? { cashCloseEmailEnabled: nextCashCloseEmailEnabled }
             : {}),
         },
       });
@@ -821,14 +836,18 @@ export const ShopService = {
       throw new NotFoundError("Boutique introuvable");
     }
 
-    const data = await UploadService.deleteFile(
-      LOGO_BUCKET,
-      shop.logoUrl ?? "",
-    );
-    if (!data || data.length === 0) {
-      logger.warn(
-        `Aucun fichier trouvé à supprimer dans '${LOGO_BUCKET}' au chemin : ${shop.logoUrl}`,
-      );
+    if (shop.logoUrl) {
+      try {
+        await UploadService.deleteFile(LOGO_BUCKET, shop.logoUrl);
+      } catch (error) {
+        logger.warn(
+          `Suppression best-effort du logo échouée dans '${LOGO_BUCKET}' (chemin : ${shop.logoUrl})`,
+          {
+            shopId,
+            error: error instanceof Error ? error.message : "Erreur inconnue",
+          },
+        );
+      }
     }
 
     await prisma.shop.update({

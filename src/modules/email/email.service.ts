@@ -2,6 +2,12 @@ import { MailtrapTransport } from "mailtrap";
 import Nodemailer from "nodemailer";
 import { env } from "../../config/env-config.js";
 import { logger } from "../../config/logger.js";
+import {
+  emailCircuitBreaker,
+  withTimeout,
+} from "../../helpers/external-resilience.js";
+
+const EMAIL_SEND_TIMEOUT_MS = 8_000;
 
 type SendEmailInput = {
   to: string;
@@ -36,22 +42,30 @@ const getTransport = () => {
 export const EmailService = {
   send: async (input: SendEmailInput) => {
     try {
-      const result = await getTransport().sendMail({
-        from: {
-          address: env.mail.fromEmail!,
-          name: env.mail.fromName,
-        },
-        to: input.to,
-        replyTo: input.replyTo,
-        subject: input.subject,
-        text: input.text,
-        html: input.html,
-        category: input.category,
-      });
+      const result = await emailCircuitBreaker.execute(() =>
+        withTimeout(
+          () =>
+            getTransport().sendMail({
+              from: {
+                address: env.mail.fromEmail!,
+                name: env.mail.fromName,
+              },
+              to: input.to,
+              replyTo: input.replyTo,
+              subject: input.subject,
+              text: input.text,
+              html: input.html,
+              category: input.category,
+            }),
+          EMAIL_SEND_TIMEOUT_MS,
+          "e-mail",
+        ),
+      );
       return result;
     } catch (error) {
       logger.error("Échec de l'envoi d'un email transactionnel", {
         category: input.category,
+        circuitState: emailCircuitBreaker.getSnapshot().state,
         error: error instanceof Error ? error.message : "Erreur inconnue",
       });
       throw error;

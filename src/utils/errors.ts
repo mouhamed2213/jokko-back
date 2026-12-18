@@ -64,6 +64,18 @@ export class ForbiddenError extends AppError {
   }
 }
 
+export class ServiceUnavailableError extends AppError {
+  public code;
+  constructor(
+    message: string = "Service temporairement indisponible. Veuillez réessayer dans quelques instants.",
+    code: string = "SERVICE_UNAVAILABLE",
+  ) {
+    super(message, 503);
+    this.name = "ServiceUnavailableError";
+    this.code = code;
+  }
+}
+
 export class ValidationError extends AppError {
   constructor(message: string = "Données invalides") {
     super(message, 400);

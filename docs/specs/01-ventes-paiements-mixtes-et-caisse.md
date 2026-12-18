@@ -3,15 +3,15 @@ type: spec
 projet: jokko-business
 feature: Ventes, Paiements mixtes & Caisse
 statut: En production
-version: "1.0"
-derniere_maj: "2026-12-10"
+version: "1.1"
+derniere_maj: "2026-12-18"
 ---
 
 # Feature : Ventes, Paiements mixtes & Caisse journalière
 
 **Statut :** En production  
-**Version :** 1.0  
-**Dernière mise à jour :** 2026-12-10  
+**Version :** 1.1  
+**Dernière mise à jour :** 2026-12-18  
 **Modules concernés :** Backend (`src/modules/sales/`, `src/modules/cash/`, `src/helpers/payment-splits.ts`) | Frontend (`src/pages/Sales.tsx`, `src/pages/Cash.tsx`, `src/components/PaymentSplitInput.tsx`) | DB (`Sale`, `SaleItem`, `SalePayment`, `CashRegister`, `CashTransaction`)
 
 ---
@@ -32,7 +32,7 @@ derniere_maj: "2026-12-10"
 * **Forfaits concernés :**
   * `FREE` : jusqu'à **10 ventes / mois**, caisse journalière, paiements mixtes, comptage physique & partage WhatsApp.
   * `BASIC`, `PRO`, `PREMIUM` : **ventes illimitées**.
-  * **Rapport e-mail automatique de clôture** : réservé à **`PRO` & `PREMIUM`** (contrôlé via `Shop.cashCloseEmailEnabled` + plan actif).
+  * **Rapport e-mail automatique de clôture** : réservé à **`PRO` & `PREMIUM`**, **désactivé par défaut (`cashCloseEmailEnabled = false`, opt-in)** et modifiable **uniquement par `ADMIN`** (maîtrise du quota e-mail + protection anti-désactivation par les employés).
 
 ---
 

@@ -7,7 +7,20 @@ import {
 import { env } from "../../config/env-config.js";
 import { logger } from "../../config/logger.js";
 import { getSupabaseClient } from "../../config/storage.config.js";
-import { AppError } from "../../utils/errors.js";
+import {
+  storageCircuitBreaker,
+  withTimeout,
+} from "../../helpers/external-resilience.js";
+import { ServiceUnavailableError } from "../../utils/errors.js";
+
+const IMAGE_UPLOAD_TIMEOUT_MS = 20_000;
+const VIDEO_UPLOAD_TIMEOUT_MS = 90_000;
+const STORAGE_DELETE_TIMEOUT_MS = 8_000;
+
+const uploadTimeoutFor = (contentType: string): number =>
+  contentType.startsWith("video/")
+    ? VIDEO_UPLOAD_TIMEOUT_MS
+    : IMAGE_UPLOAD_TIMEOUT_MS;
 
 export interface StorageProvider {
   readonly name: "supabase" | "r2";
@@ -82,34 +95,60 @@ export function createR2StorageProvider(config: R2Config): StorageProvider {
     async upload(bucket, path, buffer, contentType) {
       const key = buildR2ObjectKey(bucket, path);
       try {
-        await client.send(
-          new PutObjectCommand({
-            Bucket: config.bucket,
-            Key: key,
-            Body: buffer,
-            ContentType: contentType,
-            CacheControl: "public, max-age=31536000, immutable",
-          }),
+        await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            () =>
+              client.send(
+                new PutObjectCommand({
+                  Bucket: config.bucket,
+                  Key: key,
+                  Body: buffer,
+                  ContentType: contentType,
+                  CacheControl: "public, max-age=31536000, immutable",
+                }),
+              ),
+            uploadTimeoutFor(contentType),
+            "stockage R2",
+          ),
         );
         return { path };
       } catch (error) {
         logger.warn("Cloudflare R2 Upload Error:", error);
-        throw new AppError("Échec de l'upload du fichier");
+        if (error instanceof ServiceUnavailableError) {
+          throw error;
+        }
+        throw new ServiceUnavailableError(
+          "Le service de stockage de fichiers est temporairement indisponible. Vous pouvez continuer sans fichier et réessayer plus tard.",
+          "STORAGE_UPLOAD_FAILED",
+        );
       }
     },
 
     async delete(bucket, path) {
       const key = buildR2ObjectKey(bucket, path);
       try {
-        await client.send(
-          new DeleteObjectCommand({
-            Bucket: config.bucket,
-            Key: key,
-          }),
+        await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            () =>
+              client.send(
+                new DeleteObjectCommand({
+                  Bucket: config.bucket,
+                  Key: key,
+                }),
+              ),
+            STORAGE_DELETE_TIMEOUT_MS,
+            "stockage R2",
+          ),
         );
       } catch (error) {
         logger.warn("Cloudflare R2 Delete Error:", error);
-        throw new AppError("Impossible de supprimer l'image");
+        if (error instanceof ServiceUnavailableError) {
+          throw error;
+        }
+        throw new ServiceUnavailableError(
+          "Impossible de supprimer le fichier distant pour le moment.",
+          "STORAGE_DELETE_FAILED",
+        );
       }
     },
 
@@ -121,11 +160,18 @@ export function createR2StorageProvider(config: R2Config): StorageProvider {
       if (keys.length === 0) return;
 
       try {
-        await client.send(
-          new DeleteObjectsCommand({
-            Bucket: config.bucket,
-            Delete: { Objects: keys, Quiet: true },
-          }),
+        await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            () =>
+              client.send(
+                new DeleteObjectsCommand({
+                  Bucket: config.bucket,
+                  Delete: { Objects: keys, Quiet: true },
+                }),
+              ),
+            STORAGE_DELETE_TIMEOUT_MS,
+            "stockage R2",
+          ),
         );
       } catch (error) {
         logger.warn(
@@ -143,25 +189,64 @@ export function createSupabaseStorageProvider(): StorageProvider {
 
     async upload(bucket, path, buffer, contentType) {
       const supabase = getSupabaseClient();
-      const { data, error } = await supabase.storage
-        .from(bucket)
-        .upload(path, buffer, {
-          contentType,
-          upsert: true,
-        });
-      if (error) {
+      try {
+        const result = await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            async () => {
+              const { data, error } = await supabase.storage
+                .from(bucket)
+                .upload(path, buffer, {
+                  contentType,
+                  upsert: true,
+                });
+              if (error) {
+                throw error;
+              }
+              return { path: data?.path ?? path };
+            },
+            uploadTimeoutFor(contentType),
+            "stockage Supabase",
+          ),
+        );
+        return result;
+      } catch (error) {
         logger.warn("Supabase Storage Upload Error:", error);
-        throw new AppError("Échec de l'upload du fichier");
+        if (error instanceof ServiceUnavailableError) {
+          throw error;
+        }
+        throw new ServiceUnavailableError(
+          "Le service de stockage de fichiers est temporairement indisponible. Vous pouvez continuer sans fichier et réessayer plus tard.",
+          "STORAGE_UPLOAD_FAILED",
+        );
       }
-      return { path: data?.path ?? path };
     },
 
     async delete(bucket, path) {
       const supabase = getSupabaseClient();
-      const { error } = await supabase.storage.from(bucket).remove([path]);
-      if (error) {
+      try {
+        await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            async () => {
+              const { error } = await supabase.storage
+                .from(bucket)
+                .remove([path]);
+              if (error) {
+                throw error;
+              }
+            },
+            STORAGE_DELETE_TIMEOUT_MS,
+            "stockage Supabase",
+          ),
+        );
+      } catch (error) {
         logger.warn("Supabase Storage Delete Error:", error);
-        throw new AppError("Impossible de supprimer l'image");
+        if (error instanceof ServiceUnavailableError) {
+          throw error;
+        }
+        throw new ServiceUnavailableError(
+          "Impossible de supprimer le fichier distant pour le moment.",
+          "STORAGE_DELETE_FAILED",
+        );
       }
     },
 
@@ -170,8 +255,22 @@ export function createSupabaseStorageProvider(): StorageProvider {
       if (validPaths.length === 0) return;
 
       const supabase = getSupabaseClient();
-      const { error } = await supabase.storage.from(bucket).remove(validPaths);
-      if (error) {
+      try {
+        await storageCircuitBreaker.execute(() =>
+          withTimeout(
+            async () => {
+              const { error } = await supabase.storage
+                .from(bucket)
+                .remove(validPaths);
+              if (error) {
+                throw error;
+              }
+            },
+            STORAGE_DELETE_TIMEOUT_MS,
+            "stockage Supabase",
+          ),
+        );
+      } catch (error) {
         logger.warn(
           `Supabase Storage Bulk Delete Error (bucket=${bucket}, count=${validPaths.length}):`,
           error,
