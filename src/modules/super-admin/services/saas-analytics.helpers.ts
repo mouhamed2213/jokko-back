@@ -85,6 +85,10 @@ export interface SuperAdminSaasAnalytics {
     gmvPreviousMonth: number;
     gmvDeltaPct: number | null;
     activeUsersCount: number;
+    onlineNowUsersCount: number;
+    dauUsersCount: number;
+    wauUsersCount: number;
+    mauUsersCount: number;
     totalShopsCount: number;
   };
 }
@@ -277,4 +281,45 @@ export const countDormantShops = (
     }
   }
   return count;
+};
+
+export interface ActiveUserMetrics {
+  onlineNowUsersCount: number;
+  dauUsersCount: number;
+  wauUsersCount: number;
+  mauUsersCount: number;
+}
+
+export const computeActiveUserMetrics = (
+  now: Date,
+  dbUsers: Array<{ id: number; lastActiveAt: Date | null }>,
+  inMemoryOnlineUserIds: ReadonlySet<number>,
+  onlineWindowMs = 5 * 60 * 1000,
+): ActiveUserMetrics => {
+  const nowMs = now.getTime();
+  const onlineCutoff = nowMs - onlineWindowMs;
+  const dauCutoff = nowMs - MS_PER_DAY;
+  const wauCutoff = nowMs - 7 * MS_PER_DAY;
+  const mauCutoff = nowMs - 30 * MS_PER_DAY;
+
+  const onlineIds = new Set<number>(inMemoryOnlineUserIds);
+  const dauIds = new Set<number>(inMemoryOnlineUserIds);
+  const wauIds = new Set<number>(inMemoryOnlineUserIds);
+  const mauIds = new Set<number>(inMemoryOnlineUserIds);
+
+  for (const user of dbUsers) {
+    if (!user.lastActiveAt) continue;
+    const ts = user.lastActiveAt.getTime();
+    if (ts >= onlineCutoff) onlineIds.add(user.id);
+    if (ts >= dauCutoff) dauIds.add(user.id);
+    if (ts >= wauCutoff) wauIds.add(user.id);
+    if (ts >= mauCutoff) mauIds.add(user.id);
+  }
+
+  return {
+    onlineNowUsersCount: onlineIds.size,
+    dauUsersCount: dauIds.size,
+    wauUsersCount: wauIds.size,
+    mauUsersCount: mauIds.size,
+  };
 };

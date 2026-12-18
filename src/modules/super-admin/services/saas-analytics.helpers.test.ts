@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   aggregateProviderBreakdown,
   buildSixMonthTrend,
+  computeActiveUserMetrics,
   computeDaysRemaining,
   computeDeltaPct,
   countDormantShops,
@@ -187,4 +188,27 @@ test("countDormantShops counts only ACTIVE primary shops older than 3 days with 
   );
 
   assert.equal(count, 1);
+});
+
+test("computeActiveUserMetrics deduplicates in-memory online users and DB lastActiveAt across windows", () => {
+  const now = new Date("2026-12-18T12:00:00.000Z");
+  const metrics = computeActiveUserMetrics(
+    now,
+    [
+      { id: 1, lastActiveAt: new Date("2026-12-18T11:58:00.000Z") }, // 2 min ago (also in memory)
+      { id: 2, lastActiveAt: new Date("2026-12-18T08:00:00.000Z") }, // 4h ago -> DAU/WAU/MAU
+      { id: 3, lastActiveAt: new Date("2026-12-14T12:00:00.000Z") }, // 4d ago -> WAU/MAU
+      { id: 4, lastActiveAt: new Date("2026-11-25T12:00:00.000Z") }, // 23d ago -> MAU only
+      { id: 5, lastActiveAt: new Date("2026-10-01T12:00:00.000Z") }, // >30d ago -> excluded
+      { id: 6, lastActiveAt: null },
+    ],
+    new Set<number>([1, 7]), // user 1 deduplicated, user 7 online in memory before DB flush
+  );
+
+  assert.deepEqual(metrics, {
+    onlineNowUsersCount: 2, // users 1, 7
+    dauUsersCount: 3,       // users 1, 7, 2
+    wauUsersCount: 4,       // users 1, 7, 2, 3
+    mauUsersCount: 5,       // users 1, 7, 2, 3, 4
+  });
 });

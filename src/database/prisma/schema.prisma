@@ -195,6 +195,7 @@ model User {
   password  String
   role      String   @default("EMPLOYEE")
   isActive  Boolean  @default(true)
+  lastActiveAt DateTime?
   createdAt DateTime @default(now())
   updatedAt       DateTime     @updatedAt
   emailVerifiedAt DateTime?
@@ -212,6 +213,7 @@ model User {
   ownedShops     ShopOwner[]
 
   @@index([shopId])
+  @@index([lastActiveAt])
   @@map("users")
 }
 

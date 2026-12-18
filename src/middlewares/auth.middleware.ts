@@ -10,6 +10,7 @@ import {
 } from "../helpers/auth-cookies.js";
 import { UnauthorizedError } from "../utils/errors.js";
 import { isShopBlocked } from "../helpers/shop-status.js";
+import { userActivityTracker } from "../helpers/user-activity.js";
 
 export interface AuthRequest extends Request {
   user?: {
@@ -116,6 +117,7 @@ export const protect = async (
     }
 
     req.user = { ...decoded, email: account.email };
+    userActivityTracker.touch(account.id);
     return next();
   } catch {
     return res.status(401).json({ message: "Token invalide ou expiré" });

@@ -3,14 +3,14 @@ type: spec
 projet: jokko-business
 feature: Super Admin & Gouvernance Plateforme
 statut: En production
-version: "1.1"
+version: "1.2"
 derniere_maj: "2026-12-18"
 ---
 
 # Feature : Super Admin & Gouvernance de la Plateforme
 
 **Statut :** En production  
-**Version :** 1.1  
+**Version :** 1.2  
 **Dernière mise à jour :** 2026-12-18  
 **Modules concernés :** Backend (`src/modules/super-admin/`, `src/modules/super-admin/services/saas-analytics.service.ts`, `src/modules/super-admin/services/saas-analytics.helpers.ts`, `src/modules/shops/shop-deletion.service.ts`, `src/helpers/audit-logger.ts`) | Frontend (`src/pages/superAdmin/`, `src/features/super-admin/`, `src/features/super-admin/components/SaasAnalyticsSection.tsx`, `src/layouts/SuperAdminLayout.tsx`) | DB (`SuperAdmin`, `AuditLog`, `PlatformSetting`, `Payment`, `Subscription`, `Shop`, `Sale`, `Product`, `CashRegister`, `User`)
 
@@ -45,7 +45,7 @@ derniere_maj: "2026-12-18"
   * **Boutiques principales uniquement** (`primaryShopId: null`, dernier abonnement par boutique via `LATEST_SUBSCRIPTION_ORDER` + statut vivant issu de `SubscriptionLifecycleService`) pour le taux de conversion `Essai → Payant`, la liste des essais expirant sous **J-3**, l'entonnoir d'activation (*Inscrites → ≥ 1 produit → ≥ 1 vente*), les boutiques actives sur **7 jours** (≥ 1 vente non annulée ou ≥ 1 caisse ouverte, y compris via leurs boutiques secondaires agrégées sur la boutique principale) et les boutiques dormantes (`status = ACTIVE`, inscrites depuis plus de 3 jours avec 0 vente).
   * **Essais expirant bientôt (J-3) :** Seuls les essais en statut vivant `TRIAL` dont `endDate` est compris entre `now` et `now + 3 jours` sont listés (triés par urgence, plafonnés à 10 dans le détail mais comptés exhaustivement dans `expiringSoonCount`), avec lien WhatsApp 1 clic pré-rempli adapté selon que le commerçant a déjà vendu ou non.
   * **Trésorerie & Facturation :** Seuls les `Payment` en statut `SUCCESS` de type `SUBSCRIPTION` ou `RENEWAL` sont comptabilisés dans l'encaissement mensuel, la comparaison M/M-1, la répartition par moyen (`WAVE`, `ORANGE_MONEY`, `OTHER`) et la courbe sur 6 mois. `ARR = MRR × 12`. La répartition `MONTHLY` / `ANNUAL` porte uniquement sur les abonnements payants actuellement `ACTIVE`.
-  * **Activité plateforme (GMV) :** Agrège **toutes** les boutiques (principales + secondaires) en excluant strictement les ventes `CANCELLED`, plus le nombre d'utilisateurs actifs (`User.isActive = true`).
+  * **Activité plateforme (GMV & Utilisateurs actifs réels — v1.2) :** Agrège **toutes** les boutiques (principales + secondaires) en excluant strictement les ventes `CANCELLED`. La présence réelle des utilisateurs (`onlineNowUsersCount` < 5 min, `dauUsersCount` 24h, `wauUsersCount` 7j, `mauUsersCount` 30j) combine un suivi mémoire dans `auth.middleware.ts` et le champ indexé `User.lastActiveAt` persisté en asynchrone avec limitation (*throttle*) à **1 écriture toutes les 5 min max par utilisateur** (non bloquant).
 
 ---
 
@@ -78,7 +78,7 @@ derniere_maj: "2026-12-18"
   * `POST /api/v1/super-admin/subscription`, `PATCH /.../payments/:id/confirm|cancel`, `PATCH /.../extend`
   * `GET /api/v1/super-admin/owners`, `GET /api/v1/super-admin/admins`, `POST /api/v1/super-admin/admins/invitations`
   * `GET /api/v1/maintenance/status`, `PATCH /api/v1/maintenance`
-* **Tests :** `src/modules/super-admin/services/saas-analytics.helpers.test.ts` (back) + `src/features/super-admin/utils/saasAnalyticsHelpers.test.ts` (front).
+* **Tests :** `src/modules/super-admin/services/saas-analytics.helpers.test.ts`, `src/helpers/user-activity.test.ts` (back) + `src/features/super-admin/utils/saasAnalyticsHelpers.test.ts` (front).
 
 ---
 

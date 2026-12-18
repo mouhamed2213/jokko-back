@@ -1,9 +1,14 @@
 import { prisma } from "../../../config/prisma.js";
 import { LATEST_SUBSCRIPTION_ORDER } from "../../../helpers/subscription-order.js";
+import {
+  ONLINE_WINDOW_MS,
+  userActivityTracker,
+} from "../../../helpers/user-activity.js";
 import { SubscriptionLifecycleService } from "../../subscriptions/subscription-lifecycle.service.js";
 import {
   aggregateProviderBreakdown,
   buildSixMonthTrend,
+  computeActiveUserMetrics,
   computeDeltaPct,
   countDormantShops,
   extractExpiringTrials,
@@ -20,6 +25,7 @@ export const SuperAdminSaasAnalyticsService = {
 
     const gracePeriodDays = await SubscriptionLifecycleService.getGracePeriodDays();
     const windows = getAnalyticsDateWindows(now);
+    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
     const [
       allShops,
@@ -32,6 +38,7 @@ export const SuperAdminSaasAnalyticsService = {
       salesThisMonthAgg,
       salesPreviousMonthAgg,
       activeUsersCount,
+      recentActiveUsers,
     ] = await Promise.all([
       prisma.shop.findMany({
         select: {
@@ -122,6 +129,16 @@ export const SuperAdminSaasAnalyticsService = {
       }),
       prisma.user.count({
         where: { isActive: true },
+      }),
+      prisma.user.findMany({
+        where: {
+          isActive: true,
+          lastActiveAt: { gte: thirtyDaysAgo },
+        },
+        select: {
+          id: true,
+          lastActiveAt: true,
+        },
       }),
     ]);
 
@@ -284,6 +301,12 @@ export const SuperAdminSaasAnalyticsService = {
     const totalActivePaid = monthlyPaidCount + annualPaidCount;
     const gmvThisMonth = Math.round(salesThisMonthAgg._sum.totalAmount ?? 0);
     const gmvPreviousMonth = Math.round(salesPreviousMonthAgg._sum.totalAmount ?? 0);
+    const userActivityMetrics = computeActiveUserMetrics(
+      now,
+      recentActiveUsers,
+      userActivityTracker.getRecentUserIds(ONLINE_WINDOW_MS),
+      ONLINE_WINDOW_MS,
+    );
 
     return {
       generatedAt: now.toISOString(),
@@ -332,6 +355,7 @@ export const SuperAdminSaasAnalyticsService = {
         gmvPreviousMonth,
         gmvDeltaPct: computeDeltaPct(gmvThisMonth, gmvPreviousMonth),
         activeUsersCount,
+        ...userActivityMetrics,
         totalShopsCount: allShops.length,
       },
     };
