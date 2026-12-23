@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import * as Sentry from "@sentry/node";
 import { env } from "./env-config.js";
 import { logger } from "./logger.js";
@@ -75,6 +76,10 @@ export function initSentry(): boolean {
   }
 
   try {
+    // Préfère IPv4 en premier : certains blocs IPv6 VPS (ex. OVH) reçoivent un 403
+    // du pare-feu Google Cloud devant ingest.de.sentry.io alors qu'IPv4 passe.
+    dns.setDefaultResultOrder("ipv4first");
+
     Sentry.init({
       dsn: env.sentry.dsn,
       environment: env.sentry.environment,

@@ -14,8 +14,9 @@ Ce document explique comment **Sentry Error Monitoring** est configuré dans **J
 3. **Zéro fuite de données sensibles (PII / Secrets)** :
    - Aucune donnée personnelle par défaut (SDK v11 sans collecte PII) + `beforeSend` côté backend (`sanitizeSentryEvent`) qui supprime systématiquement les cookies et remplace par `[Filtered]` tout en-tête ou champ contenant `authorization`, `cookie`, `password`, `token`, `secret`, `api_key`.
    - Aucun e-mail, téléphone ou mot de passe utilisateur n'est envoyé : seuls `userId`, `shopId`, `role` et `errorId` sont transmis comme tags/contexte technique.
-4. **Dégradation gracieuse** :
+4. **Dégradation gracieuse & compatibilité IPv4/VPS OVH** :
    - Si Sentry est bloqué par un bloqueur de publicité (Brave, uBlock) ou temporairement indisponible, tous les appels sont isolés en `try/catch` et n'affectent jamais l'application.
+   - `dns.setDefaultResultOrder("ipv4first")` est appelé avant `Sentry.init()` côté backend afin d'éviter les `403 Forbidden` du pare-feu Google Cloud devant `ingest.de.sentry.io` sur certaines plages IPv6 OVH.
 
 ---
 
