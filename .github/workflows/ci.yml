@@ -11,16 +11,17 @@ concurrency:
     cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
+
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        timeout-minutes: 10
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -46,9 +47,28 @@ jobs:
         run: pnpm build
 
 # jobs for deploy 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    needs: build-and-test
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+#     needs: build-and-test
+#     timeout-minutes: 10
 
+#     steps:
+#       - name: Checkout repository
+#         uses: actions/checkout@v4
 
+#       # install pnpm 
+#       - name: Install pnpm
+#         uses: pnpm/action-setup@v4
+#         with:
+#           version: 12
+
+#       - name: Setup Node.js 22
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 22
+#           cache: "pnpm"
+
+#       - name : Install SSH 
+          
+        
