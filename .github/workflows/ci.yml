@@ -46,7 +46,7 @@ jobs:
       - name: Check TypeScript build
         run: pnpm build
 
-# jobs for deploy 
+#jobs for deploy 
 # jobs:
 #   deploy:
 #     runs-on: ubuntu-latest
