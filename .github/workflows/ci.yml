@@ -41,14 +41,12 @@ jobs:
         run: pnpm db:generate
 
       - name: Run unit tests
-        run: pnpm test
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-          S3_BUCKET_NAME: ${{ secrets.S3_BUCKET_NAME }}
+          NODE_ENV: test
+          JWT_SECRET: ci-test-jwt-secret-not-for-prod
+          DATABASE_URL: postgresql://test:test@127.0.0.1:5432/test
+
+        run: pnpm test
 
       - name: Check TypeScript build
         run: pnpm build
