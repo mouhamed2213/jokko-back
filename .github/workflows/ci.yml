@@ -40,8 +40,8 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm db:generate
 
-      # - name: Run unit tests
-      #   run: pnpm test
+      - name: Run unit tests
+        run: pnpm test
 
       - name: Check TypeScript build
         run: pnpm build
