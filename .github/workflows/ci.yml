@@ -13,6 +13,7 @@ concurrency:
 permissions:
   contents: read
 
+  
 # contains jobs for build, test and deploy
 jobs:
   build-and-test:
