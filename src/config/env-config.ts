@@ -53,6 +53,11 @@ export const env = {
   log: {
     LogLevel: data.LOG_LEVEL,
   },
+  sentry: {
+    dsn: (data.SENTRY_DSN || "").trim(),
+    environment: (data.SENTRY_ENVIRONMENT || data.NODE_ENV || "development").trim(),
+    release: (data.SENTRY_RELEASE || "").trim() || undefined,
+  },
   frontendUrl: data.FRONTEND_URL,
   mode: data.NODE_ENV || "development",
 };

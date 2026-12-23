@@ -1,8 +1,23 @@
 import { app } from "./app.js";
 import { env } from "./config/env-config.js";
 import { logger } from "./config/logger.js";
+import { captureServerException, initSentry } from "./config/sentry.js";
 import { SubscriptionLifecycleService } from "./modules/subscriptions/subscription-lifecycle.service.js";
 import { ShopDeletionService } from "./modules/shops/shop-deletion.service.js";
+
+initSentry();
+
+process.on("unhandledRejection", (reason) => {
+  logger.error("Unhandled Promise Rejection", {
+    error: reason instanceof Error ? reason.stack : String(reason),
+  });
+  captureServerException(reason);
+});
+
+process.on("uncaughtException", (error) => {
+  logger.error("Uncaught Exception", { error: error.stack || error.message });
+  captureServerException(error);
+});
 
 const runSubscriptionExpirationJob = () => {
   SubscriptionLifecycleService.processExpiredSubscriptions()

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import type { NextFunction, Request, Response } from "express";
 import { logger } from "../config/logger.js";
+import { captureServerException } from "../config/sentry.js";
 import { AppError } from "../utils/errors.js";
 
 const GENERIC_SERVER_ERROR_MESSAGE =
@@ -140,6 +141,11 @@ export const ErrorHandler = (
 
     // 3. Toute autre erreur technique : log détaillé serveur + message neutre client
     const errorId = `ERR-${randomBytes(4).toString("hex").toUpperCase()}`;
+    const authUser = (
+      req as Request & {
+        user?: { userId?: number; shopId?: number; role?: string };
+      }
+    ).user;
     logger.error("Unexpected technical error", {
       errorId,
       name: err?.name,
@@ -151,6 +157,15 @@ export const ErrorHandler = (
       timestamp: new Date().toISOString(),
     });
 
+    captureServerException(err, {
+      errorId,
+      url: req.originalUrl,
+      method: req.method,
+      userId: authUser?.userId,
+      shopId: authUser?.shopId,
+      role: authUser?.role,
+    });
+
     res.status(500).json({
       success: false,
       message: GENERIC_SERVER_ERROR_MESSAGE,
@@ -159,6 +174,10 @@ export const ErrorHandler = (
   } catch (criticalError) {
     logger.error("Critical failure in ErrorHandler", {
       error: criticalError instanceof Error ? criticalError.stack : String(criticalError),
+    });
+    captureServerException(criticalError, {
+      url: req.originalUrl,
+      method: req.method,
     });
 
     if (!res.headersSent) {

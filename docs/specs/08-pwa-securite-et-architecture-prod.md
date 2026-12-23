@@ -3,16 +3,16 @@ type: spec
 projet: jokko-business
 feature: PWA Installable, Sécurité & Architecture Production
 statut: En production
-version: "1.1"
-derniere_maj: "2026-12-18"
+version: "1.2"
+derniere_maj: "2026-12-23"
 ---
 
 # Feature : PWA Installable, Sécurité & Architecture de Production
 
 **Statut :** En production  
-**Version :** 1.1  
-**Dernière mise à jour :** 2026-12-18  
-**Modules concernés :** Frontend (`public/sw.js`, `public/site.webmanifest`, `public/offline.html`, `public/_headers`, `src/hooks/usePwa.ts`, `src/components/PwaManager.tsx`, `src/utils/pwa.ts`) | Backend (`src/middlewares/error-handler.middleware.ts`, `src/helpers/external-resilience.ts`, `src/modules/uploads/storage-provider.ts`, `src/modules/email/email.service.ts`, `src/helpers/auth-cookies.ts`) | Infra (VPS OVH + PM2 + Caddy + Cloudflare Pages + R2 + Supabase PostgreSQL + Better Stack)
+**Version :** 1.2  
+**Dernière mise à jour :** 2026-12-23  
+**Modules concernés :** Frontend (`public/sw.js`, `public/site.webmanifest`, `public/offline.html`, `public/_headers`, `src/hooks/usePwa.ts`, `src/components/PwaManager.tsx`, `src/utils/pwa.ts`, `src/utils/sentry.ts`, `src/components/AppErrorBoundary.tsx`) | Backend (`src/middlewares/error-handler.middleware.ts`, `src/config/sentry.ts`, `src/helpers/external-resilience.ts`, `src/modules/uploads/storage-provider.ts`, `src/modules/email/email.service.ts`, `src/helpers/auth-cookies.ts`) | Infra (VPS OVH + PM2 + Caddy + PostgreSQL local + Cloudflare Pages + R2 + Better Stack + Sentry + GitHub Actions CI/CD)
 
 ---
 
@@ -37,6 +37,7 @@ derniere_maj: "2026-12-18"
   * **Timeouts stricts (`withTimeout`) :** `8 s` sur Mailtrap, `20 s` sur l'upload d'images (`90 s` vidéos), `8 s` sur les suppressions distantes.
   * **Coupe-circuit (`CircuitBreaker` dans `src/helpers/external-resilience.ts`) :** après `3` échecs consécutifs, le circuit s'ouvre (`60 s` e-mail, `45 s` stockage) et renvoie immédiatement une erreur propre `503 ServiceUnavailableError` (`< 1 ms`) sans accumuler de requêtes bloquées ; il se referme automatiquement dès qu'une requête sonde (`HALF_OPEN`) réussit.
   * **Dégradation gracieuse (best-effort) :** les e-mails non bloquants (clôture de caisse, vérification post-inscription, alertes sécurité) et les suppressions de fichiers distants (logos, tampons, anciens médias) sont isolés en `try/catch` afin que l'opération en base réussisse toujours même si le prestataire externe est hors ligne.
+* **Règle 8 (Monitoring d'erreurs Sentry — v1.2) :** `@sentry/node` (back) et `@sentry/react` + `<AppErrorBoundary />` (front) ne s'activent qu'en **production** si le DSN est configuré (`SENTRY_DSN` / `VITE_SENTRY_DSN`), en mode *Error Monitoring* seul (`tracesSampleRate: 0`, zéro PII). Côté API, seules les erreurs inattendues `5xx` sont envoyées (avec `errorId` corrélé et sanitization `beforeSend` des cookies/tokens/mots de passe) ; jamais les erreurs métier `4xx`. Voir [docs/SENTRY_MONITORING.md](../SENTRY_MONITORING.md).
 
 ---
 
@@ -73,7 +74,7 @@ derniere_maj: "2026-12-18"
 
 ## 6. Critères d'acceptation & Pistes V2 (dans 6 mois)
 - [x] Manifeste complet avec raccourcis, Service Worker sans cache API, page `offline.html` et `camera=(self)` vérifiés dans `dist/`.
-- [x] Tests unitaires `pwa.test.ts` (front) et `storage-provider.test.ts` / `error-handler.middleware.test.ts` / `external-resilience.test.ts` (back) verts.
+- [x] Tests unitaires `pwa.test.ts` / `sentry.test.ts` (front) et `storage-provider.test.ts` / `error-handler.middleware.test.ts` / `external-resilience.test.ts` / `sentry.test.ts` (back) verts.
 - **Pistes V2 à évaluer plus tard (quand le trafic/nombre de boutiques grandit) :**
   * Notifications Web Push natives (alertes rupture stock / écart de caisse).
   * Passage PM2 en mode cluster ou migration PostgreSQL dédiée si dépassement des limites free-tier Supabase.
