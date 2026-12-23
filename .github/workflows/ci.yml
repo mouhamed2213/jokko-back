@@ -11,8 +11,9 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write
+  contents: read
 
+# contains jobs for build, test and deploy
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
