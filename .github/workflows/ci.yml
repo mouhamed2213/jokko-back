@@ -6,14 +6,15 @@ on:
   pull_request:
     branches: [develop, master]
 
+    # run workflow_dispatch to manually trigger the workflow
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
+  permissions:
   contents: read
 
-  
+
 # contains jobs for build, test and deploy
 jobs:
   build-and-test:
