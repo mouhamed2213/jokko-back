@@ -50,7 +50,7 @@ jobs:
       - name: Check TypeScript build
         run: pnpm build
 
-  #jobs for deploy
+  # job for deploy
   deploy:
 
     # only run deploy job when push to master branch
